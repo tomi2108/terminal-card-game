@@ -3,19 +3,21 @@
 #include "deck.h"
 #include "player.h"
 #include "ui.h"
-#include <stdio.h>
+
+#include <raylib.h>
 #include <stdlib.h>
 #include <time.h>
 
-void show_defeat() { printf("You lost... \n"); }
-void init() {
+static void init(void) {
   srand((unsigned int)time(NULL));
   data_manager_init();
 }
 
 int main(void) {
   init();
+
   Element chosen_element = ELEMENT_FIRE;
+
   Player player = get_player();
   player.deck = deck_get_starter(chosen_element);
 
@@ -24,19 +26,25 @@ int main(void) {
       get_enemy(),
   };
 
-  printf("NAME: %s", player.deck.cards[0].name);
-  fflush(stdout);
   Combat combat;
   combat_start(&combat, &player, enemies, 2);
 
-  char input;
-  while (combat.phase != TURN_VICTORY && combat.phase != TURN_DEFEAT) {
-    ui_show(&player, &combat);
+  ui_init();
+
+  while (!WindowShouldClose() && combat.phase != TURN_VICTORY &&
+         combat.phase != TURN_DEFEAT) {
+
+    ui_draw(&player, &combat);
+
     if (combat.phase == TURN_PLAYER) {
-      input = ui_input();
-    }
-    combat_turn(&combat, &player, input);
+      char input = ui_get_input();
+      if (input != '\0')
+        combat_turn(&combat, &player, input);
+    } else
+      combat_turn(&combat, &player, '\0');
   }
+
+  ui_close();
 
   return 0;
 }

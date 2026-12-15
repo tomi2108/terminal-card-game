@@ -3,7 +3,7 @@
 #include "combat.h"
 #include "player.h"
 
-#include <stdio.h>
-
-void ui_show(Player *player, Combat *combat);
-char ui_input(void);
+void ui_init(void);
+void ui_close(void);
+void ui_draw(const Player *player, const Combat *combat);
+char ui_get_input(void);
