@@ -2,12 +2,12 @@
 
 void clear_screen(void) { printf("\033[2J\033[H"); }
 
-void ui_show(Entity player, Entity enemy) {
+void ui_show(Player player, Entity enemy) {
   clear_screen();
-  printf("PLAYER: %s        ENEMY: %s\n", player.name, enemy.name);
+  printf("PLAYER: %s        ENEMY: %s\n", player.entity.name, enemy.name);
   printf("\n");
-  printf("HP: %d/%d         HP: %d/%d\n", player.hp, player.max_hp, enemy.hp,
-         enemy.max_hp);
+  printf("HP: %d/%d         HP: %d/%d\n", player.entity.hp,
+         player.entity.max_hp, enemy.hp, enemy.max_hp);
   printf("Choose a card [1-4]: ");
 }
 

@@ -1,0 +1,20 @@
+#pragma once
+
+#include "card.h"
+#include "deck.h"
+#include "entity.h"
+
+#define STARTING_CARDS 4
+
+typedef struct Player {
+  Deck deck;
+  Entity entity;
+  Card *hand;
+  int hand_count;
+} Player;
+
+Player get_player(void);
+
+void player_draw(Player *player);
+void player_start_combat(Player *player);
+void player_start_turn(Player *player);

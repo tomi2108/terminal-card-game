@@ -1,32 +1,37 @@
 #include "combat.h"
+#include "player.h"
 #include "ui.h"
+#include <stdio.h>
+
+void show_defeat() { printf("You lost... \n"); }
 
 int main(void) {
-  CombatPhase phase = TURN_PLAYER;
-
-  Entity player = get_player();
+  int defeated = 0;
+  Player player = get_player();
   Entity enemy = get_enemy();
 
-  while (1) {
+  CombatPhase phase = TURN_PLAYER;
+  player_start_combat(&player);
+
+  while (!defeated) {
     ui_show(player, enemy);
     switch (phase) {
     case TURN_PLAYER:
-      player_turn(ui_input(), &enemy);
+      player_turn(ui_input(), &player, &enemy);
       break;
     case TURN_ENEMIES:
-      enemy_turn(&player);
+      enemy_turn(&player.entity);
       break;
     case TURN_VICTORY:
       victory(&enemy);
       phase = TURN_PLAYER;
       continue;
     case TURN_DEFEAT:
-      defeat(&player);
-      phase = TURN_PLAYER;
-      continue;
+      defeated = 1;
+      break;
     }
 
-    if (player.hp <= 0)
+    if (player.entity.hp <= 0)
       phase = TURN_DEFEAT;
     else if (enemy.hp <= 0)
       phase = TURN_VICTORY;
@@ -35,5 +40,9 @@ int main(void) {
     else if (phase == TURN_PLAYER)
       phase = TURN_ENEMIES;
   }
+
+  if (defeated)
+    show_defeat();
+
   return 0;
 }

@@ -10,12 +10,3 @@ Entity get_enemy(void) {
                   .max_hp = 30,
                   .name = "Goblin"};
 }
-
-Entity get_player(void) {
-  return (Entity){.alive = true,
-                  .energy = 3,
-                  .max_energy = 3,
-                  .hp = 50,
-                  .max_hp = 50,
-                  .name = "Tomi"};
-}

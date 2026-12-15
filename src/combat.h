@@ -1,6 +1,7 @@
 #pragma once
 
 #include "entity.h"
+#include "player.h"
 
 typedef enum {
   TURN_PLAYER,
@@ -11,7 +12,7 @@ typedef enum {
 
 void enemy_turn(Entity *player);
 
-void player_turn(char input, Entity *enemy);
+void player_turn(char input, Player *player, Entity *enemy);
 
 void victory(Entity *enemy);
 void defeat(Entity *player);

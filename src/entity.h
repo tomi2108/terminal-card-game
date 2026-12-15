@@ -17,4 +17,3 @@ typedef struct {
 
 void entity_take_damage(Entity *entity, int dmg);
 Entity get_enemy(void);
-Entity get_player(void);
