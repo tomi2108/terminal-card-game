@@ -10,9 +10,12 @@ typedef enum {
   TURN_DEFEAT
 } CombatPhase;
 
-void enemy_turn(Entity *player);
+typedef struct {
+  Entity *entities;
+  int entity_count;
+  CombatPhase phase;
+} Combat;
 
-void player_turn(char input, Player *player, Entity *enemy);
-
-void victory(Entity *enemy);
-void defeat(Entity *player);
+void combat_start(Combat *combat, Player *player, Entity *enemies,
+                  int enemy_count);
+CombatPhase combat_turn(Combat *combat, Player *player, char input);
