@@ -5,6 +5,7 @@
 #include "entity.h"
 
 #define STARTING_CARDS 4
+#define HAND_MAX_SIZE 64
 
 typedef struct Player {
   Deck deck;

@@ -4,6 +4,8 @@
 #include "json.h"
 
 #include <stdbool.h>
+#include <stdlib.h>
+#include <string.h>
 
 typedef enum {
   EFFECT_NONE,
@@ -32,3 +34,5 @@ typedef struct {
 } Card;
 
 void card_parse(const t_json_value *json, Card *out);
+bool card_clone(const Card *source, Card *out);
+void card_destroy(Card *card);

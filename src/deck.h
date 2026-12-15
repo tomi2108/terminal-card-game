@@ -1,8 +1,12 @@
 #pragma once
 
 #include "card.h"
+#include "data.h"
+#include "deck.h"
 
 #include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 #define DECK_LENGTH 50
 
@@ -16,3 +20,6 @@ void deck_reset(Deck *deck);
 Card deck_draw(Deck *deck);
 void deck_shuffle(Deck *deck);
 bool deck_is_empty(Deck *deck);
+
+Deck deck_get_starter(Element element);
+void deck_destroy(Deck *deck);

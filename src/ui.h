@@ -1,9 +1,9 @@
 #pragma once
 
-#include "entity.h"
+#include "combat.h"
 #include "player.h"
 
 #include <stdio.h>
 
-void ui_show(Player player, Entity enemy);
+void ui_show(Player *player, Combat *combat);
 char ui_input(void);

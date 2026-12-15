@@ -8,7 +8,8 @@ Player get_player(void) {
                    .max_hp = 50,
                    .name = "Tomi"};
 
-  return (Player){.entity = entity};
+  Card *hand = malloc(sizeof(Card) * HAND_MAX_SIZE);
+  return (Player){.entity = entity, .hand = hand, .hand_count = 0};
 }
 
 void player_draw(Player *player) {
@@ -21,7 +22,7 @@ void player_draw(Player *player) {
 
 void player_start_combat(Player *player) {
   deck_reset(&player->deck);
-  for (int i = 0; i < STARTING_CARDS; i++)
+  for (int i = 0; i < STARTING_CARDS - 1; i++)
     player_draw(player);
 }
 

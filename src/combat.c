@@ -7,7 +7,7 @@ static void enemy_turn(Combat *combat, Player *player) {
     if (enemy->hp <= 0)
       continue;
 
-    entity_take_damage(&player->entity, 10);
+    entity_take_damage(&player->entity, 1);
   }
 }
 
@@ -17,7 +17,7 @@ static void player_turn(char input, Player *player, Combat *combat) {
   case '1':
     for (int i = 0; i < combat->entity_count; i++) {
       if (combat->entities[i].hp > 0) {
-        entity_take_damage(&combat->entities[i], 20);
+        entity_take_damage(&combat->entities[i], 10);
         break;
       }
     }
