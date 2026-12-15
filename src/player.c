@@ -1,4 +1,5 @@
 #include "player.h"
+#include "deck.h"
 
 Player get_player(void) {
   Entity entity = {.alive = true,
@@ -7,23 +8,51 @@ Player get_player(void) {
                    .hp = 50,
                    .max_hp = 50,
                    .name = "Tomi"};
-
-  Card *hand = malloc(sizeof(Card) * HAND_MAX_SIZE);
-  return (Player){.entity = entity, .hand = hand, .hand_count = 0};
+  return (Player){
+      .entity = entity,
+  };
 }
 
 void player_draw(Player *player) {
-  Card card = deck_draw(&player->deck);
-  player->hand[player->hand_count] = card;
-  player->hand_count++;
   if (deck_is_empty(&player->deck))
-    deck_reset(&player->deck);
+    deck_recycle(&player->deck, player->discard, &player->discard_count);
+  Card card = deck_draw(&player->deck);
+  player->hand[player->hand_count++] = card;
 }
 
 void player_start_combat(Player *player) {
-  deck_reset(&player->deck);
-  for (int i = 0; i < STARTING_CARDS - 1; i++)
+  player->hand = calloc(HAND_MAX_SIZE, sizeof(Card));
+  player->discard = calloc(DECK_LENGTH, sizeof(Card));
+  player->hand_count = 0;
+  player->discard_count = 0;
+  for (int i = 0; i < STARTING_CARDS - 1 && i < player->deck.count - 1; i++)
     player_draw(player);
 }
 
-void player_start_turn(Player *player) { player_draw(player); }
+void player_start_turn(Player *player) {
+  player_draw(player);
+  player->entity.energy = player->entity.max_energy;
+}
+
+void player_discard_card(Player *player, int card_index) {
+  player->discard[player->discard_count++] = player->hand[card_index];
+
+  for (int i = card_index; i < player->hand_count - 1; i++)
+    player->hand[i] = player->hand[i + 1];
+
+  player->hand_count--;
+  player->hand[player->hand_count] = (Card){0};
+}
+
+void player_destroy(Player *player) {
+  if (!player)
+    return;
+  for (int i = 0; i < player->hand_count; i++)
+    card_destroy(&player->hand[i]);
+  for (int i = 0; i < player->discard_count; i++)
+    card_destroy(&player->discard[i]);
+  free(player->hand);
+  free(player->discard);
+  deck_destroy(&player->deck);
+  *player = (Player){0};
+}

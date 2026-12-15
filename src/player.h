@@ -10,12 +10,19 @@
 typedef struct Player {
   Deck deck;
   Entity entity;
+
   Card *hand;
   int hand_count;
+
+  Card *discard;
+  int discard_count;
 } Player;
 
 Player get_player(void);
 
 void player_draw(Player *player);
+void player_discard_card(Player *player, int card_index);
+
 void player_start_combat(Player *player);
 void player_start_turn(Player *player);
+void player_destroy(Player *player);

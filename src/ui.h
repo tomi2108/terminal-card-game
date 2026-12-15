@@ -6,4 +6,4 @@
 void ui_init(void);
 void ui_close(void);
 void ui_draw(const Player *player, const Combat *combat);
-char ui_get_input(void);
+CombatAction ui_get_input(void);

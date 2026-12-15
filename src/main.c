@@ -5,6 +5,7 @@
 #include "ui.h"
 
 #include <raylib.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
 
@@ -19,6 +20,7 @@ int main(void) {
   Element chosen_element = ELEMENT_FIRE;
 
   Player player = get_player();
+
   player.deck = deck_get_starter(chosen_element);
 
   Entity enemies[] = {
@@ -33,18 +35,13 @@ int main(void) {
 
   while (!WindowShouldClose() && combat.phase != TURN_VICTORY &&
          combat.phase != TURN_DEFEAT) {
-
+    CombatAction action = {0};
+    if (combat.phase == TURN_PLAYER)
+      action = ui_get_input();
+    combat_turn(&combat, &player, action);
     ui_draw(&player, &combat);
-
-    if (combat.phase == TURN_PLAYER) {
-      char input = ui_get_input();
-      if (input != '\0')
-        combat_turn(&combat, &player, input);
-    } else
-      combat_turn(&combat, &player, '\0');
   }
 
   ui_close();
-
   return 0;
 }

@@ -323,48 +323,45 @@ static void ui_phase(const Combat *combat) {
 }
 
 void ui_draw(const Player *player, const Combat *combat) {
-  BeginDrawing();
+  if (!player || !combat)
+    return;
 
+  BeginDrawing();
   ClearBackground(BACKGROUND);
 
   ui_phase(combat);
   ui_player(player);
   ui_enemies(combat);
-  ui_hand(player);
+
+  if (player->hand && player->hand_count > 0)
+    ui_hand(player);
 
   EndDrawing();
 }
 
-char ui_get_input(void) {
-  if (IsKeyPressed(KEY_ONE))
-    return '1';
-  if (IsKeyPressed(KEY_TWO))
-    return '2';
-  if (IsKeyPressed(KEY_THREE))
-    return '3';
-  if (IsKeyPressed(KEY_FOUR))
-    return '4';
-  if (IsKeyPressed(KEY_FIVE))
-    return '5';
-  if (IsKeyPressed(KEY_SIX))
-    return '6';
-  if (IsKeyPressed(KEY_SEVEN))
-    return '7';
-  if (IsKeyPressed(KEY_EIGHT))
-    return '8';
-  if (IsKeyPressed(KEY_NINE))
-    return '9';
+CombatAction ui_get_input(void) {
+  if (IsKeyPressed(KEY_SPACE)) {
+    return (CombatAction){.type = COMBAT_ACTION_END_TURN};
+  }
+
+  for (int i = 0; i < 9; i++) {
+    if (IsKeyPressed(KEY_ONE + i)) {
+      return (CombatAction){
+          .type = COMBAT_ACTION_PLAY_CARD, .card_index = i, .target_index = 0};
+    }
+  }
 
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
     Vector2 mouse = GetMousePosition();
 
     for (int i = 0; i < card_bounds_count; i++) {
       if (CheckCollisionPointRec(mouse, card_bounds[i])) {
-        if (i < 9)
-          return (char)('1' + i);
+        return (CombatAction){.type = COMBAT_ACTION_PLAY_CARD,
+                              .card_index = i,
+                              .target_index = 0};
       }
     }
   }
 
-  return '\0';
+  return (CombatAction){0};
 }
