@@ -1,40 +1,34 @@
-CXX = g++
-CXXFLAGS = -Wall -Wextra -std=c++17 -I./src
-TARGET = build/game
 
-SRC_DIR = src
-BUILD_DIR = build
+CC = gcc
 
-# Automatically find every .cpp file
-SOURCES = $(wildcard $(SRC_DIR)/*.cpp)
+CFLAGS = -Wall -Wextra -Wpedantic -g -O0 \
+         -I. \
+         -Ilib \
+         -Ilib/buffer \
+         -Ilib/json
 
-# Convert src/file.cpp into build/file.o
-OBJECTS = $(patsubst $(SRC_DIR)/%.cpp,$(BUILD_DIR)/%.o,$(SOURCES))
+LDFLAGS =
 
-# Default target
+BUILD = build
+TARGET = $(BUILD)/game
+
+SOURCES = $(shell find src lib -type f -name '*.c')
+OBJECTS = $(patsubst %.c,$(BUILD)/%.o,$(SOURCES))
+
 all: $(TARGET)
 
-# Link object files
 $(TARGET): $(OBJECTS)
-	$(CXX) $(OBJECTS) -o $@
+	$(CC) $(OBJECTS) $(LDFLAGS) -o $@
 
-# Compile each .cpp file
-$(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) -MMD -MP -c $< -o $@
+$(BUILD)/%.o: %.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
 
-# Create build directory
-$(BUILD_DIR):
-	mkdir -p $(BUILD_DIR)
-
-# Include automatically generated header dependencies
--include $(OBJECTS:.o=.d)
-
-# Remove generated files
 clean:
-	rm -rf $(BUILD_DIR)
+	rm -rf $(BUILD)
 
-# Rebuild everything
-rebuild: clean all
+run: all
+	./$(TARGET)
 
-.PHONY: all clean rebuild
+.PHONY: all clean run
 
