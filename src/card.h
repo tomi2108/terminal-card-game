@@ -1,8 +1,12 @@
 #pragma once
 
 #include "element.h"
+#include "json.h"
+
+#include <stdbool.h>
 
 typedef enum {
+  EFFECT_NONE,
   EFFECT_DAMAGE,
   EFFECT_BLOCK,
   EFFECT_HEAL,
@@ -22,6 +26,9 @@ typedef struct {
   const char *name;
   int cost;
   Element element;
-  CardEffect effects[4];
+  CardEffect *effects;
   int effect_count;
+  bool starter;
 } Card;
+
+void card_parse(const t_json_value *json, Card *out);

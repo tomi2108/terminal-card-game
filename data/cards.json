@@ -1,0 +1,276 @@
+[
+  {
+    "id": 1,
+    "name": "Spark",
+    "cost": 1,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 6,
+        "element": "NONE"
+      }
+    ],
+    "starter": true
+  },
+  {
+    "id": 2,
+    "name": "Kindle",
+    "cost": 1,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 3,
+        "element": "NONE"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "value": 2,
+        "element": "FIRE"
+      }
+    ],
+    "starter": true
+  },
+  {
+    "id": 3,
+    "name": "Flame Guard",
+    "cost": 1,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "BLOCK",
+        "value": 5,
+        "element": "NONE"
+      },
+      {
+        "type": "DAMAGE",
+        "value": 2,
+        "element": "NONE"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 4,
+    "name": "Fireball",
+    "cost": 2,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 14,
+        "element": "NONE"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 5,
+    "name": "燃え盛る炎",
+    "cost": 2,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 8,
+        "element": "NONE"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "value": 3,
+        "element": "FIRE"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 6,
+    "name": "Ashen Recovery",
+    "cost": 1,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "HEAL",
+        "value": 3,
+        "element": "NONE"
+      },
+      {
+        "type": "GAIN_ENERGY",
+        "value": 1,
+        "element": "NONE"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 7,
+    "name": "Inferno",
+    "cost": 3,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 20,
+        "element": "NONE"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "value": 4,
+        "element": "FIRE"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 8,
+    "name": "Wildfire",
+    "cost": 2,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 5,
+        "element": "NONE"
+      },
+      {
+        "type": "DRAW",
+        "value": 1,
+        "element": "NONE"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 9,
+    "name": "Splash",
+    "cost": 1,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 5,
+        "element": "NONE"
+      }
+    ],
+    "starter": true
+  },
+  {
+    "id": 10,
+    "name": "Flowing Guard",
+    "cost": 1,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "BLOCK",
+        "value": 7,
+        "element": "NONE"
+      }
+    ],
+    "starter": true
+  },
+  {
+    "id": 11,
+    "name": "Undertow",
+    "cost": 1,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 4,
+        "element": "NONE"
+      },
+      {
+        "type": "BLOCK",
+        "value": 3,
+        "element": "NONE"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 12,
+    "name": "Healing Rain",
+    "cost": 2,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "HEAL",
+        "value": 8,
+        "element": "NONE"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 13,
+    "name": "Tidal Wave",
+    "cost": 2,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 13,
+        "element": "NONE"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 14,
+    "name": "Mist",
+    "cost": 1,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "BLOCK",
+        "value": 4,
+        "element": "NONE"
+      },
+      {
+        "type": "DRAW",
+        "value": 1,
+        "element": "NONE"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 15,
+    "name": "Crashing Current",
+    "cost": 2,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 8,
+        "element": "NONE"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "value": 3,
+        "element": "WATER"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 16,
+    "name": "Deep Reserves",
+    "cost": 1,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "GAIN_ENERGY",
+        "value": 1,
+        "element": "NONE"
+      },
+      {
+        "type": "BLOCK",
+        "value": 2,
+        "element": "NONE"
+      }
+    ],
+    "starter": false
+  }
+]

@@ -6,6 +6,7 @@ CFLAGS = -Wall -Wextra -Wpedantic -g -O0 \
          -Ilib \
          -Ilib/buffer \
          -Ilib/json
+CFLAGS += -DPROJECT_ROOT=\"$(CURDIR)\"
 
 LDFLAGS =
 
@@ -32,3 +33,8 @@ run: all
 
 .PHONY: all clean run
 
+compile_commands.json:
+	bear -- make clean all
+
+.PHONY: compile_commands
+compile_commands: compile_commands.json

@@ -10,3 +10,5 @@ typedef enum {
   ELEMENT_EARTH,
   ELEMENT_WIND
 } Element;
+
+Element element_parse(const char *element);
