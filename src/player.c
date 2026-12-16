@@ -43,16 +43,9 @@ void player_discard_card(Player *player, int card_index) {
 void player_destroy(Player *player) {
   if (!player)
     return;
-  for (int i = 0; i < arr_len(player->hand); i++)
-    card_destroy(&player->hand[i]);
   arr_free(player->hand);
-
-  for (int i = 0; i < arr_len(player->discard); i++)
-    card_destroy(&player->discard[i]);
   arr_free(player->discard);
-
   deck_destroy(&player->deck);
-  *player = (Player){0};
 }
 
 void player_gain_energy(Player *player, int energy) {

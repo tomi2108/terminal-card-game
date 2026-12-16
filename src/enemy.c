@@ -96,12 +96,6 @@ Enemy enemy_init(const EnemyDefinition *definition) {
                             .alive = true}};
 }
 
-void enemy_destroy(Enemy *enemy) {
-  if (!enemy)
-    return;
-  memset(enemy, 0, sizeof(*enemy));
-}
-
 void enemy_start_turn(Enemy *enemy) {
   enemy->entity.aura = enemy->definition->innate_aura;
 }

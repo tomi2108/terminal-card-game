@@ -33,10 +33,9 @@ void deck_recycle(Deck *deck, Card *discard) {
 }
 
 void deck_destroy(Deck *deck) {
-  for (int i = 0; i < arr_len(deck->cards); i++)
-    card_destroy(&deck->cards[i]);
+  if (!deck)
+    return;
   arr_free(deck->cards);
-  *deck = (Deck){0};
 }
 
 Deck deck_get_starter(Element element) {

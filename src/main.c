@@ -43,5 +43,6 @@ int main(void) {
   }
 
   ui_close();
+  player_destroy(&player);
   return 0;
 }

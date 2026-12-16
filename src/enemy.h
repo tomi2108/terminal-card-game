@@ -46,7 +46,6 @@ typedef struct {
 void enemy_definition_parse(const t_json_value *json, EnemyDefinition *out);
 
 Enemy enemy_init(const EnemyDefinition *definition);
-void enemy_destroy(Enemy *enemy);
 
 void enemy_select_attack(Enemy *enemy);
 void enemy_start_turn(Enemy *enemy);
