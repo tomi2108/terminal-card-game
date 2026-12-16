@@ -33,8 +33,7 @@ int main(void) {
 
   ui_init();
 
-  while (!WindowShouldClose() && combat.phase != TURN_VICTORY &&
-         combat.phase != TURN_DEFEAT) {
+  while (combat.phase != TURN_VICTORY && combat.phase != TURN_DEFEAT) {
     CombatAction action = {0};
     if (combat.phase == TURN_PLAYER)
       action = ui_get_input();

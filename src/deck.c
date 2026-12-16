@@ -50,7 +50,7 @@ Deck deck_get_starter(Element element) {
   deck.cards = calloc(DECK_LENGTH, sizeof(Card));
 
   for (int i = 0; i < count && deck.count < DECK_LENGTH; i++) {
-    if (cards[i].element != element)
+    if (cards[i].element != element || !cards[i].starter)
       continue;
 
     if (!card_clone(&cards[i], &deck.cards[deck.count]))

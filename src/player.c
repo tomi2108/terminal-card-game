@@ -33,8 +33,8 @@ void player_start_combat(Player *player) {
   player->discard = calloc(DECK_LENGTH, sizeof(Card));
   player->hand_count = 0;
   player->discard_count = 0;
-  int amount =
-      STARTING_CARDS < player->deck.count ? STARTING_CARDS : player->deck.count;
+  int amount = STARTING_CARDS - 1 < player->deck.count ? STARTING_CARDS - 1
+                                                       : player->deck.count;
   player_draw(player, amount);
 }
 

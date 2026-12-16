@@ -30,7 +30,7 @@ void resolve_card_effect(Player *player, Entity *target, CardEffect effect) {
     entity_heal(&player->entity, effect.value);
     break;
   case EFFECT_GAIN_ENERGY:
-    entity_gain_energy(target, effect.value);
+    entity_gain_energy(&player->entity, effect.value);
     break;
   case EFFECT_DRAW:
     player_draw(player, effect.value);

@@ -7,10 +7,9 @@ CFLAGS = -Wall -Wextra -Wpedantic -g -O0 \
          -Ilib/buffer \
          -Ilib/json
 CFLAGS += -DPROJECT_ROOT=\"$(CURDIR)\"
-CFLAGS += $(shell pkg-config --cflags raylib)
 
 LDFLAGS =
-LDFLAGS += $(shell pkg-config --libs raylib)
+LDFLAGS += -lncurses
 
 BUILD = build
 TARGET = $(BUILD)/game

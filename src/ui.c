@@ -1,27 +1,24 @@
 
 #include "ui.h"
 
-#include <raylib.h>
+#include <ncurses.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #define MAX_CARD_COLUMNS 4
-#define PANEL_PADDING 16
-#define CARD_GAP 12
-#define CARD_HEIGHT 190
-#define CARD_RADIUS 0.08f
+#define MAX_CARDS 64
 
-static const Color BACKGROUND = {20, 20, 20, 255};
-static const Color PANEL = {35, 35, 35, 255};
-static const Color CARD_BG = {42, 42, 42, 255};
-static const Color BORDER = {85, 85, 85, 255};
-static const Color TEXT = {235, 235, 235, 255};
-static const Color MUTED = {155, 155, 155, 255};
-static const Color BAR_BG = {65, 65, 65, 255};
-static const Color BAR_FILL = {190, 190, 190, 255};
+#define COLOR_DEFAULT 1
+#define COLOR_PANEL 2
+#define COLOR_SELECTED 3
+#define COLOR_MUTED 4
+#define COLOR_HEALTH 5
+#define COLOR_ENERGY 6
+#define COLOR_ENEMY 7
 
-static Rectangle card_bounds[MAX_CARD_COLUMNS * 16];
-static int card_bounds_count;
+static int selected_card = 0;
+static int card_count = 0;
 
 static const char *element_name(Element element) {
   switch (element) {
@@ -63,242 +60,254 @@ static const char *effect_name(EffectType type) {
   }
 }
 
+static void init_colors(void) {
+  if (!has_colors())
+    return;
+
+  start_color();
+  use_default_colors();
+
+  init_pair(COLOR_DEFAULT, COLOR_WHITE, -1);
+  init_pair(COLOR_PANEL, COLOR_CYAN, -1);
+  init_pair(COLOR_SELECTED, COLOR_BLACK, COLOR_WHITE);
+  init_pair(COLOR_MUTED, COLOR_WHITE, -1);
+  init_pair(COLOR_HEALTH, COLOR_GREEN, -1);
+  init_pair(COLOR_ENERGY, COLOR_YELLOW, -1);
+  init_pair(COLOR_ENEMY, COLOR_RED, -1);
+}
+
 void ui_init(void) {
-  SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_VSYNC_HINT);
-  InitWindow(1280, 800, "Terminal Card Game");
-  SetTargetFPS(60);
+  initscr();
+  cbreak();
+  noecho();
+  keypad(stdscr, TRUE);
+  curs_set(0);
+
+  set_escdelay(25);
+  init_colors();
+
+  timeout(100);
 }
 
-void ui_close(void) { CloseWindow(); }
+void ui_close(void) { endwin(); }
 
-static void ui_text(const char *text, int x, int y, int size, Color color) {
-  DrawText(text, x, y, size, color);
+static void draw_panel(int y, int x, int height, int width, const char *title) {
+  if (height < 2 || width < 2)
+    return;
+
+  attron(COLOR_PAIR(COLOR_PANEL));
+
+  mvaddch(y, x, ACS_ULCORNER);
+  mvhline(y, x + 1, ACS_HLINE, width - 2);
+  mvaddch(y, x + width - 1, ACS_URCORNER);
+
+  for (int i = 1; i < height - 1; i++) {
+    mvaddch(y + i, x, ACS_VLINE);
+    mvaddch(y + i, x + width - 1, ACS_VLINE);
+  }
+
+  mvaddch(y + height - 1, x, ACS_LLCORNER);
+  mvhline(y + height - 1, x + 1, ACS_HLINE, width - 2);
+  mvaddch(y + height - 1, x + width - 1, ACS_LRCORNER);
+
+  attron(A_BOLD);
+  mvprintw(y, x + 2, " %s ", title);
+  attroff(A_BOLD);
+
+  attroff(COLOR_PAIR(COLOR_PANEL));
 }
 
-static void ui_panel(Rectangle bounds) {
-  DrawRectangleRounded(bounds, 0.04f, 8, PANEL);
-  DrawRectangleRoundedLinesEx(bounds, 0.04f, 8, 1.0f, BORDER);
-}
-
-static void ui_hp_bar(int x, int y, int width, int hp, int max_hp) {
+static void draw_hp_bar(int y, int x, int width, int hp, int max_hp) {
   if (max_hp <= 0)
     max_hp = 1;
 
   if (hp < 0)
     hp = 0;
+
   if (hp > max_hp)
     hp = max_hp;
 
-  float ratio = (float)hp / max_hp;
+  if (width <= 0)
+    return;
 
-  Rectangle background = {(float)x, (float)y, (float)width, 12};
+  int filled = (hp * width) / max_hp;
 
-  Rectangle foreground = {(float)x, (float)y, width * ratio, 12};
+  attron(COLOR_PAIR(COLOR_HEALTH));
 
-  DrawRectangleRounded(background, 0.5f, 8, BAR_BG);
-  DrawRectangleRounded(foreground, 0.5f, 8, BAR_FILL);
+  for (int i = 0; i < filled; i++)
+    mvaddch(y, x + i, ACS_CKBOARD);
 
-  char value[32];
-  snprintf(value, sizeof(value), "%d / %d", hp, max_hp);
+  attroff(COLOR_PAIR(COLOR_HEALTH));
 
-  ui_text(value, x, y + 18, 16, MUTED);
+  attron(COLOR_PAIR(COLOR_MUTED));
+
+  for (int i = filled; i < width; i++)
+    mvaddch(y, x + i, ACS_CKBOARD);
+
+  mvprintw(y + 1, x, "%d/%d", hp, max_hp);
+
+  attroff(COLOR_PAIR(COLOR_MUTED));
 }
 
-static void ui_player(const Player *player) {
-  int width = GetScreenWidth();
-  int margin = 32;
+static void draw_player(const Player *player) {
+  int width = COLS - 2;
 
-  Rectangle bounds = {margin, 24, width - margin * 2, 110};
+  draw_panel(1, 1, 7, width, "PLAYER");
 
-  ui_panel(bounds);
+  mvprintw(2, 3, "%s", player->entity.name ? player->entity.name : "Unknown");
 
-  ui_text("PLAYER", margin + PANEL_PADDING, 38, 18, MUTED);
+  mvprintw(4, 3, "HP");
 
-  ui_text(player->entity.name ? player->entity.name : "Unknown",
-          margin + PANEL_PADDING, 65, 24, TEXT);
+  draw_hp_bar(4, 7, 20, player->entity.hp, player->entity.max_hp);
 
-  int stats_x = margin + 300;
+  attron(COLOR_PAIR(COLOR_ENERGY) | A_BOLD);
+  mvprintw(4, 35, "ENERGY");
+  mvprintw(5, 35, "%d / %d", player->entity.energy, player->entity.max_energy);
+  attroff(COLOR_PAIR(COLOR_ENERGY) | A_BOLD);
 
-  ui_text("HEALTH", stats_x, 42, 14, MUTED);
-  ui_hp_bar(stats_x, 68, 180, player->entity.hp, player->entity.max_hp);
-
-  ui_text("ENERGY", stats_x + 230, 42, 14, MUTED);
-
-  char energy[32];
-  snprintf(energy, sizeof(energy), "%d / %d", player->entity.energy,
-           player->entity.max_energy);
-
-  ui_text(energy, stats_x + 230, 70, 22, TEXT);
-
-  ui_text("BLOCK", stats_x + 380, 42, 14, MUTED);
-
-  char block[16];
-  snprintf(block, sizeof(block), "%d", player->entity.block);
-
-  ui_text(block, stats_x + 380, 70, 22, TEXT);
+  mvprintw(4, 55, "BLOCK");
+  mvprintw(5, 55, "%d", player->entity.block);
 }
 
-static void ui_enemy(const Entity *enemy, int index, Rectangle bounds) {
-  ui_panel(bounds);
-
+static void draw_enemy(const Entity *enemy, int index, int y, int x,
+                       int width) {
   char title[64];
+
   snprintf(title, sizeof(title), "%s %d", enemy->name ? enemy->name : "Enemy",
            index + 1);
 
-  ui_text(title, bounds.x + PANEL_PADDING, bounds.y + 16, 20, TEXT);
+  draw_panel(y, x, 7, width, title);
 
   if (!enemy->alive || enemy->hp <= 0) {
-    ui_text("DEFEATED", bounds.x + PANEL_PADDING, bounds.y + 55, 16, MUTED);
+    attron(COLOR_PAIR(COLOR_MUTED) | A_BOLD);
+    mvprintw(y + 2, x + 2, "DEFEATED");
+    attroff(COLOR_PAIR(COLOR_MUTED) | A_BOLD);
     return;
   }
 
-  ui_text("HEALTH", bounds.x + PANEL_PADDING, bounds.y + 54, 14, MUTED);
+  mvprintw(y + 2, x + 2, "HP");
 
-  ui_hp_bar(bounds.x + PANEL_PADDING, bounds.y + 78,
-            bounds.width - PANEL_PADDING * 2, enemy->hp, enemy->max_hp);
+  draw_hp_bar(y + 2, x + 7, width - 12, enemy->hp, enemy->max_hp);
 
-  char block[32];
-  snprintf(block, sizeof(block), "Block: %d", enemy->block);
-
-  ui_text(block, bounds.x + PANEL_PADDING, bounds.y + 115, 16, MUTED);
+  mvprintw(y + 4, x + 2, "Block: %d", enemy->block);
 }
 
-static void ui_enemies(const Combat *combat) {
+static void draw_enemies(const Combat *combat) {
   if (combat->entity_count <= 0)
     return;
 
-  int width = GetScreenWidth();
-  int margin = 32;
-  int gap = 16;
-
-  int available = width - margin * 2;
   int columns = combat->entity_count;
 
   if (columns > 4)
     columns = 4;
 
-  int panel_width = (available - gap * (columns - 1)) / columns;
+  int gap = 1;
+  int available = COLS - 2;
+  int width = (available - gap * (columns - 1)) / columns;
 
   for (int i = 0; i < combat->entity_count; i++) {
-    int column = i % columns;
+    int col = i % columns;
     int row = i / columns;
 
-    Rectangle bounds = {margin + column * (panel_width + gap), 160 + row * 150,
-                        panel_width, 140};
+    int x = 1 + col * (width + gap);
+    int y = 9 + row * 7;
 
-    ui_enemy(&combat->entities[i], i, bounds);
+    draw_enemy(&combat->entities[i], i, y, x, width);
   }
 }
 
-static void ui_card_effect(const CardEffect *effect, int x, int y) {
-  char line[128];
+static void draw_card(const Card *card, int index, int y, int x, int width,
+                      int height) {
+  bool selected = index == selected_card;
 
-  if (effect->type == EFFECT_APPLY_ELEMENT) {
-    snprintf(line, sizeof(line), "%s: %d %s", effect_name(effect->type),
-             effect->value, element_name(effect->element));
-  } else {
-    snprintf(line, sizeof(line), "%s: %d", effect_name(effect->type),
-             effect->value);
+  int color = selected ? COLOR_SELECTED : COLOR_DEFAULT;
+
+  attron(COLOR_PAIR(color) | (selected ? A_BOLD : A_NORMAL));
+
+  mvaddch(y, x, ACS_ULCORNER);
+  mvhline(y, x + 1, ACS_HLINE, width - 2);
+  mvaddch(y, x + width - 1, ACS_URCORNER);
+
+  for (int row = 1; row < height - 1; row++) {
+    mvaddch(y + row, x, ACS_VLINE);
+    mvhline(y + row, x + 1, ' ', width - 2);
+    mvaddch(y + row, x + width - 1, ACS_VLINE);
   }
 
-  ui_text(line, x, y, 16, MUTED);
-}
+  mvaddch(y + height - 1, x, ACS_LLCORNER);
+  mvhline(y + height - 1, x + 1, ACS_HLINE, width - 2);
+  mvaddch(y + height - 1, x + width - 1, ACS_LRCORNER);
 
-static void ui_card(const Card *card, int index, Rectangle bounds) {
-  Vector2 mouse = GetMousePosition();
-  bool hovered = CheckCollisionPointRec(mouse, bounds);
+  mvprintw(y + 1, x + 2, "[%d]", index + 1);
 
-  Color background = hovered ? (Color){65, 65, 65, 255} : CARD_BG;
-  Color border = hovered ? TEXT : BORDER;
+  mvprintw(y + 1, x + width - 12, "%d ENERGY", card->cost);
 
-  DrawRectangleRounded(bounds, CARD_RADIUS, 8, background);
-  DrawRectangleRoundedLinesEx(bounds, CARD_RADIUS, 8, 1.5f, border);
+  mvprintw(y + 2, x + 2, "%.*s", width - 5,
+           card->name ? card->name : "Unknown");
 
-  int x = (int)bounds.x + PANEL_PADDING;
-  int y = (int)bounds.y + PANEL_PADDING;
+  mvprintw(y + 3, x + 2, "Element: %s", element_name(card->element));
 
-  char number[16];
-  snprintf(number, sizeof(number), "[%d]", index + 1);
+  mvhline(y + 4, x + 2, ACS_HLINE, width - 4);
 
-  ui_text(number, x, y, 16, MUTED);
+  for (int i = 0; i < card->effect_count && i < height - 6; i++) {
+    char effect[128];
 
-  char cost[32];
-  snprintf(cost, sizeof(cost), "%d ENERGY", card->cost);
+    if (card->effects[i].type == EFFECT_APPLY_ELEMENT) {
+      snprintf(effect, sizeof(effect), "%s: %d %s",
+               effect_name(card->effects[i].type), card->effects[i].value,
+               element_name(card->effects[i].element));
+    } else {
+      snprintf(effect, sizeof(effect), "%s: %d",
+               effect_name(card->effects[i].type), card->effects[i].value);
+    }
 
-  int cost_width = MeasureText(cost, 14);
-
-  ui_text(cost, (int)(bounds.x + bounds.width - PANEL_PADDING - cost_width), y,
-          14, MUTED);
-
-  y += 28;
-
-  ui_text(card->name ? card->name : "Unknown", x, y, 22, TEXT);
-
-  y += 32;
-
-  char element[64];
-  snprintf(element, sizeof(element), "Element: %s",
-           element_name(card->element));
-
-  ui_text(element, x, y, 16, MUTED);
-
-  y += 34;
-
-  DrawLine(x, y, (int)(bounds.x + bounds.width - PANEL_PADDING), y, BORDER);
-
-  y += 14;
-
-  for (int i = 0; i < card->effect_count; i++) {
-    ui_card_effect(&card->effects[i], x, y);
-    y += 23;
+    mvprintw(y + 5 + i, x + 2, "%.*s", width - 4, effect);
   }
+
+  attroff(COLOR_PAIR(color) | (selected ? A_BOLD : A_NORMAL));
 }
 
-static void ui_hand(const Player *player) {
-  int width = GetScreenWidth();
-  int height = GetScreenHeight();
+static void draw_hand(const Player *player) {
+  int count = player->hand_count;
 
-  int margin = 32;
-  int gap = CARD_GAP;
+  card_count = count;
 
-  int columns = player->hand_count;
+  if (count <= 0) {
+    mvprintw(LINES - 5, 2, "No cards in hand");
+    return;
+  }
+
+  int columns = count;
 
   if (columns > MAX_CARD_COLUMNS)
     columns = MAX_CARD_COLUMNS;
 
-  if (columns <= 0) {
-    ui_text("No cards in hand", margin, height - 100, 18, MUTED);
-    return;
-  }
+  int rows = (count + columns - 1) / columns;
 
-  int available = width - margin * 2;
-  int card_width = (available - gap * (columns - 1)) / columns;
+  int gap = 1;
+  int margin = 1;
 
-  int rows = (player->hand_count + columns - 1) / columns;
-  int total_height = rows * CARD_HEIGHT + (rows - 1) * gap;
+  int available = COLS - margin * 2;
+  int width = (available - gap * (columns - 1)) / columns;
 
-  int start_y = height - total_height - 48;
+  int height = 9;
 
-  ui_text("YOUR HAND", margin, start_y - 30, 18, MUTED);
+  int start_y = LINES - (rows * height + (rows - 1) * gap) - 2;
 
-  card_bounds_count = 0;
+  mvprintw(start_y - 1, 2, "YOUR HAND");
 
-  for (int i = 0; i < player->hand_count; i++) {
-    int column = i % columns;
+  for (int i = 0; i < count && i < MAX_CARDS; i++) {
+    int col = i % columns;
     int row = i / columns;
 
-    Rectangle bounds = {margin + column * (card_width + gap),
-                        start_y + row * (CARD_HEIGHT + gap), card_width,
-                        CARD_HEIGHT};
+    int x = margin + col * (width + gap);
+    int y = start_y + row * (height + gap);
 
-    if (card_bounds_count < (int)(sizeof(card_bounds) / sizeof(card_bounds[0])))
-      card_bounds[card_bounds_count++] = bounds;
-
-    ui_card(&player->hand[i], i, bounds);
+    draw_card(&player->hand[i], i, y, x, width, height);
   }
 }
 
-static void ui_phase(const Combat *combat) {
+static void draw_phase(const Combat *combat) {
   const char *phase = "UNKNOWN";
 
   switch (combat->phase) {
@@ -316,51 +325,85 @@ static void ui_phase(const Combat *combat) {
     break;
   }
 
-  int width = GetScreenWidth();
-  int text_width = MeasureText(phase, 16);
-
-  ui_text(phase, width - text_width - 32, 12, 16, MUTED);
+  attron(A_BOLD);
+  mvprintw(0, COLS - (int)strlen(phase) - 2, "%s", phase);
+  attroff(A_BOLD);
 }
 
 void ui_draw(const Player *player, const Combat *combat) {
   if (!player || !combat)
     return;
 
-  BeginDrawing();
-  ClearBackground(BACKGROUND);
+  erase();
 
-  ui_phase(combat);
-  ui_player(player);
-  ui_enemies(combat);
+  if (LINES < 24 || COLS < 60) {
+    mvprintw(0, 0, "Terminal too small. Need at least 60x24.");
+    wnoutrefresh(stdscr);
+    doupdate();
+    return;
+  }
+
+  draw_phase(combat);
+  draw_player(player);
+  draw_enemies(combat);
 
   if (player->hand && player->hand_count > 0)
-    ui_hand(player);
+    draw_hand(player);
 
-  EndDrawing();
+  mvprintw(
+      LINES - 1, 2,
+      "[Arrows] Select  [Enter] Play  [1-9] Play  [Space] End Turn  [Q] Quit");
+
+  wnoutrefresh(stdscr);
+  doupdate();
 }
 
 CombatAction ui_get_input(void) {
-  if (IsKeyPressed(KEY_SPACE)) {
+  int key = getch();
+
+  switch (key) {
+  case KEY_LEFT:
+    if (selected_card > 0)
+      selected_card--;
+    break;
+
+  case KEY_RIGHT:
+    if (selected_card < card_count - 1)
+      selected_card++;
+    break;
+
+  case KEY_UP:
+    if (selected_card >= MAX_CARD_COLUMNS)
+      selected_card -= MAX_CARD_COLUMNS;
+    break;
+
+  case KEY_DOWN:
+    if (selected_card + MAX_CARD_COLUMNS < card_count)
+      selected_card += MAX_CARD_COLUMNS;
+    break;
+
+  case '\n':
+  case KEY_ENTER:
+    return (CombatAction){.type = COMBAT_ACTION_PLAY_CARD,
+                          .card_index = selected_card,
+                          .target_index = 0};
+
+  case ' ':
     return (CombatAction){.type = COMBAT_ACTION_END_TURN};
-  }
 
-  for (int i = 0; i < 9; i++) {
-    if (IsKeyPressed(KEY_ONE + i)) {
-      return (CombatAction){
-          .type = COMBAT_ACTION_PLAY_CARD, .card_index = i, .target_index = 0};
+  case 'q':
+  case 'Q':
+    return (CombatAction){.type = 0};
+
+  default:
+    if (key >= '1' && key <= '9') {
+      int index = key - '1';
+
+      return (CombatAction){.type = COMBAT_ACTION_PLAY_CARD,
+                            .card_index = index,
+                            .target_index = 0};
     }
-  }
-
-  if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-    Vector2 mouse = GetMousePosition();
-
-    for (int i = 0; i < card_bounds_count; i++) {
-      if (CheckCollisionPointRec(mouse, card_bounds[i])) {
-        return (CombatAction){.type = COMBAT_ACTION_PLAY_CARD,
-                              .card_index = i,
-                              .target_index = 0};
-      }
-    }
+    break;
   }
 
   return (CombatAction){0};
