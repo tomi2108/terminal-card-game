@@ -42,17 +42,17 @@ static const char *element_name(Element element) {
 static const char *effect_name(EffectType type) {
   switch (type) {
   case EFFECT_DAMAGE:
-    return "Damage";
+    return "Damages";
   case EFFECT_BLOCK:
-    return "Block";
+    return "Blocks";
   case EFFECT_HEAL:
-    return "Heal";
+    return "Heals";
   case EFFECT_APPLY_ELEMENT:
-    return "Apply element";
+    return "Applies element";
   case EFFECT_DRAW:
-    return "Draw";
+    return "Draws";
   case EFFECT_GAIN_ENERGY:
-    return "Gain energy";
+    return "Restores energy";
   default:
     return "Unknown";
   }
@@ -187,6 +187,11 @@ static void draw_enemy(const Enemy *enemy, int index, int y, int x, int width) {
   draw_hp_bar(y + 2, x + 7, width - 12, enemy->entity.hp, enemy->entity.max_hp);
 
   mvprintw(y + 4, x + 2, "Block: %d", enemy->entity.block);
+
+  mvprintw(y + 5, x + 2, "Intent: %s",
+           enemy->intent == -1
+               ? "Passing"
+               : enemy->definition->attacks[enemy->intent].name);
 }
 
 static void draw_enemies(const Combat *combat) {
@@ -242,7 +247,7 @@ static void draw_card(const Card *card, int index, int y, int x, int width,
   mvprintw(y + 2, x + 2, "%.*s", width - 5,
            card->name ? card->name : "Unknown");
 
-  mvprintw(y + 3, x + 2, "Element: %s", element_name(card->element));
+  mvprintw(y + 3, x + 2, "%s", element_name(card->element));
 
   mvhline(y + 4, x + 2, ACS_HLINE, width - 4);
 
@@ -250,9 +255,8 @@ static void draw_card(const Card *card, int index, int y, int x, int width,
     char effect[128];
 
     if (card->effects[i].type == EFFECT_APPLY_ELEMENT) {
-      snprintf(effect, sizeof(effect), "%s: %d %s",
-               effect_name(card->effects[i].type), card->effects[i].value,
-               element_name(card->effects[i].element));
+      snprintf(effect, sizeof(effect), "%s",
+               effect_name(card->effects[i].type));
     } else {
       snprintf(effect, sizeof(effect), "%s: %d",
                effect_name(card->effects[i].type), card->effects[i].value);

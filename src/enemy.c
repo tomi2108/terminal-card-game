@@ -87,6 +87,7 @@ void enemy_definition_parse(const t_json_value *json, EnemyDefinition *out) {
 
 Enemy enemy_init(const EnemyDefinition *definition) {
   return (Enemy){.definition = definition,
+                 .intent = -1,
                  .entity = {.name = definition->name,
                             .hp = definition->max_hp,
                             .max_hp = definition->max_hp,
@@ -101,12 +102,18 @@ void enemy_destroy(Enemy *enemy) {
   memset(enemy, 0, sizeof(*enemy));
 }
 
+void enemy_start_turn(Enemy *enemy) {
+  enemy->entity.aura = enemy->definition->innate_aura;
+}
+
 bool can_use_attack(EnemyAttack *attack) { return attack->weight > 0; }
 
-EnemyAttack *enemy_select_attack(Enemy *enemy) {
+void enemy_select_attack(Enemy *enemy) {
   const EnemyDefinition *definition = enemy->definition;
-  if (!definition->attacks || definition->attack_count <= 0)
-    return NULL;
+  if (!definition->attacks || definition->attack_count <= 0) {
+    enemy->intent = -1;
+    return;
+  }
 
   int total_weight = 0;
   for (int i = 0; i < definition->attack_count; i++) {
@@ -116,17 +123,20 @@ EnemyAttack *enemy_select_attack(Enemy *enemy) {
     total_weight += attack->weight;
   }
 
-  if (total_weight <= 0)
-    return NULL;
+  if (total_weight <= 0) {
+    enemy->intent = -1;
+    return;
+  }
+
   int roll = rand() % total_weight;
   for (int i = 0; i < definition->attack_count; i++) {
     EnemyAttack *attack = &definition->attacks[i];
     if (!can_use_attack(attack))
       continue;
-    if (roll < attack->weight)
-      return attack;
+    if (roll < attack->weight) {
+      enemy->intent = i;
+      return;
+    }
     roll -= attack->weight;
   }
-
-  return NULL;
 }

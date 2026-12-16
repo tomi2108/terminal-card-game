@@ -23,24 +23,25 @@ void resolve_enemy_attack(Player *player, Enemy *enemy, EnemyAttack *attack) {
     break;
   }
 }
-
-void enemy_begin_turn(Enemy *enemy) {
-  enemy->entity.aura = enemy->definition->innate_aura;
-}
-
 static void enemy_turn(Combat *combat, Player *player) {
   for (int i = 0; i < combat->enemy_count; i++) {
     Enemy *enemy = &combat->enemies[i];
     if (!entity_is_alive(&enemy->entity))
       continue;
-    enemy_begin_turn(enemy);
-    EnemyAttack *attack = enemy_select_attack(enemy);
-    if (attack == NULL)
+    enemy_start_turn(enemy);
+    if (enemy->intent == -1)
       break;
+    EnemyAttack *attack = &enemy->definition->attacks[enemy->intent];
     resolve_enemy_attack(player, enemy, attack);
     if (!entity_is_alive(&player->entity))
       break;
   }
+}
+
+void player_turn(Combat *combat, Player *player) {
+  for (int i = 0; i < combat->enemy_count; i++)
+    enemy_select_attack(&combat->enemies[i]);
+  player_start_turn(player);
 }
 
 void resolve_card_effect(Player *player, Enemy *target, CardEffect effect) {
@@ -109,7 +110,7 @@ void combat_start(Combat *combat, Player *player, Enemy *enemies,
   combat->enemy_count = enemy_count;
   combat->phase = TURN_PLAYER;
   player_start_combat(player);
-  player_start_turn(player);
+  player_turn(combat, player);
 }
 
 CombatPhase combat_turn(Combat *combat, Player *player, CombatAction action) {
@@ -140,7 +141,7 @@ CombatPhase combat_turn(Combat *combat, Player *player, CombatAction action) {
     enemy_turn(combat, player);
     combat_validate(combat, player);
     if (combat->phase == TURN_ENEMIES) {
-      player_start_turn(player);
+      player_turn(combat, player);
       combat->phase = TURN_PLAYER;
     }
   }
