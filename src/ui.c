@@ -195,10 +195,10 @@ static void draw_enemy(const Enemy *enemy, int index, int y, int x, int width) {
 }
 
 static void draw_enemies(const Combat *combat) {
-  if (combat->enemy_count <= 0)
+  if (arr_len(combat->enemies) <= 0)
     return;
 
-  int columns = combat->enemy_count;
+  int columns = arr_len(combat->enemies);
 
   if (columns > 4)
     columns = 4;
@@ -207,7 +207,7 @@ static void draw_enemies(const Combat *combat) {
   int available = COLS - 2;
   int width = (available - gap * (columns - 1)) / columns;
 
-  for (int i = 0; i < combat->enemy_count; i++) {
+  for (int i = 0; i < arr_len(combat->enemies); i++) {
     int col = i % columns;
     int row = i / columns;
 

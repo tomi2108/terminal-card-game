@@ -25,9 +25,12 @@ int main(void) {
 
   EnemyDefinition *definitions = data_manager_get_enemies();
 
-  Enemy enemies[] = {enemy_init(&definitions[0]), enemy_init(&definitions[0])};
+  Enemy *enemies = NULL;
+  arr_push(enemies, enemy_init(&definitions[0]));
+  arr_push(enemies, enemy_init(&definitions[0]));
+
   Combat combat;
-  combat_start(&combat, &player, enemies, 2);
+  combat_start(&combat, &player, enemies);
 
   ui_init();
 

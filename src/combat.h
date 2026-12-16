@@ -1,5 +1,6 @@
 #pragma once
 
+#include "da.h"
 #include "entity.h"
 #include "player.h"
 
@@ -24,11 +25,9 @@ typedef struct {
 
 typedef struct {
   Enemy *enemies;
-  int enemy_count;
   CombatPhase phase;
 } Combat;
 
-void combat_start(Combat *combat, Player *player, Enemy *enemies,
-                  int enemy_count);
+void combat_start(Combat *combat, Player *player, Enemy *enemies);
 
 CombatPhase combat_turn(Combat *combat, Player *player, CombatAction action);

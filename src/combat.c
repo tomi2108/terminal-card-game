@@ -24,7 +24,7 @@ void resolve_enemy_attack(Player *player, Enemy *enemy, EnemyAttack *attack) {
   }
 }
 static void enemy_turn(Combat *combat, Player *player) {
-  for (int i = 0; i < combat->enemy_count; i++) {
+  for (int i = 0; i < arr_len(combat->enemies); i++) {
     Enemy *enemy = &combat->enemies[i];
     if (!entity_is_alive(&enemy->entity))
       continue;
@@ -39,7 +39,7 @@ static void enemy_turn(Combat *combat, Player *player) {
 }
 
 void player_turn(Combat *combat, Player *player) {
-  for (int i = 0; i < combat->enemy_count; i++)
+  for (int i = 0; i < arr_len(combat->enemies); i++)
     enemy_select_attack(&combat->enemies[i]);
   player_start_turn(player);
 }
@@ -96,7 +96,7 @@ static void combat_validate(Combat *combat, Player *player) {
   }
 
   int alive = 0;
-  for (int i = 0; i < combat->enemy_count; i++) {
+  for (int i = 0; i < arr_len(combat->enemies); i++) {
     if (entity_is_alive(&combat->enemies[i].entity))
       alive++;
   }
@@ -104,10 +104,8 @@ static void combat_validate(Combat *combat, Player *player) {
     combat->phase = TURN_VICTORY;
 }
 
-void combat_start(Combat *combat, Player *player, Enemy *enemies,
-                  int enemy_count) {
+void combat_start(Combat *combat, Player *player, Enemy *enemies) {
   combat->enemies = enemies;
-  combat->enemy_count = enemy_count;
   combat->phase = TURN_PLAYER;
   player_start_combat(player);
   player_turn(combat, player);
