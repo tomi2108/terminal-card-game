@@ -1,11 +1,8 @@
 #include "deck.h"
 
-void deck_reset(Deck *deck) {
-  deck->top = deck->count - 1;
-  deck_shuffle(deck);
-}
-
 Card deck_draw(Deck *deck) {
+  if (deck_is_empty(deck))
+    return (Card){0};
   Card card = deck->cards[deck->top];
   deck->cards[deck->top] = (Card){0};
   deck->top--;
@@ -24,14 +21,13 @@ void deck_shuffle(Deck *deck) {
 bool deck_is_empty(Deck *deck) { return !deck || deck->top < 0; }
 
 void deck_recycle(Deck *deck, Card *discard, int *discard_count) {
-  deck->top = 0;
   for (int i = 0; i < *discard_count; i++) {
-    deck->cards[deck->top++] = discard[i];
+    deck->top++;
+    deck->cards[deck->top] = discard[i];
     discard[i] = (Card){0};
   }
-
   *discard_count = 0;
-  deck_reset(deck);
+  deck_shuffle(deck);
 }
 
 void deck_destroy(Deck *deck) {
@@ -54,7 +50,7 @@ Deck deck_get_starter(Element element) {
   deck.cards = calloc(DECK_LENGTH, sizeof(Card));
 
   for (int i = 0; i < count && deck.count < DECK_LENGTH; i++) {
-    if (cards[i].element != element || !cards[i].starter)
+    if (cards[i].element != element)
       continue;
 
     if (!card_clone(&cards[i], &deck.cards[deck.count]))

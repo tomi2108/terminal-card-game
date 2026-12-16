@@ -16,7 +16,13 @@ Player get_player(void) {
 void player_draw(Player *player) {
   if (deck_is_empty(&player->deck))
     deck_recycle(&player->deck, player->discard, &player->discard_count);
+
+  if (deck_is_empty(&player->deck))
+    return;
+
   Card card = deck_draw(&player->deck);
+  if (!card.id)
+    return;
   player->hand[player->hand_count++] = card;
 }
 
