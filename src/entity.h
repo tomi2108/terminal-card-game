@@ -17,3 +17,7 @@ typedef struct {
 
 void entity_take_damage(Entity *entity, int dmg);
 Entity get_enemy(void);
+
+void entity_add_block(Entity *target, int block);
+void entity_heal(Entity *target, int heal);
+void entity_gain_energy(Entity *target, int energy);

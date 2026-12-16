@@ -13,17 +13,19 @@ Player get_player(void) {
   };
 }
 
-void player_draw(Player *player) {
-  if (deck_is_empty(&player->deck))
-    deck_recycle(&player->deck, player->discard, &player->discard_count);
+void player_draw(Player *player, int amount) {
+  for (int i = 0; i < amount; i++) {
+    if (deck_is_empty(&player->deck))
+      deck_recycle(&player->deck, player->discard, &player->discard_count);
 
-  if (deck_is_empty(&player->deck))
-    return;
+    if (deck_is_empty(&player->deck))
+      return;
 
-  Card card = deck_draw(&player->deck);
-  if (!card.id)
-    return;
-  player->hand[player->hand_count++] = card;
+    Card card = deck_draw(&player->deck);
+    if (!card.id)
+      return;
+    player->hand[player->hand_count++] = card;
+  }
 }
 
 void player_start_combat(Player *player) {
@@ -31,12 +33,13 @@ void player_start_combat(Player *player) {
   player->discard = calloc(DECK_LENGTH, sizeof(Card));
   player->hand_count = 0;
   player->discard_count = 0;
-  for (int i = 0; i < STARTING_CARDS - 1 && i < player->deck.count - 1; i++)
-    player_draw(player);
+  int amount =
+      STARTING_CARDS < player->deck.count ? STARTING_CARDS : player->deck.count;
+  player_draw(player, amount);
 }
 
 void player_start_turn(Player *player) {
-  player_draw(player);
+  player_draw(player, 1);
   player->entity.energy = player->entity.max_energy;
 }
 

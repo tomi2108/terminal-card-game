@@ -1,4 +1,7 @@
 #include "combat.h"
+#include "src/card.h"
+#include "src/entity.h"
+#include "src/player.h"
 
 static void enemy_turn(Combat *combat, Player *player) {
   for (int i = 0; i < combat->entity_count; i++) {
@@ -11,12 +14,48 @@ static void enemy_turn(Combat *combat, Player *player) {
   }
 }
 
-static void player_play_card(Combat *combat, Player *player, int card_index,
-                             int target_index) {
+void resolve_card_effect(Player *player, Entity *target, CardEffect effect) {
+  switch (effect.type) {
+  case EFFECT_DAMAGE:
+    entity_take_damage(target, effect.value);
+    break;
+  case EFFECT_APPLY_ELEMENT:
+    // TODO: check reactions and apply reactions
+    target->aura = effect.element;
+    break;
+  case EFFECT_BLOCK:
+    entity_add_block(&player->entity, effect.value);
+    break;
+  case EFFECT_HEAL:
+    entity_heal(&player->entity, effect.value);
+    break;
+  case EFFECT_GAIN_ENERGY:
+    entity_gain_energy(target, effect.value);
+    break;
+  case EFFECT_DRAW:
+    player_draw(player, effect.value);
+    break;
+  default:
+    break;
+  }
+}
+
+void resolve_card_effects(Player *player, Entity *target, Card *card) {
+  for (int i = 0; i < card->effect_count; i++) {
+    CardEffect effect = card->effects[i];
+    resolve_card_effect(player, target, effect);
+  }
+}
+
+void player_play_card(Combat *combat, Player *player, int card_index,
+                      int target_index) {
   Card *card = &player->hand[card_index];
   Entity *target = &combat->entities[target_index];
+  if (player->entity.energy < card->cost)
+    return;
+
   player->entity.energy -= card->cost;
-  entity_take_damage(target, 10);
+  resolve_card_effects(player, target, card);
   player_discard_card(player, card_index);
 }
 

@@ -20,7 +20,7 @@ typedef struct Player {
 
 Player get_player(void);
 
-void player_draw(Player *player);
+void player_draw(Player *player, int amount);
 void player_discard_card(Player *player, int card_index);
 
 void player_start_combat(Player *player);
