@@ -359,7 +359,7 @@ void ui_draw(const Player *player, const Combat *combat) {
   doupdate();
 }
 
-CombatAction ui_get_input(void) {
+CombatAction ui_get_action(void) {
   int key = getch();
 
   switch (key) {

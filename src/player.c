@@ -2,11 +2,11 @@
 #include "deck.h"
 
 Player get_player(void) {
-  Entity entity = {.alive = true, .hp = 50, .max_hp = 50, .name = "Tomi"};
+  Entity entity = {.alive = true, .hp = 500, .max_hp = 500, .name = "Tomi"};
   return (Player){
       .entity = entity,
-      .energy = 3,
-      .max_energy = 3,
+      .energy = 500,
+      .max_energy = 500,
   };
 }
 

@@ -112,7 +112,7 @@ void combat_start(Combat *combat, Player *player, Enemy *enemies) {
 }
 
 CombatPhase combat_turn(Combat *combat, Player *player, CombatAction action) {
-  if (combat->phase == TURN_VICTORY || combat->phase == TURN_DEFEAT)
+  if (combat_ended(combat))
     return combat->phase;
 
   if (combat->phase == TURN_PLAYER) {
@@ -138,10 +138,16 @@ CombatPhase combat_turn(Combat *combat, Player *player, CombatAction action) {
   if (combat->phase == TURN_ENEMIES) {
     enemy_turn(combat, player);
     combat_validate(combat, player);
-    if (combat->phase == TURN_ENEMIES) {
-      player_turn(combat, player);
+    if (!combat_ended(combat)) {
       combat->phase = TURN_PLAYER;
+      player_turn(combat, player);
     }
   }
   return combat->phase;
+}
+
+bool combat_won(Combat *combat) { return combat->phase == TURN_VICTORY; }
+bool combat_lost(Combat *combat) { return combat->phase == TURN_DEFEAT; }
+bool combat_ended(Combat *combat) {
+  return combat_won(combat) || combat_lost(combat);
 }

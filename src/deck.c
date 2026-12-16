@@ -4,9 +4,12 @@
 Card deck_draw(Deck *deck) {
   if (deck_is_empty(deck))
     return (Card){0};
+
+  assert(deck->top == arr_len(deck->cards) - 1);
   Card card = deck->cards[deck->top];
   arr_remove(deck->cards, deck->top);
   deck->top--;
+  assert(deck->top == arr_len(deck->cards) - 1);
   return card;
 }
 
@@ -22,13 +25,17 @@ void deck_shuffle(Deck *deck) {
 bool deck_is_empty(Deck *deck) { return !deck || deck->top < 0; }
 
 void deck_recycle(Deck *deck, Card *discard) {
-  if (!discard)
+  if (!deck || !discard)
     return;
-  for (int i = 0; i < arr_len(discard); i++) {
-    deck->top++;
+
+  for (int i = arr_len(discard) - 1; i >= 0; i--) {
     arr_push(deck->cards, discard[i]);
-    arr_remove(discard, i);
+    deck->top++;
   }
+
+  while (arr_len(discard) > 0)
+    arr_remove(discard, 0);
+
   deck_shuffle(deck);
 }
 
