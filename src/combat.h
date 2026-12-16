@@ -32,5 +32,6 @@ void combat_start(Combat *combat, Player *player, Enemy *enemies);
 bool combat_won(Combat *combat);
 bool combat_lost(Combat *combat);
 bool combat_ended(Combat *combat);
+int combat_alive_enemies(Combat *combat);
 
 CombatPhase combat_turn(Combat *combat, Player *player, CombatAction action);

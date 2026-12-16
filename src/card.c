@@ -48,3 +48,17 @@ void card_parse(const t_json_value *json, Card *out) {
     out->effect_count++;
   }
 }
+
+bool card_requires_target(Card *card) {
+  for (int i = 0; i < card->effect_count; i++) {
+    switch (card->effects[i].type) {
+    case EFFECT_DAMAGE:
+    case EFFECT_APPLY_ELEMENT:
+      return true;
+    default:
+      break;
+    }
+  }
+
+  return false;
+}

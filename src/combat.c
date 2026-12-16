@@ -95,12 +95,7 @@ static void combat_validate(Combat *combat, Player *player) {
     return;
   }
 
-  int alive = 0;
-  for (int i = 0; i < arr_len(combat->enemies); i++) {
-    if (entity_is_alive(&combat->enemies[i].entity))
-      alive++;
-  }
-  if (alive == 0)
+  if (combat_alive_enemies(combat) == 0)
     combat->phase = TURN_VICTORY;
 }
 
@@ -150,4 +145,13 @@ bool combat_won(Combat *combat) { return combat->phase == TURN_VICTORY; }
 bool combat_lost(Combat *combat) { return combat->phase == TURN_DEFEAT; }
 bool combat_ended(Combat *combat) {
   return combat_won(combat) || combat_lost(combat);
+}
+
+int combat_alive_enemies(Combat *combat) {
+  int count = 0;
+  for (int i = 0; i < arr_len(combat->enemies); i++) {
+    if (entity_is_alive(&combat->enemies[i].entity))
+      count++;
+  }
+  return count;
 }

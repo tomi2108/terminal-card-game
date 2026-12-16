@@ -1,5 +1,6 @@
-
 #include "ui.h"
+#include "combat.h"
+#include "entity.h"
 
 #include <ncurses.h>
 #include <stdio.h>
@@ -15,10 +16,17 @@
 #define COLOR_ENERGY 6
 #define COLOR_ENEMY 7
 
+typedef enum { UI_SELECT_CARD, UI_SELECT_TARGET } UIState;
+
+static UIState ui_state = UI_SELECT_CARD;
+
 static int selected_card = 0;
+static int selected_enemy = 0;
+static int pending_card = -1;
+
 static int card_count = 0;
 
-static const char *element_name(Element element) {
+static char *element_name(Element element) {
   switch (element) {
   case ELEMENT_FIRE:
     return "Fire";
@@ -39,7 +47,7 @@ static const char *element_name(Element element) {
   }
 }
 
-static const char *effect_name(EffectType type) {
+static char *effect_name(EffectType type) {
   switch (type) {
   case EFFECT_DAMAGE:
     return "Damages";
@@ -89,7 +97,7 @@ void ui_init(void) {
 
 void ui_close(void) { endwin(); }
 
-static void draw_panel(int y, int x, int height, int width, const char *title) {
+static void draw_panel(int y, int x, int height, int width, char *title) {
   if (height < 2 || width < 2)
     return;
 
@@ -118,36 +126,35 @@ static void draw_panel(int y, int x, int height, int width, const char *title) {
 static void draw_hp_bar(int y, int x, int width, int hp, int max_hp) {
   if (max_hp <= 0)
     max_hp = 1;
-
   if (hp < 0)
     hp = 0;
-
   if (hp > max_hp)
     hp = max_hp;
-
   if (width <= 0)
     return;
-
   int filled = (hp * width) / max_hp;
-
   attron(COLOR_PAIR(COLOR_HEALTH));
-
   for (int i = 0; i < filled; i++)
     mvaddch(y, x + i, ACS_CKBOARD);
-
   attroff(COLOR_PAIR(COLOR_HEALTH));
-
   attron(COLOR_PAIR(COLOR_MUTED));
-
   for (int i = filled; i < width; i++)
     mvaddch(y, x + i, ACS_CKBOARD);
-
   mvprintw(y + 1, x, "%d/%d", hp, max_hp);
-
   attroff(COLOR_PAIR(COLOR_MUTED));
 }
 
-static void draw_player(const Player *player) {
+static int next_alive_enemy(Combat *combat, int current, int direction) {
+  int count = arr_len(combat->enemies);
+  for (int i = 0; i < count; i++) {
+    current = (current + direction + count) % count;
+    if (entity_is_alive(&combat->enemies[current].entity))
+      return current;
+  }
+  return -1;
+}
+
+static void draw_player(Player *player) {
   int width = COLS - 2;
 
   draw_panel(1, 1, 7, width, "PLAYER");
@@ -167,15 +174,23 @@ static void draw_player(const Player *player) {
   mvprintw(5, 55, "%d", player->entity.block);
 }
 
-static void draw_enemy(const Enemy *enemy, int index, int y, int x, int width) {
+static void draw_enemy(Enemy *enemy, int index, int y, int x, int width) {
   char title[64];
+
+  bool selected = ui_state == UI_SELECT_TARGET && index == selected_enemy;
 
   snprintf(title, sizeof(title), "%s %d",
            enemy->entity.name ? enemy->entity.name : "Enemy", index + 1);
 
   draw_panel(y, x, 7, width, title);
 
-  if (!enemy->entity.alive || enemy->entity.hp <= 0) {
+  if (selected) {
+    attron(COLOR_PAIR(COLOR_SELECTED) | A_BOLD);
+    mvprintw(y, x + 2, " > %s ", title);
+    attroff(COLOR_PAIR(COLOR_SELECTED) | A_BOLD);
+  }
+
+  if (!entity_is_alive(&enemy->entity)) {
     attron(COLOR_PAIR(COLOR_MUTED) | A_BOLD);
     mvprintw(y + 2, x + 2, "DEFEATED");
     attroff(COLOR_PAIR(COLOR_MUTED) | A_BOLD);
@@ -194,7 +209,7 @@ static void draw_enemy(const Enemy *enemy, int index, int y, int x, int width) {
                : enemy->definition->attacks[enemy->intent].name);
 }
 
-static void draw_enemies(const Combat *combat) {
+static void draw_enemies(Combat *combat) {
   if (arr_len(combat->enemies) <= 0)
     return;
 
@@ -218,7 +233,7 @@ static void draw_enemies(const Combat *combat) {
   }
 }
 
-static void draw_card(const Card *card, int index, int y, int x, int width,
+static void draw_card(Card *card, int index, int y, int x, int width,
                       int height) {
   bool selected = index == selected_card;
 
@@ -268,7 +283,7 @@ static void draw_card(const Card *card, int index, int y, int x, int width,
   attroff(COLOR_PAIR(color) | (selected ? A_BOLD : A_NORMAL));
 }
 
-static void draw_hand(const Player *player) {
+static void draw_hand(Player *player) {
   int count = arr_len(player->hand);
 
   card_count = count;
@@ -308,8 +323,8 @@ static void draw_hand(const Player *player) {
   }
 }
 
-static void draw_phase(const Combat *combat) {
-  const char *phase = "UNKNOWN";
+static void draw_phase(Combat *combat) {
+  char *phase = "UNKNOWN";
 
   switch (combat->phase) {
   case TURN_PLAYER:
@@ -331,7 +346,7 @@ static void draw_phase(const Combat *combat) {
   attroff(A_BOLD);
 }
 
-void ui_draw(const Player *player, const Combat *combat) {
+void ui_draw(Player *player, Combat *combat) {
   if (!player || !combat)
     return;
 
@@ -351,17 +366,71 @@ void ui_draw(const Player *player, const Combat *combat) {
   if (player->hand && arr_len(player->hand) > 0)
     draw_hand(player);
 
-  mvprintw(
-      LINES - 1, 2,
-      "[Arrows] Select  [Enter] Play  [1-9] Play  [Space] End Turn  [Q] Quit");
+  if (ui_state == UI_SELECT_TARGET) {
+    mvprintw(LINES - 1, 2,
+             "[Left/Right] Select Target  [Enter] Confirm  [Esc] Cancel");
+  } else {
+    mvprintw(LINES - 1, 2,
+             "[Arrows] Select Card  [Enter] Play  [1-9] Play  [Space] End Turn "
+             " [Q] Quit");
+  }
 
   wnoutrefresh(stdscr);
   doupdate();
 }
 
-CombatAction ui_get_action(void) {
+CombatAction ui_get_action(Player *player, Combat *combat) {
+  if (!player || !combat)
+    return (CombatAction){0};
+
+  card_count = arr_len(player->hand);
+
+  if (card_count <= 0) {
+    selected_card = 0;
+    ui_state = UI_SELECT_CARD;
+    pending_card = -1;
+  } else if (selected_card >= card_count) {
+    selected_card = card_count - 1;
+  }
+
   int key = getch();
 
+  // TARGET SELECTION
+  if (ui_state == UI_SELECT_TARGET) {
+    switch (key) {
+    case KEY_LEFT:
+      selected_enemy = next_alive_enemy(combat, selected_enemy, -1);
+      break;
+
+    case KEY_RIGHT:
+      selected_enemy = next_alive_enemy(combat, selected_enemy, 1);
+      break;
+
+    case '\n':
+    case KEY_ENTER:
+      if (pending_card >= 0 && pending_card < card_count) {
+
+        CombatAction action = {.type = COMBAT_ACTION_PLAY_CARD,
+                               .card_index = pending_card,
+                               .target_index = selected_enemy};
+
+        ui_state = UI_SELECT_CARD;
+        pending_card = -1;
+
+        return action;
+      }
+      break;
+
+    case 27: // ESC
+      ui_state = UI_SELECT_CARD;
+      pending_card = -1;
+      break;
+    }
+
+    return (CombatAction){0};
+  }
+
+  // CARD SELECTION
   switch (key) {
   case KEY_LEFT:
     if (selected_card > 0)
@@ -384,10 +453,23 @@ CombatAction ui_get_action(void) {
     break;
 
   case '\n':
-  case KEY_ENTER:
+  case KEY_ENTER: {
+    if (selected_card < 0 || selected_card >= card_count)
+      break;
+
+    Card *card = &player->hand[selected_card];
+
+    if (card_requires_target(card) && combat_alive_enemies(combat) > 1) {
+      pending_card = selected_card;
+      selected_enemy = next_alive_enemy(combat, -1, 1);
+      ui_state = UI_SELECT_TARGET;
+      break;
+    }
+
     return (CombatAction){.type = COMBAT_ACTION_PLAY_CARD,
                           .card_index = selected_card,
-                          .target_index = 0};
+                          .target_index = next_alive_enemy(combat, -1, 1)};
+  }
 
   case ' ':
     return (CombatAction){.type = COMBAT_ACTION_END_TURN};
@@ -400,10 +482,29 @@ CombatAction ui_get_action(void) {
     if (key >= '1' && key <= '9') {
       int index = key - '1';
 
+      if (index >= card_count)
+        break;
+
+      selected_card = index;
+
+      Card *card = &player->hand[index];
+
+      if (card_requires_target(card)) {
+        if (combat_alive_enemies(combat) <= 0)
+          break;
+
+        pending_card = index;
+        selected_enemy = next_alive_enemy(combat, -1, 1);
+        ui_state = UI_SELECT_TARGET;
+
+        break;
+      }
+
       return (CombatAction){.type = COMBAT_ACTION_PLAY_CARD,
                             .card_index = index,
                             .target_index = 0};
     }
+
     break;
   }
 

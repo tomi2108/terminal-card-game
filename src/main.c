@@ -20,7 +20,7 @@ bool run_combat(Combat *combat, Player *player, Enemy *enemies) {
   while (!combat_ended(combat)) {
     CombatAction action = {0};
     if (combat->phase == TURN_PLAYER)
-      action = ui_get_action();
+      action = ui_get_action(player, combat);
     combat_turn(combat, player, action);
     ui_draw(player, combat);
   }
@@ -38,6 +38,7 @@ int main(void) {
   EnemyDefinition *definitions = data_manager_get_enemies();
   Enemy *wave1 = NULL;
   arr_push(wave1, enemy_init(&definitions[0]));
+  arr_push(wave1, enemy_init(&definitions[0]));
 
   Combat combat;
   bool won = run_combat(&combat, &player, wave1);
@@ -48,7 +49,6 @@ int main(void) {
     arr_push(wave2, enemy_init(&definitions[0]));
     run_combat(&combat, &player, wave2);
   }
-
 
   ui_close();
   player_destroy(&player);
