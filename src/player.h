@@ -9,13 +9,14 @@
 
 typedef struct Player {
   Deck deck;
-  Entity entity;
 
   Card *hand;
   int hand_count;
 
   Card *discard;
   int discard_count;
+
+  Entity entity;
 } Player;
 
 Player get_player(void);

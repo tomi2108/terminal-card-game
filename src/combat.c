@@ -1,27 +1,63 @@
 #include "combat.h"
-#include "src/card.h"
-#include "src/entity.h"
-#include "src/player.h"
+#include "card.h"
+#include "enemy.h"
+#include "entity.h"
+#include "player.h"
 
-static void enemy_turn(Combat *combat, Player *player) {
-  for (int i = 0; i < combat->entity_count; i++) {
-    Entity *enemy = &combat->entities[i];
-
-    if (enemy->hp <= 0)
-      continue;
-
-    entity_take_damage(&player->entity, 1);
+void resolve_enemy_attack(Player *player, Enemy *enemy, EnemyAttack *attack) {
+  switch (attack->type) {
+  case ENEMY_ATTACK_DAMAGE:
+    entity_take_damage(&player->entity, attack->value);
+    break;
+  case ENEMY_ATTACK_APPLY_ELEMENT:
+    // TODO: resolve reactions
+    player->entity.aura = attack->element;
+    break;
+  case ENEMY_ATTACK_BLOCK:
+    entity_add_block(&enemy->entity, attack->value);
+    break;
+  case ENEMY_ATTACK_HEAL:
+    entity_heal(&enemy->entity, attack->value);
+    break;
+  case ENEMY_ATTACK_GAIN_ENERGY:
+    entity_gain_energy(&enemy->entity, attack->value);
+    break;
+  default:
+    break;
   }
 }
 
-void resolve_card_effect(Player *player, Entity *target, CardEffect effect) {
+void enemy_begin_turn(Enemy *enemy) {
+  enemy->entity.aura = enemy->definition->innate_aura;
+  enemy->entity.energy = enemy->definition->max_energy;
+}
+
+static void enemy_turn(Combat *combat, Player *player) {
+  for (int i = 0; i < combat->enemy_count; i++) {
+    Enemy *enemy = &combat->enemies[i];
+    if (!entity_is_alive(&enemy->entity))
+      continue;
+    enemy_begin_turn(enemy);
+    while (1) {
+      EnemyAttack *attack = enemy_select_attack(enemy);
+      if (attack == NULL)
+        break;
+      entity_deduct_energy(&enemy->entity, attack->cost);
+      resolve_enemy_attack(player, enemy, attack);
+      if (!entity_is_alive(&player->entity))
+        break;
+    }
+  }
+}
+
+void resolve_card_effect(Player *player, Enemy *target, CardEffect effect) {
   switch (effect.type) {
   case EFFECT_DAMAGE:
-    entity_take_damage(target, effect.value);
+    entity_take_damage(&target->entity, effect.value);
     break;
   case EFFECT_APPLY_ELEMENT:
     // TODO: check reactions and apply reactions
-    target->aura = effect.element;
+    target->entity.aura = effect.element;
     break;
   case EFFECT_BLOCK:
     entity_add_block(&player->entity, effect.value);
@@ -40,7 +76,7 @@ void resolve_card_effect(Player *player, Entity *target, CardEffect effect) {
   }
 }
 
-void resolve_card_effects(Player *player, Entity *target, Card *card) {
+void resolve_card_effects(Player *player, Enemy *target, Card *card) {
   for (int i = 0; i < card->effect_count; i++) {
     CardEffect effect = card->effects[i];
     resolve_card_effect(player, target, effect);
@@ -50,38 +86,35 @@ void resolve_card_effects(Player *player, Entity *target, Card *card) {
 void player_play_card(Combat *combat, Player *player, int card_index,
                       int target_index) {
   Card *card = &player->hand[card_index];
-  Entity *target = &combat->entities[target_index];
+  Enemy *target = &combat->enemies[target_index];
   if (player->entity.energy < card->cost)
     return;
 
-  player->entity.energy -= card->cost;
+  entity_deduct_energy(&player->entity, card->cost);
   resolve_card_effects(player, target, card);
   player_discard_card(player, card_index);
 }
 
 static void combat_validate(Combat *combat, Player *player) {
-  if (player->entity.hp <= 0) {
+  if (!entity_is_alive(&player->entity)) {
     combat->phase = TURN_DEFEAT;
     return;
   }
 
   int alive = 0;
-
-  for (int i = 0; i < combat->entity_count; i++) {
-    if (combat->entities[i].hp > 0)
+  for (int i = 0; i < combat->enemy_count; i++) {
+    if (entity_is_alive(&combat->enemies[i].entity))
       alive++;
   }
-
   if (alive == 0)
     combat->phase = TURN_VICTORY;
 }
 
-void combat_start(Combat *combat, Player *player, Entity *enemies,
+void combat_start(Combat *combat, Player *player, Enemy *enemies,
                   int enemy_count) {
-  combat->entities = enemies;
-  combat->entity_count = enemy_count;
+  combat->enemies = enemies;
+  combat->enemy_count = enemy_count;
   combat->phase = TURN_PLAYER;
-
   player_start_combat(player);
   player_start_turn(player);
 }

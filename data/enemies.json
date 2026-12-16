@@ -1,0 +1,31 @@
+[
+  {
+    "id": 1,
+    "name": "Water Slime",
+    "tier": 1,
+    "difficulty": "EASY",
+    "stats": {
+      "hp": 25,
+      "energy": 1,
+      "aura": "WATER"
+    },
+    "attacks": [
+      {
+        "name": "Body Slam",
+        "type": "DAMAGE",
+        "value": 5,
+        "cost": 1,
+        "element": "NONE",
+        "weight": 90
+      },
+      {
+        "name": "Harden",
+        "type": "BLOCK",
+        "value": 4,
+        "cost": 1,
+        "element": "NONE",
+        "weight": 10
+      }
+    ]
+  }
+]

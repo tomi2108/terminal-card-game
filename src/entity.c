@@ -1,4 +1,5 @@
 #include "entity.h"
+#include <assert.h>
 
 void entity_take_damage(Entity *entity, int dmg) {
   entity->block -= dmg;
@@ -6,25 +7,27 @@ void entity_take_damage(Entity *entity, int dmg) {
     entity->hp -= -entity->block;
     entity->block = 0;
   }
+  if (entity->hp <= 0) {
+    entity->alive = false;
+    entity->hp = 0;
+  }
 }
 
-Entity get_enemy(void) {
-  return (Entity){.alive = true,
-                  .energy = 3,
-                  .max_energy = 3,
-                  .hp = 30,
-                  .max_hp = 30,
-                  .name = "Goblin"};
+void entity_add_block(Entity *entity, int block) { entity->block += block; }
+void entity_heal(Entity *entity, int heal) {
+  entity->hp += heal;
+  if (entity->hp > entity->max_hp)
+    entity->hp = entity->max_hp;
+}
+void entity_gain_energy(Entity *entity, int energy) {
+  entity->energy += energy;
+  if (entity->energy > entity->max_energy)
+    entity->energy = entity->max_energy;
 }
 
-void entity_add_block(Entity *target, int block) { target->block += block; }
-void entity_heal(Entity *target, int heal) {
-  target->hp += heal;
-  if (target->hp > target->max_hp)
-    target->hp = target->max_hp;
+void entity_deduct_energy(Entity *entity, int energy) {
+  assert(entity->energy >= energy);
+  entity->energy -= energy;
 }
-void entity_gain_energy(Entity *target, int energy) {
-  target->energy += energy;
-  if (target->energy > target->max_energy)
-    target->energy = target->max_energy;
-}
+
+bool entity_is_alive(Entity *entity) { return entity->alive && entity->hp > 0; }

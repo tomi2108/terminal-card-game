@@ -21,27 +21,42 @@ t_json_value *load_file(const char *path) {
   buffer_destroy(buffer);
   return json;
 }
+#include "data.h"
 
-Card cards[512];
-int cards_count;
+static Card cards[MAX_CARDS];
+static int cards_count;
+static EnemyDefinition enemies[MAX_ENEMIES];
+static int enemies_count;
 
 Card *data_manager_get_cards(void) { return cards; }
 int data_manager_get_cards_count(void) { return cards_count; }
 
-void parse_cards(t_json_value *json) {
-  if (!json) {
-    // TODO: handle error
+EnemyDefinition *data_manager_get_enemies(void) { return enemies; }
+int data_manager_get_enemies_count(void) { return enemies_count; }
+
+static void parse_cards(t_json_value *json) {
+  if (!json)
     return;
-  }
   int count = json_array_size(json);
-  for (int i = 0; i < count; i++) {
+  for (int i = 0; i < count && cards_count < MAX_CARDS; i++) {
     Card card = {0};
     card_parse(json_array_get(json, i), &card);
-    cards[i] = card;
-    cards_count++;
+    cards[cards_count++] = card;
+  }
+}
+
+static void parse_enemies(t_json_value *json) {
+  if (!json)
+    return;
+  int count = json_array_size(json);
+  for (int i = 0; i < count && enemies_count < MAX_ENEMIES; i++) {
+    EnemyDefinition definition = {0};
+    enemy_definition_parse(json_array_get(json, i), &definition);
+    enemies[enemies_count++] = definition;
   }
 }
 
 void data_manager_init(void) {
   parse_cards(load_file(DATA_FOLDER "/cards.json"));
+  parse_enemies(load_file(DATA_FOLDER "/enemies.json"));
 }

@@ -3,11 +3,9 @@
 
 #include <ncurses.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 #define MAX_CARD_COLUMNS 4
-#define MAX_CARDS 64
 
 #define COLOR_DEFAULT 1
 #define COLOR_PANEL 2
@@ -169,16 +167,15 @@ static void draw_player(const Player *player) {
   mvprintw(5, 55, "%d", player->entity.block);
 }
 
-static void draw_enemy(const Entity *enemy, int index, int y, int x,
-                       int width) {
+static void draw_enemy(const Enemy *enemy, int index, int y, int x, int width) {
   char title[64];
 
-  snprintf(title, sizeof(title), "%s %d", enemy->name ? enemy->name : "Enemy",
-           index + 1);
+  snprintf(title, sizeof(title), "%s %d",
+           enemy->entity.name ? enemy->entity.name : "Enemy", index + 1);
 
   draw_panel(y, x, 7, width, title);
 
-  if (!enemy->alive || enemy->hp <= 0) {
+  if (!enemy->entity.alive || enemy->entity.hp <= 0) {
     attron(COLOR_PAIR(COLOR_MUTED) | A_BOLD);
     mvprintw(y + 2, x + 2, "DEFEATED");
     attroff(COLOR_PAIR(COLOR_MUTED) | A_BOLD);
@@ -187,16 +184,16 @@ static void draw_enemy(const Entity *enemy, int index, int y, int x,
 
   mvprintw(y + 2, x + 2, "HP");
 
-  draw_hp_bar(y + 2, x + 7, width - 12, enemy->hp, enemy->max_hp);
+  draw_hp_bar(y + 2, x + 7, width - 12, enemy->entity.hp, enemy->entity.max_hp);
 
-  mvprintw(y + 4, x + 2, "Block: %d", enemy->block);
+  mvprintw(y + 4, x + 2, "Block: %d", enemy->entity.block);
 }
 
 static void draw_enemies(const Combat *combat) {
-  if (combat->entity_count <= 0)
+  if (combat->enemy_count <= 0)
     return;
 
-  int columns = combat->entity_count;
+  int columns = combat->enemy_count;
 
   if (columns > 4)
     columns = 4;
@@ -205,14 +202,14 @@ static void draw_enemies(const Combat *combat) {
   int available = COLS - 2;
   int width = (available - gap * (columns - 1)) / columns;
 
-  for (int i = 0; i < combat->entity_count; i++) {
+  for (int i = 0; i < combat->enemy_count; i++) {
     int col = i % columns;
     int row = i / columns;
 
     int x = 1 + col * (width + gap);
     int y = 9 + row * 7;
 
-    draw_enemy(&combat->entities[i], i, y, x, width);
+    draw_enemy(&combat->enemies[i], i, y, x, width);
   }
 }
 

@@ -23,12 +23,12 @@ typedef struct {
 } CombatAction;
 
 typedef struct {
-  Entity *entities;
-  int entity_count;
+  Enemy *enemies;
+  int enemy_count;
   CombatPhase phase;
 } Combat;
 
-void combat_start(Combat *combat, Player *player, Entity *enemies,
+void combat_start(Combat *combat, Player *player, Enemy *enemies,
                   int enemy_count);
 
 CombatPhase combat_turn(Combat *combat, Player *player, CombatAction action);

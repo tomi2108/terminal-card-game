@@ -1,11 +1,11 @@
 #include "combat.h"
 #include "data.h"
 #include "deck.h"
+#include "enemy.h"
 #include "player.h"
 #include "ui.h"
 
 #include <raylib.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
 
@@ -23,11 +23,9 @@ int main(void) {
 
   player.deck = deck_get_starter(chosen_element);
 
-  Entity enemies[] = {
-      get_enemy(),
-      get_enemy(),
-  };
+  EnemyDefinition *definitions = data_manager_get_enemies();
 
+  Enemy enemies[] = {enemy_init(&definitions[0]), enemy_init(&definitions[0])};
   Combat combat;
   combat_start(&combat, &player, enemies, 2);
 
