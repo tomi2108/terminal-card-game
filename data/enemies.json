@@ -14,7 +14,6 @@
         "name": "Body Slam",
         "type": "DAMAGE",
         "value": 5,
-        "cost": 1,
         "element": "NONE",
         "weight": 90
       },
@@ -22,7 +21,6 @@
         "name": "Harden",
         "type": "BLOCK",
         "value": 4,
-        "cost": 1,
         "element": "NONE",
         "weight": 10
       }

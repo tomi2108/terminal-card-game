@@ -1,15 +1,13 @@
 #include "player.h"
 #include "deck.h"
+#include <math.h>
 
 Player get_player(void) {
-  Entity entity = {.alive = true,
-                   .energy = 3,
-                   .max_energy = 3,
-                   .hp = 50,
-                   .max_hp = 50,
-                   .name = "Tomi"};
+  Entity entity = {.alive = true, .hp = 50, .max_hp = 50, .name = "Tomi"};
   return (Player){
       .entity = entity,
+      .energy = 3,
+      .max_energy = 3,
   };
 }
 
@@ -40,7 +38,7 @@ void player_start_combat(Player *player) {
 
 void player_start_turn(Player *player) {
   player_draw(player, 1);
-  player->entity.energy = player->entity.max_energy;
+  player->energy = player->max_energy;
 }
 
 void player_discard_card(Player *player, int card_index) {
@@ -65,3 +63,15 @@ void player_destroy(Player *player) {
   deck_destroy(&player->deck);
   *player = (Player){0};
 }
+
+void player_gain_energy(Player *player, int energy) {
+  player->energy += energy;
+  if (player->energy > player->max_energy)
+    player->energy = player->max_energy;
+}
+
+void player_deduct_energy(Player *player, int energy) {
+  player->energy -= energy;
+  if (player->energy < 0)
+    player->energy = 0;
+};

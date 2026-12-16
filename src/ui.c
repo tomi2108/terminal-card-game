@@ -160,7 +160,7 @@ static void draw_player(const Player *player) {
 
   attron(COLOR_PAIR(COLOR_ENERGY) | A_BOLD);
   mvprintw(4, 35, "ENERGY");
-  mvprintw(5, 35, "%d / %d", player->entity.energy, player->entity.max_energy);
+  mvprintw(5, 35, "%d / %d", player->energy, player->max_energy);
   attroff(COLOR_PAIR(COLOR_ENERGY) | A_BOLD);
 
   mvprintw(4, 55, "BLOCK");

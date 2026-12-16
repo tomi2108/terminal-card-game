@@ -23,9 +23,7 @@ static const AttackTypeEntry attack_types[] = {
     {"DAMAGE", ENEMY_ATTACK_DAMAGE},
     {"BLOCK", ENEMY_ATTACK_BLOCK},
     {"HEAL", ENEMY_ATTACK_HEAL},
-    {"APPLY_ELEMENT", ENEMY_ATTACK_APPLY_ELEMENT},
-    {"GAIN_ENERGY", ENEMY_ATTACK_GAIN_ENERGY},
-};
+    {"APPLY_ELEMENT", ENEMY_ATTACK_APPLY_ELEMENT}};
 
 static EnemyDifficulty difficulty_parse(const char *name) {
   if (!name)
@@ -48,8 +46,6 @@ static EnemyAttackType attack_type_parse(const char *name) {
 }
 
 static void attack_parse(const t_json_value *json, EnemyAttack *out) {
-  out->cost = 0;
-  json_value_int(json_object_get(json, "cost"), &out->cost);
   out->name = json_value_string(json_object_get(json, "name"));
   out->type =
       attack_type_parse(json_value_string(json_object_get(json, "type")));
@@ -78,8 +74,6 @@ void enemy_definition_parse(const t_json_value *json, EnemyDefinition *out) {
   out->max_hp = 0;
   json_value_int(json_object_get(stats, "hp"), &out->max_hp);
 
-  out->max_energy = 0;
-  json_value_int(json_object_get(stats, "energy"), &out->max_energy);
   const char *aura = json_value_string(json_object_get(stats, "aura"));
   out->innate_aura = aura ? element_parse(aura) : ELEMENT_NONE;
 
@@ -97,8 +91,6 @@ Enemy enemy_init(const EnemyDefinition *definition) {
                             .hp = definition->max_hp,
                             .max_hp = definition->max_hp,
                             .block = 0,
-                            .energy = definition->max_energy,
-                            .max_energy = definition->max_energy,
                             .aura = definition->innate_aura,
                             .alive = true}};
 }
@@ -109,9 +101,7 @@ void enemy_destroy(Enemy *enemy) {
   memset(enemy, 0, sizeof(*enemy));
 }
 
-bool can_use_attack(Enemy *enemy, EnemyAttack *attack) {
-  return attack->cost <= enemy->entity.energy && attack->weight > 0;
-}
+bool can_use_attack(EnemyAttack *attack) { return attack->weight > 0; }
 
 EnemyAttack *enemy_select_attack(Enemy *enemy) {
   const EnemyDefinition *definition = enemy->definition;
@@ -121,7 +111,7 @@ EnemyAttack *enemy_select_attack(Enemy *enemy) {
   int total_weight = 0;
   for (int i = 0; i < definition->attack_count; i++) {
     EnemyAttack *attack = &definition->attacks[i];
-    if (!can_use_attack(enemy, attack))
+    if (!can_use_attack(attack))
       continue;
     total_weight += attack->weight;
   }
@@ -131,7 +121,7 @@ EnemyAttack *enemy_select_attack(Enemy *enemy) {
   int roll = rand() % total_weight;
   for (int i = 0; i < definition->attack_count; i++) {
     EnemyAttack *attack = &definition->attacks[i];
-    if (!can_use_attack(enemy, attack))
+    if (!can_use_attack(attack))
       continue;
     if (roll < attack->weight)
       return attack;

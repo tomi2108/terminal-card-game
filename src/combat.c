@@ -19,9 +19,6 @@ void resolve_enemy_attack(Player *player, Enemy *enemy, EnemyAttack *attack) {
   case ENEMY_ATTACK_HEAL:
     entity_heal(&enemy->entity, attack->value);
     break;
-  case ENEMY_ATTACK_GAIN_ENERGY:
-    entity_gain_energy(&enemy->entity, attack->value);
-    break;
   default:
     break;
   }
@@ -29,7 +26,6 @@ void resolve_enemy_attack(Player *player, Enemy *enemy, EnemyAttack *attack) {
 
 void enemy_begin_turn(Enemy *enemy) {
   enemy->entity.aura = enemy->definition->innate_aura;
-  enemy->entity.energy = enemy->definition->max_energy;
 }
 
 static void enemy_turn(Combat *combat, Player *player) {
@@ -38,15 +34,12 @@ static void enemy_turn(Combat *combat, Player *player) {
     if (!entity_is_alive(&enemy->entity))
       continue;
     enemy_begin_turn(enemy);
-    while (1) {
-      EnemyAttack *attack = enemy_select_attack(enemy);
-      if (attack == NULL)
-        break;
-      entity_deduct_energy(&enemy->entity, attack->cost);
-      resolve_enemy_attack(player, enemy, attack);
-      if (!entity_is_alive(&player->entity))
-        break;
-    }
+    EnemyAttack *attack = enemy_select_attack(enemy);
+    if (attack == NULL)
+      break;
+    resolve_enemy_attack(player, enemy, attack);
+    if (!entity_is_alive(&player->entity))
+      break;
   }
 }
 
@@ -66,7 +59,7 @@ void resolve_card_effect(Player *player, Enemy *target, CardEffect effect) {
     entity_heal(&player->entity, effect.value);
     break;
   case EFFECT_GAIN_ENERGY:
-    entity_gain_energy(&player->entity, effect.value);
+    player_gain_energy(player, effect.value);
     break;
   case EFFECT_DRAW:
     player_draw(player, effect.value);
@@ -87,10 +80,10 @@ void player_play_card(Combat *combat, Player *player, int card_index,
                       int target_index) {
   Card *card = &player->hand[card_index];
   Enemy *target = &combat->enemies[target_index];
-  if (player->entity.energy < card->cost)
+  if (player->energy < card->cost)
     return;
 
-  entity_deduct_energy(&player->entity, card->cost);
+  player_deduct_energy(player, card->cost);
   resolve_card_effects(player, target, card);
   player_discard_card(player, card_index);
 }

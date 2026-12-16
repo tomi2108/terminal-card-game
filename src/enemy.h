@@ -15,8 +15,7 @@ typedef enum {
   ENEMY_ATTACK_DAMAGE,
   ENEMY_ATTACK_BLOCK,
   ENEMY_ATTACK_HEAL,
-  ENEMY_ATTACK_APPLY_ELEMENT,
-  ENEMY_ATTACK_GAIN_ENERGY
+  ENEMY_ATTACK_APPLY_ELEMENT
 } EnemyAttackType;
 
 typedef struct {
@@ -25,7 +24,6 @@ typedef struct {
   int value;
   Element element;
   int weight;
-  int cost;
 } EnemyAttack;
 
 typedef struct {
@@ -34,7 +32,6 @@ typedef struct {
   EnemyDifficulty difficulty;
   int tier;
   int max_hp;
-  int max_energy;
   Element innate_aura;
   EnemyAttack *attacks;
   int attack_count;
