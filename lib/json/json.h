@@ -1,5 +1,4 @@
-#ifndef JSON_H
-#define JSON_H
+#pragma once
 
 #include "buffer.h"
 
@@ -61,12 +60,9 @@ int json_value_uint(const t_json_value *value, uint32_t *result);
 int json_value_double(const t_json_value *value, double *result);
 int json_value_bool(const t_json_value *value, bool *result);
 
-const t_json_value *json_object_get(
-    const t_json_value *object, const char *key);
-const t_json_value *json_array_get(
-    const t_json_value *array, size_t index);
+const t_json_value *json_object_get(const t_json_value *object,
+                                    const char *key);
+const t_json_value *json_array_get(const t_json_value *array, size_t index);
 
 size_t json_array_size(const t_json_value *array);
 size_t json_object_size(const t_json_value *object);
-
-#endif

@@ -1,5 +1,4 @@
-#ifndef UTILS_BUFFER_H_
-#define UTILS_BUFFER_H_
+#pragma once
 
 #include <stdint.h>
 #include <stdio.h>
@@ -102,9 +101,8 @@ char *buffer_read_string(t_buffer *buffer, uint32_t length);
 /**
  * @fn    buffer_dup
  * @param  buffer t_buffer to duplicate
- * @return A new buffer that must be destroyed with buffer_destroy(1) or NULL if error ocurred
+ * @return A new buffer that must be destroyed with buffer_destroy(1) or NULL if
+ * error ocurred
  * @brief  Creates a new buffer duplicated from the given buffer.
  */
 t_buffer *buffer_dup(t_buffer *buffer);
-
-#endif

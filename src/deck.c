@@ -1,10 +1,11 @@
 #include "deck.h"
+#include "da.h"
 
 Card deck_draw(Deck *deck) {
   if (deck_is_empty(deck))
     return (Card){0};
   Card card = deck->cards[deck->top];
-  deck->cards[deck->top] = (Card){0};
+  arr_remove(deck->cards, deck->top);
   deck->top--;
   return card;
 }
@@ -20,24 +21,21 @@ void deck_shuffle(Deck *deck) {
 
 bool deck_is_empty(Deck *deck) { return !deck || deck->top < 0; }
 
-void deck_recycle(Deck *deck, Card *discard, int *discard_count) {
-  for (int i = 0; i < *discard_count; i++) {
+void deck_recycle(Deck *deck, Card *discard) {
+  if (!discard)
+    return;
+  for (int i = 0; i < arr_len(discard); i++) {
     deck->top++;
-    deck->cards[deck->top] = discard[i];
-    discard[i] = (Card){0};
+    arr_push(deck->cards, discard[i]);
+    arr_remove(discard, i);
   }
-  *discard_count = 0;
   deck_shuffle(deck);
 }
 
 void deck_destroy(Deck *deck) {
-  if (!deck)
-    return;
-
-  for (int i = 0; i < deck->count; i++)
+  for (int i = 0; i < arr_len(deck->cards); i++)
     card_destroy(&deck->cards[i]);
-
-  free(deck->cards);
+  arr_free(deck->cards);
   *deck = (Deck){0};
 }
 
@@ -47,18 +45,12 @@ Deck deck_get_starter(Element element) {
   Card *cards = data_manager_get_cards();
   int count = data_manager_get_cards_count();
 
-  deck.cards = calloc(DECK_LENGTH, sizeof(Card));
-
-  for (int i = 0; i < count && deck.count < DECK_LENGTH; i++) {
+  for (int i = 0; i < count; i++) {
     if (cards[i].element != element || !cards[i].starter)
       continue;
-
-    if (!card_clone(&cards[i], &deck.cards[deck.count]))
-      continue;
-
-    deck.count++;
+    arr_push(deck.cards, cards[i]);
   }
 
-  deck.top = deck.count - 1;
+  deck.top = arr_len(deck.cards) - 1;
   return deck;
 }

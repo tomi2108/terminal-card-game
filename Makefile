@@ -5,7 +5,8 @@ CFLAGS = -Wall -Wextra -Wpedantic -g -O0 \
          -I. \
          -Ilib \
          -Ilib/buffer \
-         -Ilib/json
+         -Ilib/json    \
+         -Ilib/da
 CFLAGS += -DPROJECT_ROOT=\"$(CURDIR)\"
 
 LDFLAGS =

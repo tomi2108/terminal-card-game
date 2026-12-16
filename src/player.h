@@ -5,20 +5,15 @@
 #include "entity.h"
 
 #define STARTING_CARDS 4
-#define HAND_MAX_SIZE 64
 
 typedef struct Player {
-  Deck deck;
-
-  Card *hand;
-  int hand_count;
-
-  Card *discard;
-  int discard_count;
-
   int energy;
   int max_energy;
   Entity entity;
+
+  Deck deck;
+  Card *hand;
+  Card *discard;
 } Player;
 
 Player get_player(void);

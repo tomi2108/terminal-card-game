@@ -265,7 +265,7 @@ static void draw_card(const Card *card, int index, int y, int x, int width,
 }
 
 static void draw_hand(const Player *player) {
-  int count = player->hand_count;
+  int count = arr_len(player->hand);
 
   card_count = count;
 
@@ -344,7 +344,7 @@ void ui_draw(const Player *player, const Combat *combat) {
   draw_player(player);
   draw_enemies(combat);
 
-  if (player->hand && player->hand_count > 0)
+  if (player->hand && arr_len(player->hand) > 0)
     draw_hand(player);
 
   mvprintw(
