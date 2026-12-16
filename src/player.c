@@ -26,6 +26,12 @@ void player_draw(Player *player, int amount) {
 }
 
 void player_start_combat(Player *player) {
+  if (player->hand) {
+    while (arr_len(player->hand) > 0)
+      player_discard_card(player, 0);
+    deck_recycle(&player->deck, player->discard);
+  }
+
   int amount = STARTING_CARDS - 1;
   player_draw(player, amount);
 }

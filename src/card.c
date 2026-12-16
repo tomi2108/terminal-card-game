@@ -5,6 +5,11 @@ typedef struct {
   EffectType type;
 } EffectEntry;
 
+typedef struct {
+  const char *name;
+  TargetType type;
+} TargetEntry;
+
 static const EffectEntry effects[] = {
     {"DAMAGE", EFFECT_DAMAGE}, {"BLOCK", EFFECT_BLOCK},
     {"HEAL", EFFECT_HEAL},     {"APPLY_ELEMENT", EFFECT_APPLY_ELEMENT},
@@ -21,12 +26,30 @@ EffectType effect_type_parse(const char *name) {
   return EFFECT_NONE;
 }
 
+static const TargetEntry targets[] = {
+    {"ENEMY", TARGET_ENEMY},
+    {"ALL", TARGET_ALL_ENEMIES},
+    {"SELF", TARGET_SELF},
+};
+
+TargetType target_type_parse(const char *name) {
+  if (!name)
+    return TARGET_NONE;
+  for (size_t i = 0; i < sizeof(targets) / sizeof(targets[0]); i++) {
+    if (strcmp(name, targets[i].name) == 0)
+      return targets[i].type;
+  }
+  return TARGET_NONE;
+}
+
 void effect_parse(const t_json_value *json, CardEffect *out) {
   json_value_int(json_object_get(json, "value"), &out->value);
   out->element =
       element_parse(json_value_string(json_object_get(json, "element")));
   out->type =
       effect_type_parse(json_value_string(json_object_get(json, "type")));
+  out->target_type = target_type_parse(
+      json_value_string(json_object_get(json, "target_type")));
 }
 
 void card_parse(const t_json_value *json, Card *out) {
@@ -36,29 +59,23 @@ void card_parse(const t_json_value *json, Card *out) {
   json_value_bool(json_object_get(json, "starter"), &out->starter);
 
   out->name = json_value_string(json_object_get(json, "name"));
+  out->description = json_value_string(json_object_get(json, "description"));
   out->element =
       element_parse(json_value_string(json_object_get(json, "element")));
 
   const t_json_value *effects = json_object_get(json, "effects");
   int effects_count = json_array_size(effects);
-  out->effects = calloc(effects_count, sizeof(CardEffect));
-
   for (int i = 0; i < effects_count; i++) {
-    effect_parse(json_array_get(effects, i), &out->effects[i]);
-    out->effect_count++;
+    CardEffect effect = {0};
+    effect_parse(json_array_get(effects, i), &effect);
+    arr_push(out->effects, effect);
   }
 }
 
 bool card_requires_target(Card *card) {
-  for (int i = 0; i < card->effect_count; i++) {
-    switch (card->effects[i].type) {
-    case EFFECT_DAMAGE:
-    case EFFECT_APPLY_ELEMENT:
+  for (int i = 0; i < arr_len(card->effects); i++) {
+    if (card->effects[i].target_type == TARGET_ENEMY)
       return true;
-    default:
-      break;
-    }
   }
-
   return false;
 }

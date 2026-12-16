@@ -44,20 +44,20 @@ void player_turn(Combat *combat, Player *player) {
   player_start_turn(player);
 }
 
-void resolve_card_effect(Player *player, Enemy *target, CardEffect effect) {
+void resolve_card_effect(Player *player, Entity *entity, CardEffect effect) {
   switch (effect.type) {
   case EFFECT_DAMAGE:
-    entity_take_damage(&target->entity, effect.value);
+    entity_take_damage(entity, effect.value);
     break;
   case EFFECT_APPLY_ELEMENT:
     // TODO: check reactions and apply reactions
-    target->entity.aura = effect.element;
+    entity->aura = effect.element;
     break;
   case EFFECT_BLOCK:
-    entity_add_block(&player->entity, effect.value);
+    entity_add_block(entity, effect.value);
     break;
   case EFFECT_HEAL:
-    entity_heal(&player->entity, effect.value);
+    entity_heal(entity, effect.value);
     break;
   case EFFECT_GAIN_ENERGY:
     player_gain_energy(player, effect.value);
@@ -70,22 +70,35 @@ void resolve_card_effect(Player *player, Enemy *target, CardEffect effect) {
   }
 }
 
-void resolve_card_effects(Player *player, Enemy *target, Card *card) {
-  for (int i = 0; i < card->effect_count; i++) {
-    CardEffect effect = card->effects[i];
-    resolve_card_effect(player, target, effect);
-  }
-}
-
 void player_play_card(Combat *combat, Player *player, int card_index,
                       int target_index) {
   Card *card = &player->hand[card_index];
-  Enemy *target = &combat->enemies[target_index];
   if (player->energy < card->cost)
     return;
-
   player_deduct_energy(player, card->cost);
-  resolve_card_effects(player, target, card);
+
+  for (int i = 0; i < arr_len(card->effects); i++) {
+    CardEffect effect = card->effects[i];
+    switch (effect.target_type) {
+    case TARGET_ALL_ENEMIES: {
+      for (int i = 0; i < arr_len(combat->enemies); i++)
+        resolve_card_effect(player, &combat->enemies[i].entity, effect);
+      break;
+    }
+    case TARGET_ENEMY:
+      resolve_card_effect(player, &combat->enemies[target_index].entity,
+                          effect);
+      break;
+
+    case TARGET_SELF:
+      resolve_card_effect(player, &player->entity, effect);
+      break;
+
+    default:
+      break;
+    }
+  }
+
   player_discard_card(player, card_index);
 }
 

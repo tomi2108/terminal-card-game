@@ -1,5 +1,6 @@
 #pragma once
 
+#include "da.h"
 #include "element.h"
 #include "json.h"
 
@@ -17,8 +18,16 @@ typedef enum {
   EFFECT_GAIN_ENERGY
 } EffectType;
 
+typedef enum {
+  TARGET_NONE,
+  TARGET_ENEMY,
+  TARGET_ALL_ENEMIES,
+  TARGET_SELF
+} TargetType;
+
 typedef struct {
   EffectType type;
+  TargetType target_type;
   int value;
   Element element;
 } CardEffect;
@@ -26,10 +35,10 @@ typedef struct {
 typedef struct {
   int id;
   const char *name;
+  const char *description;
   int cost;
   Element element;
   CardEffect *effects;
-  int effect_count;
   bool starter;
 } Card;
 

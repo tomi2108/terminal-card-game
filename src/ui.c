@@ -1,4 +1,5 @@
 #include "ui.h"
+#include "card.h"
 #include "combat.h"
 #include "entity.h"
 
@@ -26,6 +27,20 @@ static int pending_card = -1;
 
 static int card_count = 0;
 
+static char *target_type_name(Card *card) {
+  for (int i = 0; i < arr_len(card->effects); i++) {
+    if (card->effects[i].target_type == TARGET_ALL_ENEMIES)
+      return "All";
+  }
+
+  for (int i = 0; i < arr_len(card->effects); i++) {
+    if (card->effects[i].target_type == TARGET_SELF)
+      return "Self";
+  }
+
+  return "";
+}
+
 static char *element_name(Element element) {
   switch (element) {
   case ELEMENT_FIRE:
@@ -43,26 +58,7 @@ static char *element_name(Element element) {
   case ELEMENT_WIND:
     return "Wind";
   default:
-    return "None";
-  }
-}
-
-static char *effect_name(EffectType type) {
-  switch (type) {
-  case EFFECT_DAMAGE:
-    return "Damages";
-  case EFFECT_BLOCK:
-    return "Blocks";
-  case EFFECT_HEAL:
-    return "Heals";
-  case EFFECT_APPLY_ELEMENT:
-    return "Applies element";
-  case EFFECT_DRAW:
-    return "Draws";
-  case EFFECT_GAIN_ENERGY:
-    return "Restores energy";
-  default:
-    return "Unknown";
+    return "";
   }
 }
 
@@ -232,6 +228,47 @@ static void draw_enemies(Combat *combat) {
     draw_enemy(&combat->enemies[i], i, y, x, width);
   }
 }
+static void draw_wrapped_text(int y, int x, int max_width, int max_lines,
+                              const char *text) {
+  if (!text || max_width <= 0 || max_lines <= 0)
+    return;
+
+  int line = 0;
+  int col = 0;
+
+  while (*text && line < max_lines) {
+    while (*text == ' ')
+      text++;
+
+    if (!*text)
+      break;
+    const char *word = text;
+    int word_len = 0;
+
+    while (text[word_len] && text[word_len] != ' ')
+      word_len++;
+    if (col > 0 && col + 1 + word_len > max_width) {
+      line++;
+      col = 0;
+
+      if (line >= max_lines)
+        break;
+    }
+    if (col > 0) {
+      mvaddch(y + line, x + col, ' ');
+      col++;
+    }
+
+    int print_len = word_len;
+    if (print_len > max_width - col)
+      print_len = max_width - col;
+    if (print_len > 0) {
+      mvaddnstr(y + line, x + col, word, print_len);
+      col += print_len;
+    }
+    text += word_len;
+  }
+}
 
 static void draw_card(Card *card, int index, int y, int x, int width,
                       int height) {
@@ -258,6 +295,7 @@ static void draw_card(Card *card, int index, int y, int x, int width,
   mvprintw(y + 1, x + 2, "[%d]", index + 1);
 
   mvprintw(y + 1, x + width - 12, "%d ENERGY", card->cost);
+  mvprintw(y + 2, x + width - 12, "%s", target_type_name(card));
 
   mvprintw(y + 2, x + 2, "%.*s", width - 5,
            card->name ? card->name : "Unknown");
@@ -266,20 +304,7 @@ static void draw_card(Card *card, int index, int y, int x, int width,
 
   mvhline(y + 4, x + 2, ACS_HLINE, width - 4);
 
-  for (int i = 0; i < card->effect_count && i < height - 6; i++) {
-    char effect[128];
-
-    if (card->effects[i].type == EFFECT_APPLY_ELEMENT) {
-      snprintf(effect, sizeof(effect), "%s",
-               effect_name(card->effects[i].type));
-    } else {
-      snprintf(effect, sizeof(effect), "%s: %d",
-               effect_name(card->effects[i].type), card->effects[i].value);
-    }
-
-    mvprintw(y + 5 + i, x + 2, "%.*s", width - 4, effect);
-  }
-
+  draw_wrapped_text(y + 5, x + 2, width - 4, height - 6, card->description);
   attroff(COLOR_PAIR(color) | (selected ? A_BOLD : A_NORMAL));
 }
 
@@ -502,7 +527,7 @@ CombatAction ui_get_action(Player *player, Combat *combat) {
 
       return (CombatAction){.type = COMBAT_ACTION_PLAY_CARD,
                             .card_index = index,
-                            .target_index = 0};
+                            .target_index = next_alive_enemy(combat, -1, 1)};
     }
 
     break;
