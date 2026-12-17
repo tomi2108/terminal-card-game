@@ -23,6 +23,7 @@ void player_discard_card(Player *player, int card_index);
 
 void player_start_combat(Player *player);
 void player_start_turn(Player *player);
+void player_end_turn(Player *player);
 void player_destroy(Player *player);
 void player_gain_energy(Player *player, int energy);
 void player_deduct_energy(Player *player, int energy);

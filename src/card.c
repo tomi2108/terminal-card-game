@@ -1,4 +1,5 @@
 #include "card.h"
+#include "entity.h"
 
 typedef struct {
   const char *name;
@@ -10,10 +11,19 @@ typedef struct {
   TargetType type;
 } TargetEntry;
 
+typedef struct {
+  const char *name;
+  StatusType type;
+} StatusEntry;
+
 static const EffectEntry effects[] = {
-    {"DAMAGE", EFFECT_DAMAGE}, {"BLOCK", EFFECT_BLOCK},
-    {"HEAL", EFFECT_HEAL},     {"APPLY_ELEMENT", EFFECT_APPLY_ELEMENT},
-    {"DRAW", EFFECT_DRAW},     {"GAIN_ENERGY", EFFECT_GAIN_ENERGY},
+    {"DAMAGE", EFFECT_DAMAGE},
+    {"BLOCK", EFFECT_BLOCK},
+    {"HEAL", EFFECT_HEAL},
+    {"APPLY_ELEMENT", EFFECT_APPLY_ELEMENT},
+    {"DRAW", EFFECT_DRAW},
+    {"GAIN_ENERGY", EFFECT_GAIN_ENERGY},
+    {"APPLY_STATUS", EFFECT_APPLY_STATUS},
 };
 
 EffectType effect_type_parse(const char *name) {
@@ -32,6 +42,16 @@ static const TargetEntry targets[] = {
     {"SELF", TARGET_SELF},
 };
 
+static const StatusEntry statuses[] = {
+    {"BURN", STATUS_BURN},
+    {"POISON", STATUS_POISON},
+    {"REGENERATION", STATUS_REGENERATION},
+    {"FREEZE", STATUS_FREEZE},
+    {"EXPOSED", STATUS_EXPOSED},
+    {"STAGGER", STATUS_STAGGER},
+    {"STUNNED", STATUS_STUNNED},
+};
+
 TargetType target_type_parse(const char *name) {
   if (!name)
     return TARGET_NONE;
@@ -42,6 +62,16 @@ TargetType target_type_parse(const char *name) {
   return TARGET_NONE;
 }
 
+StatusType status_type_parse(const char *name) {
+  if (!name)
+    return STATUS_NONE;
+  for (size_t i = 0; i < sizeof(statuses) / sizeof(statuses[0]); i++) {
+    if (strcmp(name, statuses[i].name) == 0)
+      return statuses[i].type;
+  }
+  return STATUS_NONE;
+}
+
 void effect_parse(const t_json_value *json, CardEffect *out) {
   json_value_int(json_object_get(json, "value"), &out->value);
   out->element =
@@ -50,6 +80,8 @@ void effect_parse(const t_json_value *json, CardEffect *out) {
       effect_type_parse(json_value_string(json_object_get(json, "type")));
   out->target_type = target_type_parse(
       json_value_string(json_object_get(json, "target_type")));
+  out->status =
+      status_type_parse(json_value_string(json_object_get(json, "status")));
 }
 
 void card_parse(const t_json_value *json, Card *out) {

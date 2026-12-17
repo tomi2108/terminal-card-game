@@ -1,10 +1,28 @@
 #pragma once
 
+#include "da.h"
 #include "element.h"
 
 #include <stdbool.h>
 
+typedef enum {
+  STATUS_NONE,
+  STATUS_BURN,
+  STATUS_POISON,
+  STATUS_REGENERATION,
+  STATUS_FREEZE,
+  STATUS_STUNNED,
+  STATUS_STAGGER,
+  STATUS_EXPOSED
+} StatusType;
+
 typedef struct {
+  StatusType type;
+  int stacks;
+} StatusEffect;
+
+typedef struct {
+  StatusEffect *statuses;
   char *name;
   int hp;
   int max_hp;
@@ -13,9 +31,16 @@ typedef struct {
   bool alive;
 } Entity;
 
-void entity_take_damage(Entity *entity, int dmg);
+void entity_take_damage(Entity *attacker, Entity *target, int base_dmg);
 Entity get_enemy(void);
 
 void entity_add_block(Entity *target, int block);
 void entity_heal(Entity *target, int heal);
 bool entity_is_alive(Entity *target);
+
+void entity_apply_element(Entity *entity, Element element);
+void entity_apply_status(Entity *entity, StatusType status, int stacks);
+void entity_resolve_passive_statuses(Entity *entity);
+void entity_consume_status(Entity *entity, StatusType status, int stacks);
+int entity_get_status_stacks(Entity *entity, StatusType status);
+void entity_resolve_burn(Entity *entity);

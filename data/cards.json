@@ -477,5 +477,53 @@
       }
     ],
     "starter": false
+  },
+  {
+    "id": 25,
+    "name": "Burning Strike",
+    "description": "Deal 5 damage and apply 2 Burn to an enemy.",
+    "cost": 1,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 5,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "FIRE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "BURN",
+        "value": 2,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 26,
+    "name": "Scorching Mark",
+    "description": "Apply Fire and 4 Burn to an enemy.",
+    "cost": 1,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "FIRE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "BURN",
+        "value": 4,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": true
   }
 ]

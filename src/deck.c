@@ -52,7 +52,7 @@ Deck deck_get_starter(Element element) {
   int count = data_manager_get_cards_count();
 
   for (int i = 0; i < count; i++) {
-    if (cards[i].element != element)
+    if (cards[i].element != element || !cards[i].starter)
       continue;
     arr_push(deck.cards, cards[i]);
   }

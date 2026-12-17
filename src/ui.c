@@ -62,6 +62,27 @@ static char *element_name(Element element) {
   }
 }
 
+static const char *status_name(StatusType type) {
+  switch (type) {
+  case STATUS_BURN:
+    return "Burn";
+  case STATUS_POISON:
+    return "Poison";
+  case STATUS_REGENERATION:
+    return "Regen";
+  case STATUS_FREEZE:
+    return "Freeze";
+  case STATUS_STUNNED:
+    return "Stun";
+  case STATUS_STAGGER:
+    return "Stagger";
+  case STATUS_EXPOSED:
+    return "Exposed";
+  default:
+    return "Unknown";
+  }
+}
+
 static void init_colors(void) {
   if (!has_colors())
     return;
@@ -150,6 +171,37 @@ static int next_alive_enemy(Combat *combat, int current, int direction) {
   return -1;
 }
 
+static void draw_statuses(Entity *entity, int y, int x, int max_width) {
+  int col = 0;
+
+  if (!entity->statuses || arr_len(entity->statuses) == 0) {
+    mvprintw(y, x + col, "");
+    return;
+  }
+
+  for (int i = 0; i < arr_len(entity->statuses); i++) {
+    StatusEffect *status = &entity->statuses[i];
+
+    char buffer[64];
+    snprintf(buffer, sizeof(buffer), "%s %d", status_name(status->type),
+             status->stacks);
+
+    int len = strlen(buffer);
+    int separator = (i > 0) ? 3 : 0;
+
+    if (col + separator + len > max_width)
+      break;
+
+    if (separator) {
+      mvprintw(y, x + col, " | ");
+      col += separator;
+    }
+
+    mvprintw(y, x + col, "%s", buffer);
+    col += len;
+  }
+}
+
 static void draw_player(Player *player) {
   int width = COLS - 2;
 
@@ -168,6 +220,7 @@ static void draw_player(Player *player) {
 
   mvprintw(4, 55, "BLOCK");
   mvprintw(5, 55, "%d", player->entity.block);
+  draw_statuses(&player->entity, 6, 3, width - 4);
 }
 
 static void draw_enemy(Enemy *enemy, int index, int y, int x, int width) {
@@ -178,7 +231,7 @@ static void draw_enemy(Enemy *enemy, int index, int y, int x, int width) {
   snprintf(title, sizeof(title), "%s %d",
            enemy->entity.name ? enemy->entity.name : "Enemy", index + 1);
 
-  draw_panel(y, x, 7, width, title);
+  draw_panel(y, x, 8, width, title);
 
   if (selected) {
     attron(COLOR_PAIR(COLOR_SELECTED) | A_BOLD);
@@ -203,6 +256,8 @@ static void draw_enemy(Enemy *enemy, int index, int y, int x, int width) {
            enemy->intent == -1
                ? "Passing"
                : enemy->definition->attacks[enemy->intent].name);
+
+  draw_statuses(&enemy->entity, y + 6, x + 2, width - 4);
 }
 
 static void draw_enemies(Combat *combat) {
@@ -223,7 +278,7 @@ static void draw_enemies(Combat *combat) {
     int row = i / columns;
 
     int x = 1 + col * (width + gap);
-    int y = 9 + row * 7;
+    int y = 9 + row * 8;
 
     draw_enemy(&combat->enemies[i], i, y, x, width);
   }

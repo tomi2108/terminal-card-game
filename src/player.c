@@ -1,5 +1,6 @@
 #include "player.h"
 #include "deck.h"
+#include "entity.h"
 
 Player get_player(void) {
   Entity entity = {.alive = true, .hp = 500, .max_hp = 500, .name = "Tomi"};
@@ -39,6 +40,10 @@ void player_start_combat(Player *player) {
 void player_start_turn(Player *player) {
   player_draw(player, 1);
   player->energy = player->max_energy;
+}
+
+void player_end_turn(Player *player) {
+  entity_resolve_passive_statuses(&player->entity);
 }
 
 void player_discard_card(Player *player, int card_index) {

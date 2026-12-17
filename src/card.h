@@ -2,6 +2,7 @@
 
 #include "da.h"
 #include "element.h"
+#include "entity.h"
 #include "json.h"
 
 #include <stdbool.h>
@@ -14,6 +15,7 @@ typedef enum {
   EFFECT_BLOCK,
   EFFECT_HEAL,
   EFFECT_APPLY_ELEMENT,
+  EFFECT_APPLY_STATUS,
   EFFECT_DRAW,
   EFFECT_GAIN_ENERGY
 } EffectType;
@@ -28,6 +30,7 @@ typedef enum {
 typedef struct {
   EffectType type;
   TargetType target_type;
+  StatusType status;
   int value;
   Element element;
 } CardEffect;
