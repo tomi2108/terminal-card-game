@@ -1,8 +1,11 @@
 #pragma once
 
+#include "card.h"
 #include "da.h"
+#include "enemy.h"
 #include "entity.h"
 #include "player.h"
+#include <stdlib.h>
 
 typedef enum {
   TURN_PLAYER,

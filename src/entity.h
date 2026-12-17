@@ -7,6 +7,16 @@
 #include <assert.h>
 #include <stdbool.h>
 #include <stdlib.h>
+#include <string.h>
+
+typedef enum {
+  TARGET_NONE,
+  TARGET_ENEMY,
+  TARGET_ALL_ENEMIES,
+  TARGET_ALL_ALLIES,
+  TARGET_SELF,
+  TARGET_ALLY,
+} TargetType;
 
 typedef enum {
   STATUS_NONE,
@@ -36,7 +46,6 @@ typedef struct {
 } Entity;
 
 void entity_take_damage(Entity *attacker, Entity *target, int base_dmg);
-Entity get_enemy(void);
 
 void entity_add_block(Entity *target, int block);
 void entity_heal(Entity *target, int heal);
@@ -50,3 +59,5 @@ void entity_consume_status(Entity *entity, StatusType status, int stacks);
 int entity_get_status_stacks(Entity *entity, StatusType status);
 void entity_resolve_burn(Entity *entity);
 void entity_cleanse_statuses(Entity *entity);
+
+TargetType target_type_parse(const char *name);

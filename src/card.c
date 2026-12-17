@@ -8,11 +8,6 @@ typedef struct {
 
 typedef struct {
   const char *name;
-  TargetType type;
-} TargetEntry;
-
-typedef struct {
-  const char *name;
   StatusType type;
 } StatusEntry;
 
@@ -36,12 +31,6 @@ EffectType effect_type_parse(const char *name) {
   return EFFECT_NONE;
 }
 
-static const TargetEntry targets[] = {
-    {"ENEMY", TARGET_ENEMY},
-    {"ALL_ENEMIES", TARGET_ALL_ENEMIES},
-    {"SELF", TARGET_SELF},
-};
-
 static const StatusEntry statuses[] = {
     {"BURN", STATUS_BURN},
     {"POISON", STATUS_POISON},
@@ -51,16 +40,6 @@ static const StatusEntry statuses[] = {
     {"STAGGER", STATUS_STAGGER},
     {"STUNNED", STATUS_STUNNED},
 };
-
-TargetType target_type_parse(const char *name) {
-  if (!name)
-    return TARGET_NONE;
-  for (size_t i = 0; i < sizeof(targets) / sizeof(targets[0]); i++) {
-    if (strcmp(name, targets[i].name) == 0)
-      return targets[i].type;
-  }
-  return TARGET_NONE;
-}
 
 StatusType status_type_parse(const char *name) {
   if (!name)

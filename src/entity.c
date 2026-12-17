@@ -1,5 +1,25 @@
 #include "entity.h"
-#include "element.h"
+
+typedef struct {
+  const char *name;
+  TargetType type;
+} TargetEntry;
+
+static const TargetEntry targets[] = {
+    {"ENEMY", TARGET_ENEMY}, {"ALL_ENEMIES", TARGET_ALL_ENEMIES},
+    {"SELF", TARGET_SELF},   {"ALL_ALLIES", TARGET_ALL_ALLIES},
+    {"ALLY", TARGET_ALLY},
+};
+
+TargetType target_type_parse(const char *name) {
+  if (!name)
+    return TARGET_NONE;
+  for (size_t i = 0; i < sizeof(targets) / sizeof(targets[0]); i++) {
+    if (strcmp(name, targets[i].name) == 0)
+      return targets[i].type;
+  }
+  return TARGET_NONE;
+}
 
 int entity_resolve_exposed(Entity *entity, int base_dmg) {
   int exposed_stacks = entity_get_status_stacks(entity, STATUS_EXPOSED);

@@ -20,13 +20,6 @@ typedef enum {
   EFFECT_GAIN_ENERGY
 } EffectType;
 
-typedef enum {
-  TARGET_NONE,
-  TARGET_ENEMY,
-  TARGET_ALL_ENEMIES,
-  TARGET_SELF
-} TargetType;
-
 typedef struct {
   EffectType type;
   TargetType target_type;

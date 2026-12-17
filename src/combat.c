@@ -1,26 +1,67 @@
 #include "combat.h"
-#include "card.h"
-#include "enemy.h"
 #include "entity.h"
-#include "player.h"
 
-void resolve_enemy_attack(Player *player, Enemy *enemy, EnemyAttack *attack) {
-  switch (attack->type) {
+void enemy_resolve_attack_effect(Entity *attacker, Entity *target,
+                                 Entity **nearby, EnemyAttackEffect effect) {
+  switch (effect.type) {
   case ENEMY_ATTACK_DAMAGE:
-    entity_take_damage(&enemy->entity, &player->entity, attack->value);
+    entity_take_damage(attacker, target, effect.value);
     break;
   case ENEMY_ATTACK_APPLY_ELEMENT:
-    entity_apply_element(&enemy->entity, &player->entity, NULL,
-                         attack->element);
+    entity_apply_element(attacker, target, nearby, effect.element);
+    break;
+  case ENEMY_ATTACK_APPLY_STATUS:
+    entity_apply_status(target, effect.status, effect.value);
     break;
   case ENEMY_ATTACK_BLOCK:
-    entity_add_block(&enemy->entity, attack->value);
+    entity_add_block(target, effect.value);
     break;
   case ENEMY_ATTACK_HEAL:
-    entity_heal(&enemy->entity, attack->value);
+    entity_heal(target, effect.value);
     break;
-  default:
-    break;
+  }
+}
+
+void enemy_attack(Combat *combat, Player *player, Enemy *enemy,
+                  EnemyAttack *attack) {
+  Entity **nearby = NULL;
+  for (int i = 0; i < arr_len(combat->enemies); i++) {
+    Entity *other = &combat->enemies[i].entity;
+    if (other != &enemy->entity)
+      arr_push(nearby, other);
+  }
+
+  for (int i = 0; i < arr_len(attack->effects); i++) {
+    EnemyAttackEffect effect = attack->effects[i];
+    switch (effect.target_type) {
+
+      // Only enemy of enemies is player
+    case TARGET_ALL_ENEMIES:
+    case TARGET_ENEMY:
+      enemy_resolve_attack_effect(&enemy->entity, &player->entity, NULL,
+                                  effect);
+      break;
+    case TARGET_ALL_ALLIES: {
+      for (int i = 0; i < arr_len(combat->enemies); i++)
+        // Maybe we should not pass in nearby here ? i am not sure
+        enemy_resolve_attack_effect(&enemy->entity, &combat->enemies[i].entity,
+                                    nearby, effect);
+      break;
+    }
+    case TARGET_ALLY: {
+      Entity *random_ally = nearby[rand() % arr_len(nearby)];
+      enemy_resolve_attack_effect(&enemy->entity, random_ally, nearby, effect);
+      break;
+    }
+
+    case TARGET_SELF:
+      enemy_resolve_attack_effect(&enemy->entity, &enemy->entity, nearby,
+                                  effect);
+      break;
+
+    case TARGET_NONE:
+      break;
+    }
   }
   entity_resolve_burn(&enemy->entity);
 }
@@ -42,7 +83,7 @@ static void enemy_turn(Combat *combat, Player *player) {
     }
 
     EnemyAttack *attack = &enemy->definition->attacks[enemy->intent];
-    resolve_enemy_attack(player, enemy, attack);
+    enemy_attack(combat, player, enemy, attack);
     if (!entity_is_alive(&player->entity))
       break;
     entity_resolve_passive_statuses(&enemy->entity);
@@ -79,7 +120,7 @@ void resolve_card_effect(Player *player, Entity *target, Entity **nearby,
   case EFFECT_DRAW:
     player_draw(player, effect.value);
     break;
-  default:
+  case EFFECT_NONE:
     break;
   }
 }
@@ -95,9 +136,8 @@ void player_play_card(Combat *combat, Player *player, int card_index,
     CardEffect effect = card->effects[i];
     switch (effect.target_type) {
     case TARGET_ALL_ENEMIES: {
-      for (int i = 0; i < arr_len(combat->enemies); i++) {
+      for (int i = 0; i < arr_len(combat->enemies); i++)
         resolve_card_effect(player, &combat->enemies[i].entity, NULL, effect);
-      }
       break;
     }
     case TARGET_ENEMY: {
@@ -118,7 +158,10 @@ void player_play_card(Combat *combat, Player *player, int card_index,
       resolve_card_effect(player, &player->entity, NULL, effect);
       break;
 
-    default:
+      // Player has no allies... he is on his own
+    case TARGET_ALLY:
+    case TARGET_ALL_ALLIES:
+    case TARGET_NONE:
       break;
     }
   }

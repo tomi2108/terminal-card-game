@@ -9,7 +9,6 @@
       {
         "type": "DAMAGE",
         "value": 5,
-        "element": "NONE",
         "target_type": "ENEMY"
       },
       {
@@ -36,7 +35,6 @@
       {
         "type": "BLOCK",
         "value": 8,
-        "element": "NONE",
         "target_type": "SELF"
       }
     ],
@@ -52,7 +50,6 @@
       {
         "type": "DAMAGE",
         "value": 9,
-        "element": "NONE",
         "target_type": "ENEMY"
       },
       {
@@ -79,7 +76,6 @@
       {
         "type": "BLOCK",
         "value": 14,
-        "element": "NONE",
         "target_type": "SELF"
       }
     ],
@@ -116,7 +112,6 @@
       {
         "type": "DAMAGE",
         "value": 12,
-        "element": "NONE",
         "target_type": "ENEMY"
       },
       {
@@ -138,7 +133,6 @@
       {
         "type": "DAMAGE",
         "value": 4,
-        "element": "NONE",
         "target_type": "ALL_ENEMIES"
       },
       {
@@ -165,7 +159,6 @@
       {
         "type": "BLOCK",
         "value": 10,
-        "element": "NONE",
         "target_type": "SELF"
       },
       {
@@ -192,13 +185,11 @@
       {
         "type": "BLOCK",
         "value": 18,
-        "element": "NONE",
         "target_type": "SELF"
       },
       {
         "type": "HEAL",
         "value": 3,
-        "element": "NONE",
         "target_type": "SELF"
       }
     ],
@@ -241,13 +232,11 @@
       {
         "type": "HEAL",
         "value": 6,
-        "element": "NONE",
         "target_type": "SELF"
       },
       {
         "type": "BLOCK",
         "value": 8,
-        "element": "NONE",
         "target_type": "SELF"
       },
       {
@@ -269,7 +258,6 @@
       {
         "type": "DAMAGE",
         "value": 15,
-        "element": "NONE",
         "target_type": "ALL_ENEMIES"
       },
       {

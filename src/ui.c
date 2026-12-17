@@ -34,7 +34,7 @@ static char *target_type_name(Card *card) {
   }
 
   for (int i = 0; i < arr_len(card->effects); i++) {
-    if (card->effects[i].target_type == TARGET_SELF)
+    if (card->effects[i].target_type == TARGET_PLAYER)
       return "Self";
   }
 

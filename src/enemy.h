@@ -15,14 +15,21 @@ typedef enum {
   ENEMY_ATTACK_DAMAGE,
   ENEMY_ATTACK_BLOCK,
   ENEMY_ATTACK_HEAL,
-  ENEMY_ATTACK_APPLY_ELEMENT
+  ENEMY_ATTACK_APPLY_ELEMENT,
+  ENEMY_ATTACK_APPLY_STATUS
 } EnemyAttackType;
 
 typedef struct {
-  const char *name;
   EnemyAttackType type;
+  TargetType target_type;
+  StatusType status;
   int value;
   Element element;
+} EnemyAttackEffect;
+
+typedef struct {
+  const char *name;
+  EnemyAttackEffect *effects;
   int weight;
 } EnemyAttack;
 

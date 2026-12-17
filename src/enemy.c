@@ -1,4 +1,5 @@
 #include "enemy.h"
+#include "entity.h"
 
 #include <limits.h>
 #include <stdlib.h>
@@ -45,16 +46,30 @@ static EnemyAttackType attack_type_parse(const char *name) {
   return ENEMY_ATTACK_DAMAGE;
 }
 
-static void attack_parse(const t_json_value *json, EnemyAttack *out) {
-  out->name = json_value_string(json_object_get(json, "name"));
+static void attack_effect_parse(const t_json_value *json,
+                                EnemyAttackEffect *out) {
   out->type =
       attack_type_parse(json_value_string(json_object_get(json, "type")));
+  out->target_type = target_type_parse(
+      json_value_string(json_object_get(json, "target_type")));
   out->value = 0;
   json_value_int(json_object_get(json, "value"), &out->value);
-  out->weight = 0;
-  json_value_int(json_object_get(json, "weight"), &out->weight);
   out->element =
       element_parse(json_value_string(json_object_get(json, "element")));
+}
+
+static void attack_parse(const t_json_value *json, EnemyAttack *out) {
+  out->name = json_value_string(json_object_get(json, "name"));
+  out->weight = 0;
+  json_value_int(json_object_get(json, "weight"), &out->weight);
+
+  const t_json_value *effects = json_object_get(json, "effects");
+  int effects_count = json_array_size(effects);
+  for (int i = 0; i < effects_count; i++) {
+    EnemyAttackEffect effect = {0};
+    attack_effect_parse(json_array_get(effects, i), &effect);
+    arr_push(out->effects, effect);
+  }
 }
 
 void enemy_definition_parse(const t_json_value *json, EnemyDefinition *out) {

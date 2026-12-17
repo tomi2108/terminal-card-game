@@ -6,23 +6,143 @@
     "difficulty": "EASY",
     "stats": {
       "hp": 25,
-      "energy": 1,
       "aura": "WATER"
     },
     "attacks": [
       {
         "name": "Body Slam",
-        "type": "DAMAGE",
-        "value": 5,
-        "element": "NONE",
-        "weight": 90
+        "weight": 50,
+        "effects": [
+          {
+            "type": "DAMAGE",
+            "target_type": "ENEMY",
+            "value": 5
+          }
+        ]
       },
       {
         "name": "Harden",
-        "type": "BLOCK",
-        "value": 4,
-        "element": "NONE",
-        "weight": 10
+        "weight": 50,
+        "effects": [
+          {
+            "type": "BLOCK",
+            "target_type": "SELF",
+            "value": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Ember Wolf",
+    "tier": 2,
+    "difficulty": "NORMAL",
+    "stats": {
+      "hp": 42,
+      "aura": "FIRE"
+    },
+    "attacks": [
+      {
+        "name": "Savage Bite",
+        "weight": 50,
+        "effects": [
+          {
+            "type": "DAMAGE",
+            "target_type": "ENEMY",
+            "value": 8,
+            "element": "FIRE"
+          }
+        ]
+      },
+      {
+        "name": "Burning Fang",
+        "weight": 30,
+        "effects": [
+          {
+            "type": "DAMAGE",
+            "target_type": "ENEMY",
+            "value": 5,
+            "element": "FIRE"
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target_type": "ENEMY",
+            "value": 2,
+            "status": "BURN"
+          }
+        ]
+      },
+      {
+        "name": "Predatory Howl",
+        "weight": 20,
+        "effects": [
+          {
+            "type": "APPLY_STATUS",
+            "target_type": "ENEMY",
+            "value": 1,
+            "status": "STAGGER"
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target_type": "SELF",
+            "value": 2,
+            "status": "REGENERATION"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Mossback Tortoise",
+    "tier": 2,
+    "difficulty": "NORMAL",
+    "stats": {
+      "hp": 65,
+      "aura": "GRASS"
+    },
+    "attacks": [
+      {
+        "name": "Heavy Bash",
+        "weight": 40,
+        "effects": [
+          {
+            "type": "DAMAGE",
+            "target_type": "ENEMY",
+            "value": 9,
+            "element": "EARTH"
+          }
+        ]
+      },
+      {
+        "name": "Ancient Shell",
+        "weight": 35,
+        "effects": [
+          {
+            "type": "BLOCK",
+            "target_type": "SELF",
+            "value": 12
+          }
+        ]
+      },
+      {
+        "name": "Nature's Embrace",
+        "weight": 25,
+        "effects": [
+          {
+            "type": "HEAL",
+            "target_type": "SELF",
+            "value": 8,
+            "element": "GRASS"
+          },
+          {
+            "type": "APPLY_STATUS",
+            "target_type": "SELF",
+            "value": 2,
+            "status": "REGENERATION"
+          }
+        ]
       }
     ]
   }
