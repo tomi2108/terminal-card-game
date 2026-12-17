@@ -32,8 +32,10 @@ int main(void) {
   ui_init();
 
   Element chosen_element = ELEMENT_GRASS;
+  Element second_chosen_element = ELEMENT_FIRE;
+
   Player player = get_player();
-  player.deck = deck_get_starter(chosen_element);
+  player.deck = deck_get_starter(chosen_element, second_chosen_element);
 
   EnemyDefinition *definitions = data_manager_get_enemies();
   Enemy *wave1 = NULL;

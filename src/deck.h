@@ -4,6 +4,7 @@
 #include "da.h"
 #include "data.h"
 #include "deck.h"
+#include "element.h"
 
 #include <stdbool.h>
 #include <stdio.h>
@@ -19,5 +20,5 @@ void deck_shuffle(Deck *deck);
 bool deck_is_empty(Deck *deck);
 void deck_recycle(Deck *deck, Card *discard);
 
-Deck deck_get_starter(Element element);
+Deck deck_get_starter(Element element1, Element element2);
 void deck_destroy(Deck *deck);

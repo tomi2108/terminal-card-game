@@ -41,8 +41,9 @@ static const ReactionRule reactions[REACTIONS_AMOUNT] = {
 
 ReactionType get_reaction_type(Element current, Element applied) {
   for (int i = 0; i < REACTIONS_AMOUNT; i++) {
-    if (reactions->current == current && reactions->applied == applied)
-      return reactions->reaction;
+    ReactionRule rule = reactions[i];
+    if (rule.current == current && rule.applied == applied)
+      return rule.reaction;
   }
   return REACTION_NONE;
 }

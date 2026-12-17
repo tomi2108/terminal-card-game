@@ -1,5 +1,6 @@
 #include "deck.h"
 #include "da.h"
+#include "element.h"
 
 Card deck_draw(Deck *deck) {
   if (deck_is_empty(deck))
@@ -45,14 +46,16 @@ void deck_destroy(Deck *deck) {
   arr_free(deck->cards);
 }
 
-Deck deck_get_starter(Element element) {
+Deck deck_get_starter(Element element1, Element element2) {
   Deck deck = {0};
 
   Card *cards = data_manager_get_cards();
   int count = data_manager_get_cards_count();
 
   for (int i = 0; i < count; i++) {
-    if (cards[i].element != element || !cards[i].starter)
+    if (!cards[i].starter)
+      continue;
+    if (cards[i].element != element1 && cards[i].element != element2)
       continue;
     arr_push(deck.cards, cards[i]);
   }
