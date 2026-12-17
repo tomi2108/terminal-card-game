@@ -111,7 +111,6 @@ void player_play_card(Combat *combat, Player *player, int card_index,
       }
 
       resolve_card_effect(player, target, nearby, effect);
-      arr_free(nearby);
       break;
     }
 
