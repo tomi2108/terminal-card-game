@@ -10,7 +10,8 @@ void resolve_enemy_attack(Player *player, Enemy *enemy, EnemyAttack *attack) {
     entity_take_damage(&enemy->entity, &player->entity, attack->value);
     break;
   case ENEMY_ATTACK_APPLY_ELEMENT:
-    entity_apply_element(&player->entity, attack->element);
+    entity_apply_element(&enemy->entity, &player->entity, NULL,
+                         attack->element);
     break;
   case ENEMY_ATTACK_BLOCK:
     entity_add_block(&enemy->entity, attack->value);
@@ -54,22 +55,23 @@ void player_turn(Combat *combat, Player *player) {
   player_start_turn(player);
 }
 
-void resolve_card_effect(Player *player, Entity *entity, CardEffect effect) {
+void resolve_card_effect(Player *player, Entity *target, Entity **nearby,
+                         CardEffect effect) {
   switch (effect.type) {
   case EFFECT_DAMAGE:
-    entity_take_damage(&player->entity, entity, effect.value);
+    entity_take_damage(&player->entity, target, effect.value);
     break;
   case EFFECT_APPLY_ELEMENT:
-    entity_apply_element(entity, effect.element);
+    entity_apply_element(&player->entity, target, nearby, effect.element);
     break;
   case EFFECT_APPLY_STATUS:
-    entity_apply_status(entity, effect.status, effect.value);
+    entity_apply_status(target, effect.status, effect.value);
     break;
   case EFFECT_BLOCK:
-    entity_add_block(entity, effect.value);
+    entity_add_block(target, effect.value);
     break;
   case EFFECT_HEAL:
-    entity_heal(entity, effect.value);
+    entity_heal(target, effect.value);
     break;
   case EFFECT_GAIN_ENERGY:
     player_gain_energy(player, effect.value);
@@ -94,17 +96,27 @@ void player_play_card(Combat *combat, Player *player, int card_index,
     switch (effect.target_type) {
     case TARGET_ALL_ENEMIES: {
       for (int i = 0; i < arr_len(combat->enemies); i++) {
-        resolve_card_effect(player, &combat->enemies[i].entity, effect);
+        resolve_card_effect(player, &combat->enemies[i].entity, NULL, effect);
       }
       break;
     }
-    case TARGET_ENEMY:
-      resolve_card_effect(player, &combat->enemies[target_index].entity,
-                          effect);
+    case TARGET_ENEMY: {
+      Entity *target = &combat->enemies[target_index].entity;
+      Entity **nearby = NULL;
+
+      for (int i = 0; i < arr_len(combat->enemies); i++) {
+        Entity *other = &combat->enemies[i].entity;
+        if (other != target)
+          arr_push(nearby, other);
+      }
+
+      resolve_card_effect(player, target, nearby, effect);
+      arr_free(nearby);
       break;
+    }
 
     case TARGET_SELF:
-      resolve_card_effect(player, &player->entity, effect);
+      resolve_card_effect(player, &player->entity, NULL, effect);
       break;
 
     default:

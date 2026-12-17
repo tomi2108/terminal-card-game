@@ -86,10 +86,13 @@ void enemy_definition_parse(const t_json_value *json, EnemyDefinition *out) {
   }
 }
 
+static int last_id = 0;
 Enemy enemy_init(const EnemyDefinition *definition) {
+  last_id++;
   return (Enemy){.definition = definition,
                  .intent = -1,
-                 .entity = {.name = definition->name,
+                 .entity = {.id = last_id,
+                            .name = definition->name,
                             .hp = definition->max_hp,
                             .max_hp = definition->max_hp,
                             .block = 0,

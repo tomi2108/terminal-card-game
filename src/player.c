@@ -1,10 +1,15 @@
 #include "player.h"
 #include "deck.h"
 #include "entity.h"
-#include <wctype.h>
 
 Player get_player(void) {
-  Entity entity = {.alive = true, .hp = 500, .max_hp = 500, .name = "Tomi"};
+  Entity entity = {
+      .id = 0,
+      .alive = true,
+      .hp = 500,
+      .max_hp = 500,
+      .name = "Tomi",
+  };
   return (Player){
       .entity = entity,
       .energy = 500,

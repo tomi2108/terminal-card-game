@@ -1,5 +1,5 @@
 #include "entity.h"
-#include "reaction.h"
+#include "element.h"
 
 int entity_resolve_exposed(Entity *entity, int base_dmg) {
   int exposed_stacks = entity_get_status_stacks(entity, STATUS_EXPOSED);
@@ -52,21 +52,76 @@ void entity_heal(Entity *entity, int heal) {
     entity->hp = entity->max_hp;
 }
 
-void entity_resolve_reaction(Entity *entity, ReactionType reaction) {
-  // TODO: implement
-  (void)entity;
-  (void)reaction;
+void entity_resolve_reaction(Entity *caster, Entity *target, Entity **nearby,
+                             ReactionType reaction) {
+  switch (reaction) {
+  case REACTION_SWIRL: {
+    // TODO: not correct, works if wind is applied to element
+    // but not the other way around
+    Element aura = target->aura;
+    if (nearby) {
+      for (int i = 0; i < arr_len(nearby); i++) {
+        Entity *near = nearby[i];
+        entity_apply_element(caster, near, NULL, aura);
+      }
+    }
+    target->aura = aura;
+    break;
+  }
+  case REACTION_QUICKEN:
+    break;
+  case REACTION_BURNING:
+    entity_apply_status(target, STATUS_BURN, 5);
+    target->aura = ELEMENT_FIRE;
+    break;
+  case REACTION_BLOOM:
+    break;
+  case REACTION_CRYSTALLIZE:
+    entity_take_damage(caster, target, 5);
+    entity_apply_status(caster, STATUS_STAGGER, 5);
+    entity_add_block(caster, 10);
+    target->aura = ELEMENT_NONE;
+    break;
+  case REACTION_ELECTRO_CHARGED: {
+    entity_take_damage(caster, target, 10);
+    target->aura = ELEMENT_ELECTRIC;
+    if (nearby) {
+      for (int i = 0; i < arr_len(nearby); i++) {
+        Entity *near = nearby[i];
+        entity_apply_element(caster, near, NULL, ELEMENT_ELECTRIC);
+      }
+    }
+    break;
+  }
+  case REACTION_MELT:
+    entity_take_damage(caster, target, 25);
+    target->aura = ELEMENT_NONE;
+    break;
+  case REACTION_FROZEN:
+    entity_apply_status(target, STATUS_STUNNED, 1);
+    entity_apply_status(target, STATUS_EXPOSED, 2);
+    target->aura = ELEMENT_ICE;
+    break;
+  case REACTION_VAPORIZE:
+    entity_take_damage(caster, target, 15);
+    entity_heal(caster, 15);
+    target->aura = ELEMENT_NONE;
+    break;
+  default:
+    break;
+  }
 }
 
 bool entity_is_alive(Entity *entity) { return entity->alive; }
 
-void entity_apply_element(Entity *entity, Element element) {
-  ReactionType reaction = get_reaction_type(entity->aura, element);
+void entity_apply_element(Entity *caster, Entity *target, Entity **nearby,
+                          Element element) {
+  ReactionType reaction = get_reaction_type(target->aura, element);
   if (reaction == REACTION_NONE) {
-    entity->aura = element;
+    target->aura = element;
     return;
   }
-  entity_resolve_reaction(entity, reaction);
+  entity_resolve_reaction(caster, target, nearby, reaction);
 }
 
 int entity_get_status_stacks(Entity *entity, StatusType status) {

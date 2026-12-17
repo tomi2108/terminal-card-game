@@ -6,6 +6,7 @@
 
 #include <assert.h>
 #include <stdbool.h>
+#include <stdlib.h>
 
 typedef enum {
   STATUS_NONE,
@@ -24,6 +25,7 @@ typedef struct {
 } StatusEffect;
 
 typedef struct {
+  int id;
   StatusEffect *statuses;
   char *name;
   int hp;
@@ -40,7 +42,8 @@ void entity_add_block(Entity *target, int block);
 void entity_heal(Entity *target, int heal);
 bool entity_is_alive(Entity *target);
 
-void entity_apply_element(Entity *entity, Element element);
+void entity_apply_element(Entity *caster, Entity *target, Entity **nearby,
+                          Element element);
 void entity_apply_status(Entity *entity, StatusType status, int stacks);
 void entity_resolve_passive_statuses(Entity *entity);
 void entity_consume_status(Entity *entity, StatusType status, int stacks);
