@@ -1,6 +1,7 @@
 #include "reaction.h"
 
-static const ReactionRule reactions[] = {
+#define REACTIONS_AMOUNT 10
+static const ReactionRule reactions[REACTIONS_AMOUNT] = {
     {ELEMENT_FIRE, ELEMENT_WATER, REACTION_VAPORIZE},
     {ELEMENT_WATER, ELEMENT_FIRE, REACTION_VAPORIZE},
 
@@ -15,3 +16,11 @@ static const ReactionRule reactions[] = {
 
     {ELEMENT_FIRE, ELEMENT_GRASS, REACTION_BURNING},
     {ELEMENT_GRASS, ELEMENT_FIRE, REACTION_BURNING}};
+
+ReactionType get_reaction_type(Element current, Element applied) {
+  for (int i = 0; i < REACTIONS_AMOUNT; i++) {
+    if (reactions->current == current && reactions->applied == applied)
+      return reactions->reaction;
+  }
+  return REACTION_NONE;
+}

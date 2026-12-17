@@ -16,7 +16,9 @@ typedef enum {
 } ReactionType;
 
 typedef struct {
-  Element first;
-  Element second;
+  Element current;
+  Element applied;
   ReactionType reaction;
 } ReactionRule;
+
+ReactionType get_reaction_type(Element current, Element applied);

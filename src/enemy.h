@@ -34,7 +34,6 @@ typedef struct {
   int max_hp;
   Element innate_aura;
   EnemyAttack *attacks;
-  int attack_count;
 } EnemyDefinition;
 
 typedef struct {

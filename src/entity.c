@@ -1,5 +1,5 @@
 #include "entity.h"
-#include <assert.h>
+#include "reaction.h"
 
 int entity_resolve_exposed(Entity *entity, int base_dmg) {
   int exposed_stacks = entity_get_status_stacks(entity, STATUS_EXPOSED);
@@ -52,11 +52,21 @@ void entity_heal(Entity *entity, int heal) {
     entity->hp = entity->max_hp;
 }
 
+void entity_resolve_reaction(Entity *entity, ReactionType reaction) {
+  // TODO: implement
+  (void)entity;
+  (void)reaction;
+}
+
 bool entity_is_alive(Entity *entity) { return entity->alive; }
 
 void entity_apply_element(Entity *entity, Element element) {
-  // TODO: resolve reactions, and clear status effects
-  entity->aura = element;
+  ReactionType reaction = get_reaction_type(entity->aura, element);
+  if (reaction == REACTION_NONE) {
+    entity->aura = element;
+    return;
+  }
+  entity_resolve_reaction(entity, reaction);
 }
 
 int entity_get_status_stacks(Entity *entity, StatusType status) {

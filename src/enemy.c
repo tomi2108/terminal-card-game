@@ -78,11 +78,12 @@ void enemy_definition_parse(const t_json_value *json, EnemyDefinition *out) {
   out->innate_aura = aura ? element_parse(aura) : ELEMENT_NONE;
 
   const t_json_value *attacks = json_object_get(json, "attacks");
-  int count = json_array_size(attacks);
-  out->attacks = calloc(count, sizeof(EnemyAttack));
-  out->attack_count = count;
-  for (int i = 0; i < count; i++)
-    attack_parse(json_array_get(attacks, i), &out->attacks[i]);
+  int attacks_count = json_array_size(attacks);
+  for (int i = 0; i < attacks_count; i++) {
+    EnemyAttack attack = {0};
+    attack_parse(json_array_get(attacks, i), &attack);
+    arr_push(out->attacks, attack);
+  }
 }
 
 Enemy enemy_init(const EnemyDefinition *definition) {
@@ -104,13 +105,13 @@ bool can_use_attack(EnemyAttack *attack) { return attack->weight > 0; }
 
 void enemy_select_attack(Enemy *enemy) {
   const EnemyDefinition *definition = enemy->definition;
-  if (!definition->attacks || definition->attack_count <= 0) {
+  if (!definition->attacks || arr_len(definition->attacks) <= 0) {
     enemy->intent = -1;
     return;
   }
 
   int total_weight = 0;
-  for (int i = 0; i < definition->attack_count; i++) {
+  for (int i = 0; i < arr_len(definition->attacks); i++) {
     EnemyAttack *attack = &definition->attacks[i];
     if (!can_use_attack(attack))
       continue;
@@ -123,7 +124,7 @@ void enemy_select_attack(Enemy *enemy) {
   }
 
   int roll = rand() % total_weight;
-  for (int i = 0; i < definition->attack_count; i++) {
+  for (int i = 0; i < arr_len(definition->attacks); i++) {
     EnemyAttack *attack = &definition->attacks[i];
     if (!can_use_attack(attack))
       continue;

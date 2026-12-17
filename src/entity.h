@@ -2,7 +2,9 @@
 
 #include "da.h"
 #include "element.h"
+#include "reaction.h"
 
+#include <assert.h>
 #include <stdbool.h>
 
 typedef enum {
