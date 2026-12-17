@@ -93,8 +93,9 @@ void player_play_card(Combat *combat, Player *player, int card_index,
     CardEffect effect = card->effects[i];
     switch (effect.target_type) {
     case TARGET_ALL_ENEMIES: {
-      for (int i = 0; i < arr_len(combat->enemies); i++)
+      for (int i = 0; i < arr_len(combat->enemies); i++) {
         resolve_card_effect(player, &combat->enemies[i].entity, effect);
+      }
       break;
     }
     case TARGET_ENEMY:
@@ -161,6 +162,11 @@ CombatPhase combat_turn(Combat *combat, Player *player, CombatAction action) {
 
     combat_validate(combat, player);
 
+    if (combat_ended(combat)) {
+      player_end_combat(player);
+      return combat->phase;
+    }
+
     if (combat->phase != TURN_ENEMIES)
       return combat->phase;
   }
@@ -169,14 +175,25 @@ CombatPhase combat_turn(Combat *combat, Player *player, CombatAction action) {
     enemy_turn(combat, player);
     combat_validate(combat, player);
 
-    if (!combat_ended(combat)) {
-      combat->phase = TURN_PLAYER;
-      if (player_skip_turn(player)) {
-        player_end_turn(player);
-        combat->phase = TURN_ENEMIES;
-      } else {
-        player_turn(combat, player);
-      }
+    if (combat_ended(combat)) {
+      player_end_combat(player);
+      return combat->phase;
+    }
+
+    combat->phase = TURN_PLAYER;
+
+    if (player_skip_turn(player)) {
+      player_end_turn(player);
+      combat->phase = TURN_ENEMIES;
+    } else {
+      player_turn(combat, player);
+    }
+
+    combat_validate(combat, player);
+
+    if (combat_ended(combat)) {
+      player_end_combat(player);
+      return combat->phase;
     }
   }
   return combat->phase;

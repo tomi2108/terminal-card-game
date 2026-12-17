@@ -1,0 +1,295 @@
+[
+  {
+    "id": 37,
+    "name": "Thorn",
+    "description": "Deal 4 damage and inflict 2 Poison on an enemy.",
+    "cost": 1,
+    "element": "GRASS",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 4,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "GRASS",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "POISON",
+        "value": 2,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": true
+  },
+  {
+    "id": 38,
+    "name": "Sprout",
+    "description": "Heal 4 HP and gain 2 Regeneration.",
+    "cost": 1,
+    "element": "GRASS",
+    "effects": [
+      {
+        "type": "HEAL",
+        "value": 4,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "REGENERATION",
+        "value": 2,
+        "target_type": "SELF"
+      }
+    ],
+    "starter": true
+  },
+  {
+    "id": 39,
+    "name": "Venomous Bloom",
+    "description": "Inflict 5 Poison on an enemy.",
+    "cost": 1,
+    "element": "GRASS",
+    "effects": [
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "GRASS",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "POISON",
+        "value": 5,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 40,
+    "name": "Vine Lash",
+    "description": "Deal 8 damage and inflict 1 Stagger on an enemy.",
+    "cost": 2,
+    "element": "GRASS",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 8,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "GRASS",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "STAGGER",
+        "value": 1,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 41,
+    "name": "Overgrowth",
+    "description": "Gain 10 block and 3 Regeneration.",
+    "cost": 2,
+    "element": "GRASS",
+    "effects": [
+      {
+        "type": "BLOCK",
+        "value": 10,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "REGENERATION",
+        "value": 3,
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 42,
+    "name": "Toxic Spores",
+    "description": "Inflict 3 Poison on all enemies.",
+    "cost": 2,
+    "element": "GRASS",
+    "effects": [
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "GRASS",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "POISON",
+        "value": 3,
+        "target_type": "ALL_ENEMIES"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 43,
+    "name": "Nature's Embrace",
+    "description": "Heal 8 HP and gain 4 Regeneration.",
+    "cost": 2,
+    "element": "GRASS",
+    "effects": [
+      {
+        "type": "HEAL",
+        "value": 8,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "REGENERATION",
+        "value": 4,
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 44,
+    "name": "Entangling Roots",
+    "description": "Inflict 2 Stagger and 2 Poison on an enemy.",
+    "cost": 2,
+    "element": "GRASS",
+    "effects": [
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "GRASS",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "STAGGER",
+        "value": 2,
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "POISON",
+        "value": 2,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 45,
+    "name": "Corrosive Growth",
+    "description": "Deal 5 damage and inflict 2 Poison and 2 Exposed on an enemy.",
+    "cost": 2,
+    "element": "GRASS",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 5,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "GRASS",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "POISON",
+        "value": 2,
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "EXPOSED",
+        "value": 2,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 46,
+    "name": "Thick Bark",
+    "description": "Gain 15 block and heal 3 HP.",
+    "cost": 2,
+    "element": "GRASS",
+    "effects": [
+      {
+        "type": "BLOCK",
+        "value": 15,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "HEAL",
+        "value": 3,
+        "element": "NONE",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 47,
+    "name": "Blighted Forest",
+    "description": "Inflict 5 Poison on all enemies.",
+    "cost": 3,
+    "element": "GRASS",
+    "effects": [
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "GRASS",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "POISON",
+        "value": 5,
+        "target_type": "ALL_ENEMIES"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 48,
+    "name": "Eternal Bloom",
+    "description": "Deal 10 damage to all enemies, heal 6 HP and gain 3 Regeneration.",
+    "cost": 3,
+    "element": "GRASS",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 10,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "HEAL",
+        "value": 6,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "REGENERATION",
+        "value": 3,
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  }
+]

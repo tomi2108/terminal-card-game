@@ -38,7 +38,7 @@ EffectType effect_type_parse(const char *name) {
 
 static const TargetEntry targets[] = {
     {"ENEMY", TARGET_ENEMY},
-    {"ALL", TARGET_ALL_ENEMIES},
+    {"ALL_ENEMIES", TARGET_ALL_ENEMIES},
     {"SELF", TARGET_SELF},
 };
 

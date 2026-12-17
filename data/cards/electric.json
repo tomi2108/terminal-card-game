@@ -1,0 +1,297 @@
+[
+  {
+    "id": 85,
+    "name": "Static Shock",
+    "description": "Deal 5 damage to an enemy.",
+    "cost": 1,
+    "element": "ELECTRIC",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 5,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": true
+  },
+  {
+    "id": 86,
+    "name": "Conductive Guard",
+    "description": "Gain 5 block and apply Electric to yourself.",
+    "cost": 1,
+    "element": "ELECTRIC",
+    "effects": [
+      {
+        "type": "BLOCK",
+        "value": 5,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ELECTRIC",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": true
+  },
+  {
+    "id": 87,
+    "name": "Lightning Bolt",
+    "description": "Deal 13 damage to an enemy.",
+    "cost": 2,
+    "element": "ELECTRIC",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 13,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ELECTRIC",
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 88,
+    "name": "Chain Lightning",
+    "description": "Deal 6 damage to all enemies.",
+    "cost": 2,
+    "element": "ELECTRIC",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 6,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ELECTRIC",
+        "target_type": "ALL_ENEMIES"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 89,
+    "name": "Overload",
+    "description": "Deal 10 damage and apply 2 Exposed to an enemy.",
+    "cost": 2,
+    "element": "ELECTRIC",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 10,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ELECTRIC",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "EXPOSED",
+        "value": 2,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 90,
+    "name": "Thunderclap",
+    "description": "Deal 5 damage and apply 1 Stun to all enemies.",
+    "cost": 3,
+    "element": "ELECTRIC",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 5,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ELECTRIC",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "STUNNED",
+        "value": 1,
+        "target_type": "ALL_ENEMIES"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 91,
+    "name": "Discharge",
+    "description": "Deal 8 damage twice to all enemies.",
+    "cost": 3,
+    "element": "ELECTRIC",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 8,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "DAMAGE",
+        "value": 8,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ELECTRIC",
+        "target_type": "ALL_ENEMIES"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 92,
+    "name": "Electrostatic Field",
+    "description": "Deal 4 damage and apply 2 Stagger to all enemies.",
+    "cost": 2,
+    "element": "ELECTRIC",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 4,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ELECTRIC",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "STAGGER",
+        "value": 2,
+        "target_type": "ALL_ENEMIES"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 93,
+    "name": "Surge",
+    "description": "Deal 9 damage and gain 1 energy.",
+    "cost": 2,
+    "element": "ELECTRIC",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 9,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ELECTRIC",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "GAIN_ENERGY",
+        "value": 1,
+        "element": "NONE",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 94,
+    "name": "Defibrillate",
+    "description": "Heal 6 HP and gain 5 block.",
+    "cost": 2,
+    "element": "ELECTRIC",
+    "effects": [
+      {
+        "type": "HEAL",
+        "value": 6,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "BLOCK",
+        "value": 5,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ELECTRIC",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 95,
+    "name": "Ball Lightning",
+    "description": "Deal 16 damage and apply 2 Exposed to an enemy.",
+    "cost": 3,
+    "element": "ELECTRIC",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 16,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ELECTRIC",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "EXPOSED",
+        "value": 2,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 96,
+    "name": "Storm",
+    "description": "Deal 10 damage to all enemies and gain 8 block.",
+    "cost": 3,
+    "element": "ELECTRIC",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 10,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ELECTRIC",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "BLOCK",
+        "value": 8,
+        "element": "NONE",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  }
+]

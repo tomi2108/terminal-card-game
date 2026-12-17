@@ -1,0 +1,280 @@
+[
+  {
+    "id": 73,
+    "name": "Gust",
+    "description": "Deal 5 damage to an enemy.",
+    "cost": 1,
+    "element": "WIND",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 5,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": true
+  },
+  {
+    "id": 74,
+    "name": "Wind Barrier",
+    "description": "Gain 6 block.",
+    "cost": 1,
+    "element": "WIND",
+    "effects": [
+      {
+        "type": "BLOCK",
+        "value": 6,
+        "element": "NONE",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": true
+  },
+  {
+    "id": 75,
+    "name": "Slicing Wind",
+    "description": "Deal 8 damage and apply Wind to an enemy.",
+    "cost": 2,
+    "element": "WIND",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 8,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "WIND",
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 76,
+    "name": "Crosswind",
+    "description": "Deal 4 damage and apply 2 Stagger to all enemies.",
+    "cost": 2,
+    "element": "WIND",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 4,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "WIND",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "STAGGER",
+        "value": 2,
+        "target_type": "ALL_ENEMIES"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 77,
+    "name": "Unbalancing Gust",
+    "description": "Deal 6 damage and apply 3 Stagger to an enemy.",
+    "cost": 2,
+    "element": "WIND",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 6,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "WIND",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "STAGGER",
+        "value": 3,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 78,
+    "name": "Pressure Drop",
+    "description": "Apply 3 Exposed to an enemy.",
+    "cost": 1,
+    "element": "WIND",
+    "effects": [
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "WIND",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "EXPOSED",
+        "value": 3,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 79,
+    "name": "Cyclone",
+    "description": "Deal 7 damage to all enemies.",
+    "cost": 2,
+    "element": "WIND",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 7,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "WIND",
+        "target_type": "ALL_ENEMIES"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 80,
+    "name": "Tailwind",
+    "description": "Gain 1 energy and 2 Regeneration.",
+    "cost": 1,
+    "element": "WIND",
+    "effects": [
+      {
+        "type": "GAIN_ENERGY",
+        "value": 1,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "WIND",
+        "target_type": "SELF"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "REGENERATION",
+        "value": 2,
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 81,
+    "name": "Vacuum",
+    "description": "Deal 10 damage and apply 2 Exposed to an enemy.",
+    "cost": 2,
+    "element": "WIND",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 10,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "WIND",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "EXPOSED",
+        "value": 2,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 82,
+    "name": "Whirling Defense",
+    "description": "Gain 10 block and apply Wind to yourself.",
+    "cost": 2,
+    "element": "WIND",
+    "effects": [
+      {
+        "type": "BLOCK",
+        "value": 10,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "WIND",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 83,
+    "name": "Tempest",
+    "description": "Deal 5 damage and apply 2 Exposed to all enemies.",
+    "cost": 3,
+    "element": "WIND",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 5,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "WIND",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "EXPOSED",
+        "value": 2,
+        "target_type": "ALL_ENEMIES"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 84,
+    "name": "Zephyr's Grace",
+    "description": "Heal 8 HP and gain 5 block.",
+    "cost": 2,
+    "element": "WIND",
+    "effects": [
+      {
+        "type": "HEAL",
+        "value": 8,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "BLOCK",
+        "value": 5,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "WIND",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  }
+]

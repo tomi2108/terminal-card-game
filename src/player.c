@@ -1,6 +1,7 @@
 #include "player.h"
 #include "deck.h"
 #include "entity.h"
+#include <wctype.h>
 
 Player get_player(void) {
   Entity entity = {.alive = true, .hp = 500, .max_hp = 500, .name = "Tomi"};
@@ -24,6 +25,10 @@ void player_draw(Player *player, int amount) {
       return;
     arr_push(player->hand, card);
   }
+}
+
+void player_end_combat(Player *player) {
+  entity_cleanse_statuses(&player->entity);
 }
 
 void player_start_combat(Player *player) {

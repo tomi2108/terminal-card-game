@@ -1,0 +1,254 @@
+[
+  {
+    "id": 13,
+    "name": "Splash",
+    "description": "Deal 5 damage to all enemies.",
+    "cost": 1,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 5,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      }
+    ],
+    "starter": true
+  },
+  {
+    "id": 14,
+    "name": "Flowing Guard",
+    "description": "Gain 7 block.",
+    "cost": 1,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "BLOCK",
+        "value": 7,
+        "element": "NONE",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": true
+  },
+  {
+    "id": 15,
+    "name": "Undertow",
+    "description": "Deal 4 damage to all enemies and gain 4 block.",
+    "cost": 1,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 4,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "BLOCK",
+        "value": 4,
+        "element": "NONE",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 16,
+    "name": "Healing Rain",
+    "description": "Heal 8 HP and gain 3 Regeneration.",
+    "cost": 2,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "HEAL",
+        "value": 8,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "REGENERATION",
+        "value": 3,
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 17,
+    "name": "Tidal Wave",
+    "description": "Deal 10 damage to all enemies.",
+    "cost": 2,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 10,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 18,
+    "name": "Mist",
+    "description": "Gain 10 block and draw 1 card.",
+    "cost": 1,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "BLOCK",
+        "value": 10,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "DRAW",
+        "value": 1,
+        "element": "NONE",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 19,
+    "name": "Crashing Current",
+    "description": "Deal 7 damage and inflict 2 Stagger on an enemy.",
+    "cost": 2,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 7,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "STAGGER",
+        "value": 2,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 20,
+    "name": "Deep Reserves",
+    "description": "Gain 1 energy and 5 block.",
+    "cost": 1,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "GAIN_ENERGY",
+        "value": 1,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "BLOCK",
+        "value": 5,
+        "element": "NONE",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 21,
+    "name": "Refreshing Current",
+    "description": "Heal 5 HP and gain 4 Regeneration.",
+    "cost": 1,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "HEAL",
+        "value": 5,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "REGENERATION",
+        "value": 4,
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 22,
+    "name": "Ocean's Embrace",
+    "description": "Gain 12 block and heal 4 HP.",
+    "cost": 2,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "BLOCK",
+        "value": 12,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "HEAL",
+        "value": 4,
+        "element": "NONE",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 23,
+    "name": "Riptide",
+    "description": "Deal 6 damage to all enemies and inflict 1 Exposed on them.",
+    "cost": 2,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 6,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "EXPOSED",
+        "value": 1,
+        "target_type": "ALL_ENEMIES"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 24,
+    "name": "Maelstrom",
+    "description": "Deal 12 damage to all enemies, gain 8 block and heal 5 HP.",
+    "cost": 3,
+    "element": "WATER",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 12,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "BLOCK",
+        "value": 8,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "HEAL",
+        "value": 5,
+        "element": "NONE",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  }
+]

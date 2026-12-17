@@ -44,3 +44,4 @@ void entity_resolve_passive_statuses(Entity *entity);
 void entity_consume_status(Entity *entity, StatusType status, int stacks);
 int entity_get_status_stacks(Entity *entity, StatusType status);
 void entity_resolve_burn(Entity *entity);
+void entity_cleanse_statuses(Entity *entity);

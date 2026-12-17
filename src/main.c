@@ -31,7 +31,7 @@ int main(void) {
   init();
   ui_init();
 
-  Element chosen_element = ELEMENT_FIRE;
+  Element chosen_element = ELEMENT_GRASS;
   Player player = get_player();
   player.deck = deck_get_starter(chosen_element);
 

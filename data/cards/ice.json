@@ -1,0 +1,289 @@
+[
+  {
+    "id": 25,
+    "name": "Frost Shard",
+    "description": "Deal 5 damage and inflict 1 Freeze on an enemy.",
+    "cost": 1,
+    "element": "ICE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 5,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ICE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "FREEZE",
+        "value": 1,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": true
+  },
+  {
+    "id": 26,
+    "name": "Frozen Guard",
+    "description": "Gain 8 block.",
+    "cost": 1,
+    "element": "ICE",
+    "effects": [
+      {
+        "type": "BLOCK",
+        "value": 8,
+        "element": "NONE",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": true
+  },
+  {
+    "id": 27,
+    "name": "Glacial Strike",
+    "description": "Deal 9 damage and inflict 2 Freeze on an enemy.",
+    "cost": 2,
+    "element": "ICE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 9,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ICE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "FREEZE",
+        "value": 2,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 28,
+    "name": "Ice Wall",
+    "description": "Gain 14 block.",
+    "cost": 2,
+    "element": "ICE",
+    "effects": [
+      {
+        "type": "BLOCK",
+        "value": 14,
+        "element": "NONE",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 29,
+    "name": "Absolute Zero",
+    "description": "Inflict 3 Freeze on an enemy.",
+    "cost": 2,
+    "element": "ICE",
+    "effects": [
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ICE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "FREEZE",
+        "value": 3,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 30,
+    "name": "Shattering Blow",
+    "description": "Deal 12 damage and inflict 1 Stagger on an enemy.",
+    "cost": 2,
+    "element": "ICE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 12,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "STAGGER",
+        "value": 1,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 31,
+    "name": "Snowstorm",
+    "description": "Deal 4 damage and inflict 1 Freeze on all enemies.",
+    "cost": 2,
+    "element": "ICE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 4,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ICE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "FREEZE",
+        "value": 1,
+        "target_type": "ALL_ENEMIES"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 32,
+    "name": "Permafrost",
+    "description": "Gain 10 block and inflict 2 Freeze on an enemy.",
+    "cost": 2,
+    "element": "ICE",
+    "effects": [
+      {
+        "type": "BLOCK",
+        "value": 10,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ICE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "FREEZE",
+        "value": 2,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 33,
+    "name": "Frozen Fortress",
+    "description": "Gain 18 block and heal 3 HP.",
+    "cost": 3,
+    "element": "ICE",
+    "effects": [
+      {
+        "type": "BLOCK",
+        "value": 18,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "HEAL",
+        "value": 3,
+        "element": "NONE",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 34,
+    "name": "Brittle",
+    "description": "Inflict 2 Exposed and 1 Freeze on an enemy.",
+    "cost": 1,
+    "element": "ICE",
+    "effects": [
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ICE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "EXPOSED",
+        "value": 2,
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "FREEZE",
+        "value": 1,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 35,
+    "name": "Winter's Embrace",
+    "description": "Heal 6 HP, gain 8 block and 2 Regeneration.",
+    "cost": 2,
+    "element": "ICE",
+    "effects": [
+      {
+        "type": "HEAL",
+        "value": 6,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "BLOCK",
+        "value": 8,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "REGENERATION",
+        "value": 2,
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 36,
+    "name": "Avalanche",
+    "description": "Deal 15 damage and inflict 2 Freeze on all enemies.",
+    "cost": 3,
+    "element": "ICE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 15,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "ICE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "FREEZE",
+        "value": 2,
+        "target_type": "ALL_ENEMIES"
+      }
+    ],
+    "starter": false
+  }
+]

@@ -22,6 +22,7 @@ void player_draw(Player *player, int amount);
 void player_discard_card(Player *player, int card_index);
 
 void player_start_combat(Player *player);
+void player_end_combat(Player *player);
 void player_start_turn(Player *player);
 void player_end_turn(Player *player);
 void player_destroy(Player *player);

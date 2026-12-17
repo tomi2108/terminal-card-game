@@ -131,3 +131,11 @@ void entity_resolve_burn(Entity *entity) {
     entity_consume_status(entity, STATUS_BURN, 1);
   }
 }
+
+void entity_cleanse_statuses(Entity *entity) {
+  if (!entity->statuses)
+    return;
+  while (arr_len(entity->statuses) > 0) {
+    arr_remove(entity->statuses, 0);
+  }
+}

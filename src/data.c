@@ -57,6 +57,12 @@ static void parse_enemies(t_json_value *json) {
 }
 
 void data_manager_init(void) {
-  parse_cards(load_file(DATA_FOLDER "/cards.json"));
+  parse_cards(load_file(DATA_FOLDER "/cards/fire.json"));
+  parse_cards(load_file(DATA_FOLDER "/cards/water.json"));
+  parse_cards(load_file(DATA_FOLDER "/cards/ice.json"));
+  parse_cards(load_file(DATA_FOLDER "/cards/electric.json"));
+  parse_cards(load_file(DATA_FOLDER "/cards/earth.json"));
+  parse_cards(load_file(DATA_FOLDER "/cards/wind.json"));
+  parse_cards(load_file(DATA_FOLDER "/cards/grass.json"));
   parse_enemies(load_file(DATA_FOLDER "/enemies.json"));
 }

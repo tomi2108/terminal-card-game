@@ -450,9 +450,9 @@ void ui_draw(Player *player, Combat *combat) {
     mvprintw(LINES - 1, 2,
              "[Left/Right] Select Target  [Enter] Confirm  [Esc] Cancel");
   } else {
-    mvprintw(LINES - 1, 2,
-             "[Arrows] Select Card  [Enter] Play  [1-9] Play  [Space] End Turn "
-             " [Q] Quit");
+    mvprintw(
+        LINES - 1, 2,
+        "[Arrows] Select Card  [Enter] Play  [1-9] Play  [Space] End Turn ");
   }
 
   wnoutrefresh(stdscr);
@@ -553,10 +553,6 @@ CombatAction ui_get_action(Player *player, Combat *combat) {
 
   case ' ':
     return (CombatAction){.type = COMBAT_ACTION_END_TURN};
-
-  case 'q':
-  case 'Q':
-    return (CombatAction){.type = 0};
 
   default:
     if (key >= '1' && key <= '9') {

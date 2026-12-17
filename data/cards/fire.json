@@ -1,0 +1,262 @@
+[
+  {
+    "id": 1,
+    "name": "Spark",
+    "description": "Deal 6 damage to an enemy.",
+    "cost": 1,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 6,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": true
+  },
+  {
+    "id": 2,
+    "name": "Kindle",
+    "description": "Deal 3 damage, apply Fire and inflict 2 Burn on an enemy.",
+    "cost": 1,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 3,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "FIRE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "BURN",
+        "value": 2,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": true
+  },
+  {
+    "id": 3,
+    "name": "Fireball",
+    "description": "Deal 14 damage to an enemy.",
+    "cost": 2,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 14,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 4,
+    "name": "Scorch",
+    "description": "Apply Fire and inflict 5 Burn on an enemy.",
+    "cost": 1,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "FIRE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "BURN",
+        "value": 5,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 5,
+    "name": "Blazing Strike",
+    "description": "Deal 8 damage and inflict 2 Burn on an enemy.",
+    "cost": 2,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 8,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "BURN",
+        "value": 2,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 6,
+    "name": "Ashen Recovery",
+    "description": "Deal 5 damage to an enemy and heal 4 HP.",
+    "cost": 1,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 5,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "HEAL",
+        "value": 4,
+        "element": "NONE",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 7,
+    "name": "Inferno",
+    "description": "Deal 18 damage and apply Fire to an enemy.",
+    "cost": 3,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 18,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "FIRE",
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 8,
+    "name": "Wildfire",
+    "description": "Deal 4 damage and inflict 3 Burn on all enemies.",
+    "cost": 2,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 4,
+        "element": "NONE",
+        "target_type": "ALL_ENEMIES"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "BURN",
+        "value": 3,
+        "target_type": "ALL_ENEMIES"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 9,
+    "name": "Flame Guard",
+    "description": "Gain 8 block and inflict 2 Burn on an enemy.",
+    "cost": 1,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "BLOCK",
+        "value": 8,
+        "element": "NONE",
+        "target_type": "SELF"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "BURN",
+        "value": 2,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 10,
+    "name": "Meltdown",
+    "description": "Deal 10 damage and inflict 2 Exposed on an enemy.",
+    "cost": 2,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 10,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "EXPOSED",
+        "value": 2,
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 11,
+    "name": "Phoenix Heart",
+    "description": "Deal 8 damage to an enemy and heal 10 HP.",
+    "cost": 2,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 8,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "HEAL",
+        "value": 10,
+        "element": "NONE",
+        "target_type": "SELF"
+      }
+    ],
+    "starter": false
+  },
+  {
+    "id": 12,
+    "name": "Blazing Impact",
+    "description": "Deal 12 damage, inflict 2 Stagger and apply Fire to an enemy.",
+    "cost": 2,
+    "element": "FIRE",
+    "effects": [
+      {
+        "type": "DAMAGE",
+        "value": 12,
+        "element": "NONE",
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_STATUS",
+        "status": "STAGGER",
+        "value": 2,
+        "target_type": "ENEMY"
+      },
+      {
+        "type": "APPLY_ELEMENT",
+        "element": "FIRE",
+        "target_type": "ENEMY"
+      }
+    ],
+    "starter": false
+  }
+]
