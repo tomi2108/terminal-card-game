@@ -1,4 +1,8 @@
 #include "data.h"
+#include <dirent.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 t_json_value *load_file(const char *path) {
   FILE *file = fopen(path, "rb");
@@ -21,7 +25,6 @@ t_json_value *load_file(const char *path) {
   buffer_destroy(buffer);
   return json;
 }
-#include "data.h"
 
 static Card cards[MAX_CARDS];
 static int cards_count;
@@ -56,13 +59,26 @@ static void parse_enemies(t_json_value *json) {
   }
 }
 
+static void load_directory(const char *path, void (*parser)(t_json_value *)) {
+  DIR *dir = opendir(path);
+
+  struct dirent *entry;
+  while ((entry = readdir(dir)) != NULL) {
+    const char *name = entry->d_name;
+    size_t len = strlen(name);
+    if (len < 5 || strcmp(name + len - 5, ".json") != 0)
+      continue;
+    char filepath[512];
+    snprintf(filepath, sizeof(filepath), "%s/%s", path, name);
+    t_json_value *json = load_file(filepath);
+    if (!json)
+      continue;
+    parser(json);
+  }
+  closedir(dir);
+}
+
 void data_manager_init(void) {
-  parse_cards(load_file(DATA_FOLDER "/cards/fire.json"));
-  parse_cards(load_file(DATA_FOLDER "/cards/water.json"));
-  parse_cards(load_file(DATA_FOLDER "/cards/ice.json"));
-  parse_cards(load_file(DATA_FOLDER "/cards/electric.json"));
-  parse_cards(load_file(DATA_FOLDER "/cards/earth.json"));
-  parse_cards(load_file(DATA_FOLDER "/cards/wind.json"));
-  parse_cards(load_file(DATA_FOLDER "/cards/grass.json"));
-  parse_enemies(load_file(DATA_FOLDER "/enemies.json"));
+  load_directory(DATA_FOLDER "/cards", parse_cards);
+  load_directory(DATA_FOLDER "/enemies", parse_enemies);
 }
