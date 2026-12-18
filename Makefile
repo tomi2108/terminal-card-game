@@ -1,16 +1,16 @@
-
 CC = gcc
 
 CFLAGS = -Wall -Wextra -Wpedantic -g -O0 \
          -I. \
          -Ilib \
          -Ilib/buffer \
-         -Ilib/json    \
-         -Ilib/da
+         -Ilib/json \
+         -Ilib/da \
+         $(shell pkg-config --cflags raylib)
+
 CFLAGS += -DPROJECT_ROOT=\"$(CURDIR)\"
 
-LDFLAGS =
-LDFLAGS += -lncurses
+LDFLAGS = $(shell pkg-config --libs raylib)
 
 # CFLAGS += -fsanitize=address -fno-omit-frame-pointer -g
 # LDFLAGS += -fsanitize=address
