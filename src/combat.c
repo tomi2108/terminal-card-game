@@ -185,11 +185,12 @@ static void combat_validate(Combat *combat, Player *player) {
     combat->phase = TURN_VICTORY;
 }
 
-void combat_start(Combat *combat, Player *player, Enemy *enemies) {
-  combat->enemies = enemies;
-  combat->phase = TURN_PLAYER;
+Combat combat_start(Player *player, Enemy *enemies) {
+  Combat combat = {0};
+  combat.enemies = enemies;
+  combat.phase = TURN_PLAYER;
   player_start_combat(player);
-  player_turn(combat, player);
+  player_turn(&combat, player);
 }
 
 bool player_skip_turn(Player *player) {

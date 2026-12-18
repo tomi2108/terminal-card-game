@@ -12,7 +12,7 @@ int main(void) {
   while (!WindowShouldClose()) {
     float delta_time = GetFrameTime();
     game_update(&game, delta_time);
-    game_draw(&game);
+    game_draw(&game, delta_time);
   }
   game_destroy(&game);
   return 0;

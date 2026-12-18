@@ -2,23 +2,47 @@
 
 #define CARD_WIDTH 180
 #define CARD_HEIGHT 260
-#define CARD_PADDING 12
+#define CARD_PREVIEW_SCALE 1.5f
 
-void card_draw(Card card, Vector2 position) {
-  Rectangle bounds = {.x = position.x,
-                      .y = position.y,
-                      .width = CARD_WIDTH,
-                      .height = CARD_HEIGHT};
+CardView card_view_init(Vector2 position) {
+  return (CardView){
+      .bounds =
+          {
+              .x = position.x,
+              .y = position.y,
+              .width = CARD_WIDTH,
+              .height = CARD_HEIGHT,
+          },
+  };
+}
+
+void card_view_update(CardView *view, const Card *card) {
+  view->hovered = CheckCollisionPointRec(GetMousePosition(), view->bounds);
+}
+
+void card_view_draw(CardView *view, const Card *card) {
+  Rectangle bounds = view->bounds;
+
+  if (view->hovered) {
+    bounds.width *= CARD_PREVIEW_SCALE;
+    bounds.height *= CARD_PREVIEW_SCALE;
+    bounds.x -= (bounds.width - view->bounds.width) / 2;
+    bounds.y -= (bounds.height - view->bounds.height) / 2;
+  }
 
   DrawRectangleRounded(bounds, 0.08f, 8, (Color){35, 38, 48, 255});
   DrawRectangleRoundedLinesEx(bounds, 0.08f, 8, 2, RAYWHITE);
 
-  DrawText(card.name, bounds.x + CARD_PADDING, bounds.y + CARD_PADDING, 20,
-           RAYWHITE);
+  int padding = 12;
 
-  DrawText(TextFormat("%d", card.cost), bounds.x + CARD_WIDTH - 30,
-           bounds.y + CARD_PADDING, 24, GOLD);
+  DrawText(card->name, bounds.x + padding, bounds.y + padding, 20, RAYWHITE);
+  DrawText(TextFormat("%d", card->cost), bounds.x + bounds.width - 30,
+           bounds.y + padding, 24, GOLD);
+  DrawText(card->description, bounds.x + padding, bounds.y + 65, 16, LIGHTGRAY);
 
-  DrawText(card.description, bounds.x + CARD_PADDING, bounds.y + 65, 16,
-           LIGHTGRAY);
+  // if (view->preview) {
+  //   DrawText("CARD PREVIEW", bounds.x + padding, bounds.y + bounds.height -
+  //   35,
+  //            16, GOLD);
+  // }
 }

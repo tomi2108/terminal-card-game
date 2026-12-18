@@ -31,7 +31,7 @@ typedef struct {
   CombatPhase phase;
 } Combat;
 
-void combat_start(Combat *combat, Player *player, Enemy *enemies);
+Combat combat_start(Player *player, Enemy *enemies);
 bool combat_won(Combat *combat);
 bool combat_lost(Combat *combat);
 bool combat_ended(Combat *combat);

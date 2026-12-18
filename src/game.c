@@ -1,8 +1,5 @@
 #include "game.h"
-#include "src/combat.h"
-#include "src/player.h"
 #include "src/ui/combat.h"
-#include <raylib.h>
 
 Player get_initial_player() {
   // TODO: replace for a proper screen
@@ -26,34 +23,25 @@ Game game_init(void) {
   InitWindow(1920, 1080, "Terminal Card Game");
   SetTargetFPS(60);
   Game game = {
-    .running = true,
-    .player = get_initial_player(),
+      .running = true,
+      .player = get_initial_player(),
   };
-  combat_start(&game.combat, &game.player, get_initial_wave());
+  game.combat = combat_start(&game.player, get_initial_wave());
+  game.combat_view = combat_view_init(&game.player, &game.combat);
   return game;
-}
-
-CombatAction ui_get_action(Player player, Combat combat) {
-  return (CombatAction){0};
 }
 
 void game_update(Game *game, float delta_time) {
   (void)delta_time;
-
   if (IsKeyPressed(KEY_ESCAPE)) {
     game->running = false;
     return;
   }
-
-  CombatAction action = {0};
-  if (game->combat.phase == TURN_PLAYER) {
-    CombatAction action = ui_get_action(game->player, game->combat);
-    combat_turn(&game->combat, &game->player, action);
-  } else
-    combat_turn(&game->combat, &game->player, (CombatAction){0});
+  combat_view_update(&game->combat_view, &game->player, &game->combat);
 }
 
-void game_draw(Game *game) {
+void game_draw(Game *game, float delta_time) {
+  (void)delta_time;
   BeginDrawing();
 
   ClearBackground((Color){20, 22, 28, 255});
@@ -62,12 +50,13 @@ void game_draw(Game *game) {
     DrawText(combat_won(&game->combat) ? "VICTORY" : "DEFEAT", 40, 40, 32,
              RAYWHITE);
   } else
-    combat_draw(game->player, game->combat);
+    combat_view_draw(&game->combat_view, &game->player, &game->combat);
 
   EndDrawing();
 }
 
 void game_destroy(Game *game) {
   player_destroy(&game->player);
+  combat_view_destroy(&game->combat_view);
   CloseWindow();
 }
