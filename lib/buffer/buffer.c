@@ -21,9 +21,10 @@ int buffer_add(t_buffer *buffer, void *data, size_t size) {
     if (buffer->stream == NULL)
       return -1;
   } else {
-    buffer->stream = realloc(buffer->stream, buffer->size + size);
-    if (buffer->stream == NULL)
+    void *new_stream = realloc(buffer->stream, buffer->size + size);
+    if (!new_stream)
       return -1;
+    buffer->stream = new_stream;
   }
   memcpy(buffer->stream + buffer->size, data, size);
   buffer->size += size;
@@ -60,8 +61,13 @@ uint8_t buffer_read_uint8(t_buffer *buffer) {
 }
 
 char *buffer_read_string(t_buffer *buffer, uint32_t length) {
-  char *res = malloc(sizeof(char) * length + 1);
-  buffer_read(buffer, res, sizeof(char) * (length + 1));
+  char *res = malloc((size_t)length + 1);
+  if (!res)
+    return NULL;
+
+  buffer_read(buffer, res, length);
+  res[length] = '\0';
+
   return res;
 }
 

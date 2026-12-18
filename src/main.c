@@ -43,14 +43,7 @@ int main(void) {
   arr_push(wave1, enemy_init(&definitions[0]));
 
   Combat combat;
-  bool won = run_combat(&combat, &player, wave1);
-
-  if (won) {
-    arr_free(wave1);
-    Enemy *wave2 = NULL;
-    arr_push(wave2, enemy_init(&definitions[0]));
-    run_combat(&combat, &player, wave2);
-  }
+  run_combat(&combat, &player, wave1);
 
   ui_close();
   player_destroy(&player);

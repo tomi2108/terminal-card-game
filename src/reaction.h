@@ -1,6 +1,7 @@
 #pragma once
 
 #include "element.h"
+#include "entity.h"
 
 typedef enum {
   REACTION_NONE,
@@ -22,3 +23,5 @@ typedef struct {
 } ReactionRule;
 
 ReactionType get_reaction_type(Element current, Element applied);
+void resolve_reaction(Entity *caster, Entity *target, Entity **nearby,
+                      ReactionType reaction);

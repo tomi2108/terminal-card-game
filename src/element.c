@@ -1,5 +1,6 @@
 #include "element.h"
-#include <string.h>
+#include "entity.h"
+#include "reaction.h"
 
 typedef struct {
   const char *name;
@@ -23,4 +24,14 @@ Element element_parse(const char *name) {
   }
 
   return ELEMENT_NONE;
+}
+
+void element_apply(Entity *caster, Entity *target, Entity **nearby,
+                   Element element) {
+  ReactionType reaction = get_reaction_type(target->aura, element);
+  if (reaction == REACTION_NONE) {
+    target->aura = element;
+    return;
+  }
+  resolve_reaction(caster, target, nearby, reaction);
 }

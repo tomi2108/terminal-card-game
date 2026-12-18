@@ -12,6 +12,9 @@ CFLAGS += -DPROJECT_ROOT=\"$(CURDIR)\"
 LDFLAGS =
 LDFLAGS += -lncurses
 
+# CFLAGS += -fsanitize=address -fno-omit-frame-pointer -g
+# LDFLAGS += -fsanitize=address
+
 BUILD = build
 TARGET = $(BUILD)/game
 

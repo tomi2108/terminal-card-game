@@ -1,5 +1,9 @@
 #pragma once
 
+#include <string.h>
+
+typedef struct Entity Entity;
+
 typedef enum {
   ELEMENT_NONE,
   ELEMENT_FIRE,
@@ -12,3 +16,5 @@ typedef enum {
 } Element;
 
 Element element_parse(const char *element);
+void element_apply(Entity *caster, Entity *target, Entity **nearby,
+                   Element element);

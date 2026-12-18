@@ -1,5 +1,5 @@
 #include "combat.h"
-#include "entity.h"
+#include "src/entity.h"
 
 void enemy_resolve_attack_effect(Entity *attacker, Entity *target,
                                  Entity **nearby, EnemyAttackEffect effect) {
@@ -8,10 +8,10 @@ void enemy_resolve_attack_effect(Entity *attacker, Entity *target,
     entity_take_damage(attacker, target, effect.value);
     break;
   case ENEMY_ATTACK_APPLY_ELEMENT:
-    entity_apply_element(attacker, target, nearby, effect.element);
+    element_apply(attacker, target, nearby, effect.element);
     break;
   case ENEMY_ATTACK_APPLY_STATUS:
-    entity_apply_status(target, effect.status, effect.value);
+    status_apply(target, effect.status, effect.value);
     break;
   case ENEMY_ATTACK_BLOCK:
     entity_add_block(target, effect.value);
@@ -27,7 +27,7 @@ void enemy_attack(Combat *combat, Player *player, Enemy *enemy,
   Entity **nearby = NULL;
   for (int i = 0; i < arr_len(combat->enemies); i++) {
     Entity *other = &combat->enemies[i].entity;
-    if (other != &enemy->entity)
+    if (other != &enemy->entity && entity_is_alive(other))
       arr_push(nearby, other);
   }
 
@@ -49,7 +49,9 @@ void enemy_attack(Combat *combat, Player *player, Enemy *enemy,
       break;
     }
     case TARGET_ALLY: {
-      Entity *random_ally = nearby[rand() % arr_len(nearby)];
+      Entity *random_ally = nearby && arr_len(nearby) > 0
+                                ? nearby[rand() % arr_len(nearby)]
+                                : &enemy->entity;
       enemy_resolve_attack_effect(&enemy->entity, random_ally, nearby, effect);
       break;
     }
@@ -63,22 +65,25 @@ void enemy_attack(Combat *combat, Player *player, Enemy *enemy,
       break;
     }
   }
-  entity_resolve_burn(&enemy->entity);
+  resolve_burn(&enemy->entity);
 }
 
 static void enemy_turn(Combat *combat, Player *player) {
+  // printf("enemies: %p\n", (void *)combat->enemies);
+  // printf("count: %d\n", arr_len(combat->enemies));
   for (int i = 0; i < arr_len(combat->enemies); i++) {
     Enemy *enemy = &combat->enemies[i];
     if (!entity_is_alive(&enemy->entity))
       continue;
 
+    // printf("enemy[%d]: %p\n", i, (void *)enemy);
+    // printf("definition: %p\n", (void *)enemy->definition);
     enemy_start_turn(enemy);
     if (enemy->intent == -1)
       continue;
 
-    int stun_stacks = entity_get_status_stacks(&enemy->entity, STATUS_STUNNED);
-    if (stun_stacks > 0) {
-      entity_consume_status(&enemy->entity, STATUS_STUNNED, 1);
+    if (status_has(&enemy->entity, STATUS_STUNNED)) {
+      status_consume(&enemy->entity, STATUS_STUNNED, 1);
       continue;
     }
 
@@ -86,7 +91,7 @@ static void enemy_turn(Combat *combat, Player *player) {
     enemy_attack(combat, player, enemy, attack);
     if (!entity_is_alive(&player->entity))
       break;
-    entity_resolve_passive_statuses(&enemy->entity);
+    resolve_passive_statuses(&enemy->entity);
   }
 }
 
@@ -103,10 +108,10 @@ void resolve_card_effect(Player *player, Entity *target, Entity **nearby,
     entity_take_damage(&player->entity, target, effect.value);
     break;
   case EFFECT_APPLY_ELEMENT:
-    entity_apply_element(&player->entity, target, nearby, effect.element);
+    element_apply(&player->entity, target, nearby, effect.element);
     break;
   case EFFECT_APPLY_STATUS:
-    entity_apply_status(target, effect.status, effect.value);
+    status_apply(target, effect.status, effect.value);
     break;
   case EFFECT_BLOCK:
     entity_add_block(target, effect.value);
@@ -146,7 +151,7 @@ void player_play_card(Combat *combat, Player *player, int card_index,
 
       for (int i = 0; i < arr_len(combat->enemies); i++) {
         Entity *other = &combat->enemies[i].entity;
-        if (other != target)
+        if (other != target && entity_is_alive(other))
           arr_push(nearby, other);
       }
 
@@ -166,7 +171,7 @@ void player_play_card(Combat *combat, Player *player, int card_index,
     }
   }
 
-  entity_resolve_burn(&player->entity);
+  resolve_burn(&player->entity);
   player_discard_card(player, card_index);
 }
 
@@ -188,10 +193,9 @@ void combat_start(Combat *combat, Player *player, Enemy *enemies) {
 }
 
 bool player_skip_turn(Player *player) {
-  int stun_stacks = entity_get_status_stacks(&player->entity, STATUS_STUNNED);
-  if (stun_stacks <= 0)
+  if (!status_has(&player->entity, STATUS_STUNNED))
     return false;
-  entity_consume_status(&player->entity, STATUS_STUNNED, 1);
+  status_consume(&player->entity, STATUS_STUNNED, 1);
   return true;
 }
 

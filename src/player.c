@@ -1,6 +1,7 @@
 #include "player.h"
 #include "deck.h"
 #include "entity.h"
+#include "status.h"
 
 Player get_player(void) {
   Entity entity = {
@@ -32,9 +33,7 @@ void player_draw(Player *player, int amount) {
   }
 }
 
-void player_end_combat(Player *player) {
-  entity_cleanse_statuses(&player->entity);
-}
+void player_end_combat(Player *player) { status_cleanse_all(&player->entity); }
 
 void player_start_combat(Player *player) {
   if (player->hand) {
@@ -53,7 +52,7 @@ void player_start_turn(Player *player) {
 }
 
 void player_end_turn(Player *player) {
-  entity_resolve_passive_statuses(&player->entity);
+  resolve_passive_statuses(&player->entity);
 }
 
 void player_discard_card(Player *player, int card_index) {

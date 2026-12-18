@@ -3,8 +3,8 @@
 #include "card.h"
 #include "da.h"
 #include "enemy.h"
-#include "entity.h"
 #include "player.h"
+#include "status.h"
 #include <stdlib.h>
 
 typedef enum {

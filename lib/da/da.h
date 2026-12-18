@@ -1,46 +1,50 @@
 #pragma once
 
 #include <assert.h>
-#include <stdio.h>
+#include <stddef.h>
 #include <stdlib.h>
 
 typedef struct {
-  int count;
-  int capacity;
+  size_t count;
+  size_t capacity;
 } Header;
 
 #define ARR_INIT_CAPACITY 64
+
+#define arr_len(arr) ((arr) ? ((Header *)(arr) - 1)->count : 0)
+
+#define arr_push(arr, value)                                                   \
+  do {                                                                         \
+    if (!(arr) ||                                                              \
+        ((Header *)(arr) - 1)->count >= ((Header *)(arr) - 1)->capacity) {     \
+      size_t capacity =                                                        \
+          (arr) ? ((Header *)(arr) - 1)->capacity * 2 : ARR_INIT_CAPACITY;     \
+      Header *header = (arr) ? (Header *)(arr) - 1 : NULL;                     \
+      Header *new_header =                                                     \
+          realloc(header, sizeof(Header) + capacity * sizeof(*(arr)));         \
+      if (!new_header)                                                         \
+        abort();                                                               \
+      if (!(arr))                                                              \
+        new_header->count = 0;                                                 \
+      new_header->capacity = capacity;                                         \
+      (arr) = (void *)(new_header + 1);                                        \
+    }                                                                          \
+    (arr)[((Header *)(arr) - 1)->count++] = (value);                           \
+  } while (0)
 
 #define arr_remove(arr, index)                                                 \
   do {                                                                         \
     assert((arr) != NULL);                                                     \
     Header *header = (Header *)(arr) - 1;                                      \
-    assert((index) < header->count);                                           \
-    for (int i = (index); i < header->count - 1; ++i) {                        \
+    assert((index) >= 0 && (size_t)(index) < header->count);                   \
+    for (size_t i = (size_t)(index); i + 1 < header->count; i++)               \
       (arr)[i] = (arr)[i + 1];                                                 \
-    }                                                                          \
-    --header->count;                                                           \
+    header->count--;                                                           \
   } while (0)
 
-#define arr_push(arr, x)                                                       \
+#define arr_free(arr)                                                          \
   do {                                                                         \
-    if (arr == NULL) {                                                         \
-      Header *header =                                                         \
-          malloc(sizeof(*arr) * ARR_INIT_CAPACITY + sizeof(Header));           \
-      header->count = 0;                                                       \
-      header->capacity = ARR_INIT_CAPACITY;                                    \
-      arr = (void *)(header + 1);                                              \
-    }                                                                          \
-    Header *header = (Header *)(arr) - 1;                                      \
-    if (header->count >= header->capacity) {                                   \
-      header->capacity *= 2;                                                   \
-      header =                                                                 \
-          realloc(header, sizeof(*arr) * header->capacity + sizeof(Header));   \
-      arr = (void *)(header + 1);                                              \
-    }                                                                          \
-    (arr)[header->count++] = (x);                                              \
+    if (arr)                                                                   \
+      free((Header *)(arr) - 1);                                               \
+    (arr) = NULL;                                                              \
   } while (0)
-
-#define arr_len(arr) ((Header *)(arr) - 1)->count
-
-#define arr_free(arr) free((Header *)(arr) - 1)
