@@ -8,12 +8,21 @@ int main(void) {
   srand((unsigned int)time(NULL));
   data_manager_init();
 
+  InitWindow(1920, 1080, "Terminal Card Game");
+  SetTargetFPS(60);
+
   Game game = game_init();
   while (!WindowShouldClose()) {
     float delta_time = GetFrameTime();
     game_update(&game, delta_time);
+
+    BeginDrawing();
+    ClearBackground((Color){20, 22, 28, 255});
     game_draw(&game, delta_time);
+    EndDrawing();
   }
   game_destroy(&game);
+
+  CloseWindow();
   return 0;
 }

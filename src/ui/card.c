@@ -1,4 +1,5 @@
 #include "src/ui/card.h"
+#include "src/ui/common.h"
 
 #define CARD_WIDTH 180
 #define CARD_HEIGHT 260
@@ -23,26 +24,34 @@ void card_view_update(CardView *view, const Card *card) {
 void card_view_draw(CardView *view, const Card *card) {
   Rectangle bounds = view->bounds;
 
-  if (view->hovered) {
-    bounds.width *= CARD_PREVIEW_SCALE;
-    bounds.height *= CARD_PREVIEW_SCALE;
-    bounds.x -= (bounds.width - view->bounds.width) / 2;
-    bounds.y -= (bounds.height - view->bounds.height) / 2;
-  }
+  float scale = view->hovered ? CARD_PREVIEW_SCALE : 1.0f;
+
+  bounds.width *= scale;
+  bounds.height *= scale;
+  bounds.x -= (bounds.width - view->bounds.width) / 2;
+  bounds.y -= (bounds.height - view->bounds.height) / 2;
 
   DrawRectangleRounded(bounds, 0.08f, 8, (Color){35, 38, 48, 255});
   DrawRectangleRoundedLinesEx(bounds, 0.08f, 8, 2, RAYWHITE);
 
-  int padding = 12;
+  float padding = 16 * scale;
+  float font_size = 20 * scale;
+  float spacing = 1 * scale;
 
-  DrawText(card->name, bounds.x + padding, bounds.y + padding, 20, RAYWHITE);
-  DrawText(TextFormat("%d", card->cost), bounds.x + bounds.width - 30,
-           bounds.y + padding, 24, GOLD);
-  DrawText(card->description, bounds.x + padding, bounds.y + 65, 16, LIGHTGRAY);
+  DrawTextEx(GetFontDefault(), card->name,
+             (Vector2){bounds.x + padding, bounds.y + padding}, font_size,
+             spacing, RAYWHITE);
 
-  // if (view->preview) {
-  //   DrawText("CARD PREVIEW", bounds.x + padding, bounds.y + bounds.height -
-  //   35,
-  //            16, GOLD);
-  // }
+  DrawTextEx(
+      GetFontDefault(), TextFormat("%d", card->cost),
+      (Vector2){bounds.x + bounds.width - 35 * scale, bounds.y + padding},
+      24 * scale, spacing, GOLD);
+
+  draw_wrapped_text(card->description,
+                    (Vector2){bounds.x + padding, bounds.y + 75 * scale},
+                    bounds.width - padding * 2, 18 * scale, spacing, LIGHTGRAY);
+  if (view->preview) {
+    DrawText("CARD PREVIEW", bounds.x + padding, bounds.y + bounds.height - 35,
+             16, GOLD);
+  }
 }

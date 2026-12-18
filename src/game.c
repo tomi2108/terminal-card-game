@@ -20,8 +20,6 @@ Enemy *get_initial_wave(void) {
 }
 
 Game game_init(void) {
-  InitWindow(1920, 1080, "Terminal Card Game");
-  SetTargetFPS(60);
   Game game = {
       .running = true,
       .player = get_initial_player(),
@@ -42,21 +40,15 @@ void game_update(Game *game, float delta_time) {
 
 void game_draw(Game *game, float delta_time) {
   (void)delta_time;
-  BeginDrawing();
-
-  ClearBackground((Color){20, 22, 28, 255});
 
   if (combat_ended(&game->combat)) {
     DrawText(combat_won(&game->combat) ? "VICTORY" : "DEFEAT", 40, 40, 32,
              RAYWHITE);
   } else
     combat_view_draw(&game->combat_view, &game->player, &game->combat);
-
-  EndDrawing();
 }
 
 void game_destroy(Game *game) {
   player_destroy(&game->player);
   combat_view_destroy(&game->combat_view);
-  CloseWindow();
 }
