@@ -1,5 +1,6 @@
 #include "data.h"
 #include "game.h"
+#include "src/ui/assets.h"
 #include <raylib.h>
 #include <stdlib.h>
 #include <time.h>
@@ -10,6 +11,7 @@ int main(void) {
 
   InitWindow(1920, 1080, "Terminal Card Game");
   SetTargetFPS(60);
+  asset_manager_init();
 
   Game game = game_init();
   while (!WindowShouldClose()) {
@@ -21,7 +23,9 @@ int main(void) {
     game_draw(&game, delta_time);
     EndDrawing();
   }
+
   game_destroy(&game);
+  asset_manager_destroy();
 
   CloseWindow();
   return 0;

@@ -82,3 +82,5 @@ void data_manager_init(void) {
   load_directory(DATA_FOLDER "/cards", parse_cards);
   load_directory(DATA_FOLDER "/enemies", parse_enemies);
 }
+
+void data_manager_destroy(void) {}

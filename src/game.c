@@ -23,7 +23,6 @@ Game game_init(void) {
   Game game = {.running = true};
   game.player = get_initial_player(),
   game.combat = combat_start(&game.player, get_initial_wave());
-  game.combat_view = combat_view_init(&game.player, &game.combat);
   return game;
 }
 
@@ -39,10 +38,10 @@ void game_update(Game *game, float delta_time) {
 void game_draw(Game *game, float delta_time) {
   (void)delta_time;
 
-  if (combat_ended(&game->combat)) {
+  if (combat_ended(&game->combat))
     DrawText(combat_won(&game->combat) ? "VICTORY" : "DEFEAT", 40, 40, 32,
              RAYWHITE);
-  } else
+  else
     combat_view_draw(&game->combat_view, &game->player, &game->combat);
 }
 

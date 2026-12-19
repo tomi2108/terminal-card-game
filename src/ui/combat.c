@@ -5,12 +5,6 @@
 
 #include <raylib.h>
 
-CombatView combat_view_init(Player *player, Combat *combat) {
-  return (CombatView){
-      .hand = hand_view_init(player->hand),
-  };
-}
-
 void combat_view_draw(CombatView *view, Player *player, Combat *combat) {
   DrawText(player->entity.name, 40, 40, 32, RAYWHITE);
   hand_view_draw(&view->hand, player->hand);
@@ -23,6 +17,9 @@ CombatAction get_combat_action(CombatView *view, Player *player,
                           .card_index = view->hand.selected_card,
                           .target_index = 0};
   }
+
+  if (IsKeyPressed(KEY_SPACE))
+    return (CombatAction){.type = COMBAT_ACTION_END_TURN};
 
   return (CombatAction){0};
 }

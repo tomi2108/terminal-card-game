@@ -12,6 +12,7 @@ CardView hand_view_create_card(int index, int count) {
 }
 
 void hand_view_sync(HandView *view, const Card *hand) {
+  view->selected_card = -1;
   int count = arr_len(hand);
   int view_count = arr_len(view->cards);
   if (count == view_count)
@@ -22,15 +23,8 @@ void hand_view_sync(HandView *view, const Card *hand) {
   }
 }
 
-HandView hand_view_init(const Card *hand) {
-  HandView view = {.selected_card = -1};
-  hand_view_sync(&view, hand);
-  return view;
-}
-
 void hand_view_update(HandView *view, const Card *hand) {
   hand_view_sync(view, hand);
-  view->selected_card = -1;
 
   for (int i = 0; i < arr_len(view->cards); i++) {
     card_view_update(&view->cards[i], &hand[i]);

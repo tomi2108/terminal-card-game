@@ -10,6 +10,7 @@
 #define MAX_CARDS 512
 
 void data_manager_init(void);
+void data_manager_destroy(void);
 
 Card *data_manager_get_cards(void);
 int data_manager_get_cards_count(void);

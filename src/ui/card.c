@@ -1,5 +1,6 @@
 #include "src/ui/card.h"
 #include "src/ui/common.h"
+#include "src/ui/element.h"
 #include <raylib.h>
 
 #define CARD_WIDTH 180
@@ -48,6 +49,14 @@ void card_view_draw(CardView *view, const Card *card) {
              (Vector2){bounds.x + padding, bounds.y + padding}, font_size,
              spacing, RAYWHITE);
 
+  Texture2D *icon = element_get_icon(card->element);
+  float icon_scale = 0.1 * scale;
+  Vector2 icon_position = {
+      .x = bounds.x + padding,
+      .y = bounds.y + bounds.height - icon->height * icon_scale - padding,
+  };
+  DrawTextureEx(*icon, icon_position, 0.0f, icon_scale, WHITE);
+
   DrawTextEx(
       GetFontDefault(), TextFormat("%d", card->cost),
       (Vector2){bounds.x + bounds.width - 35 * scale, bounds.y + padding},
@@ -56,8 +65,4 @@ void card_view_draw(CardView *view, const Card *card) {
   draw_wrapped_text(card->description,
                     (Vector2){bounds.x + padding, bounds.y + 75 * scale},
                     bounds.width - padding * 2, 18 * scale, spacing, LIGHTGRAY);
-  if (view->preview) {
-    DrawText("CARD PREVIEW", bounds.x + padding, bounds.y + bounds.height - 35,
-             16, GOLD);
-  }
 }
