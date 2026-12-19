@@ -1,10 +1,14 @@
 #include "src/ui/hand.h"
+#include <raylib.h>
 
 HandView hand_view_init(const Card *hand) {
   HandView view = {0};
+  float cw = (CARD_WIDTH + CARD_WIDTH / 6);
+  float width = cw * arr_len(hand);
+
   for (int i = 0; i < arr_len(hand); i++) {
     Vector2 pos = {
-        .x = 20 + (CARD_WIDTH + CARD_WIDTH / 6) * i,
+        .x = GetScreenWidth() / 2.0 - width / 2.0 + cw * i,
         .y = GetScreenHeight() - CARD_HEIGHT - 100,
     };
     CardView card = card_view_init(pos);
