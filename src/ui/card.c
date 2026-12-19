@@ -5,7 +5,7 @@
 
 #define CARD_WIDTH 210
 #define CARD_HEIGHT 300
-#define CARD_PREVIEW_SCALE 1.5f
+#define CARD_PREVIEW_SCALE 1.4f
 
 CardView card_view_init(Vector2 position) {
   return (CardView){
@@ -52,12 +52,12 @@ void card_view_draw(CardView *view, const Card *card) {
                     title_max_width, font_size, spacing, RAYWHITE);
 
   Texture2D *icon = element_get_icon(card->element);
-  float icon_scale = 0.1 * scale;
+  float icon_scale = 0.15 * scale;
   Vector2 icon_position = {
-      .x = bounds.x + padding,
+      .x = bounds.x + bounds.width - padding - icon->width * icon_scale,
       .y = bounds.y + bounds.height - icon->height * icon_scale - padding,
   };
-  DrawTextureEx(*icon, icon_position, 0.0f, icon_scale, WHITE);
+  element_icon_draw(card->element, icon_position, icon_scale);
 
   DrawTextEx(
       *font_get(FONT_BODY), TextFormat("%d", card->cost),
@@ -65,6 +65,6 @@ void card_view_draw(CardView *view, const Card *card) {
       font_size, spacing, GOLD);
 
   draw_wrapped_text(FONT_BODY, card->description,
-                    (Vector2){bounds.x + padding, bounds.y + 20+  75 * scale},
+                    (Vector2){bounds.x + padding, bounds.y + 20 + 75 * scale},
                     bounds.width - padding * 2, 28 * scale, spacing, LIGHTGRAY);
 }

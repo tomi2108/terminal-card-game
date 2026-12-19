@@ -4,8 +4,8 @@
 
 Player get_initial_player() {
   // TODO: replace for a proper screen
-  Element chosen_element = ELEMENT_ICE;
-  Element second_chosen_element = ELEMENT_WATER;
+  Element chosen_element = ELEMENT_WATER;
+  Element second_chosen_element = ELEMENT_ELECTRIC;
   Player player = get_player();
   player.deck = deck_get_starter(chosen_element, second_chosen_element);
   return player;

@@ -18,3 +18,29 @@ void element_icons_destroy(void) {
   for (int i = 1; i <= ELEMENT_WIND; i++)
     UnloadTexture(icons[i]);
 }
+
+Color element_get_color(Element element) {
+  switch (element) {
+  case ELEMENT_FIRE:
+    return (Color){255, 115, 75, 255};
+  case ELEMENT_WATER:
+    return (Color){75, 170, 255, 255};
+  case ELEMENT_ICE:
+    return (Color){141, 235, 255, 255};
+  case ELEMENT_ELECTRIC:
+    return (Color){255, 215, 90, 255};
+  case ELEMENT_GRASS:
+    return (Color){125, 210, 115, 255};
+  case ELEMENT_EARTH:
+    return (Color){205, 155, 105, 255};
+  case ELEMENT_WIND:
+    return (Color){145, 225, 190, 255};
+  default:
+    return RAYWHITE;
+  }
+}
+
+void element_icon_draw(Element element, Vector2 position, float scale) {
+  Texture2D *icon = element_get_icon(element);
+  DrawTextureEx(*icon, position, 0.0f, scale, element_get_color(element));
+}
