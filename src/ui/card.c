@@ -1,5 +1,6 @@
 #include "src/ui/card.h"
 #include "src/ui/common.h"
+#include <raylib.h>
 
 #define CARD_WIDTH 180
 #define CARD_HEIGHT 260
@@ -18,7 +19,12 @@ CardView card_view_init(Vector2 position) {
 }
 
 void card_view_update(CardView *view, const Card *card) {
+  view->selected = false;
   view->hovered = CheckCollisionPointRec(GetMousePosition(), view->bounds);
+  if (view->hovered && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
+    view->selected = true;
+  if (view->hovered && IsMouseButtonPressed(MOUSE_RIGHT_BUTTON))
+    view->preview = true;
 }
 
 void card_view_draw(CardView *view, const Card *card) {

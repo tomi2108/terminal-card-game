@@ -6,6 +6,7 @@
 
 typedef struct {
   CardView *cards;
+  int selected_card;
 } HandView;
 
 HandView hand_view_init(const Card *hand);

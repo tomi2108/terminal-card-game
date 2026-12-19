@@ -12,6 +12,7 @@ typedef struct {
   Rectangle bounds;
   bool hovered;
   bool preview;
+  bool selected;
 } CardView;
 
 CardView card_view_init(Vector2 position);

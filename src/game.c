@@ -20,10 +20,8 @@ Enemy *get_initial_wave(void) {
 }
 
 Game game_init(void) {
-  Game game = {
-      .running = true,
-      .player = get_initial_player(),
-  };
+  Game game = {.running = true};
+  game.player = get_initial_player(),
   game.combat = combat_start(&game.player, get_initial_wave());
   game.combat_view = combat_view_init(&game.player, &game.combat);
   return game;

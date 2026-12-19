@@ -191,6 +191,7 @@ Combat combat_start(Player *player, Enemy *enemies) {
   combat.phase = TURN_PLAYER;
   player_start_combat(player);
   player_turn(&combat, player);
+  return combat;
 }
 
 bool player_skip_turn(Player *player) {
