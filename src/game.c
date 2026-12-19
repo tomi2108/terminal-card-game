@@ -1,10 +1,11 @@
 #include "game.h"
 #include "src/ui/combat.h"
+#include "src/ui/fonts.h"
 
 Player get_initial_player() {
   // TODO: replace for a proper screen
-  Element chosen_element = ELEMENT_GRASS;
-  Element second_chosen_element = ELEMENT_FIRE;
+  Element chosen_element = ELEMENT_ICE;
+  Element second_chosen_element = ELEMENT_WATER;
   Player player = get_player();
   player.deck = deck_get_starter(chosen_element, second_chosen_element);
   return player;
@@ -39,8 +40,9 @@ void game_draw(Game *game, float delta_time) {
   (void)delta_time;
 
   if (combat_ended(&game->combat))
-    DrawText(combat_won(&game->combat) ? "VICTORY" : "DEFEAT", 40, 40, 32,
-             RAYWHITE);
+    DrawTextEx(*font_get(FONT_UI),
+               combat_won(&game->combat) ? "VICTORY" : "DEFEAT",
+               (Vector2){40, 40}, 32, 0, RAYWHITE);
   else
     combat_view_draw(&game->combat_view, &game->player, &game->combat);
 }

@@ -3,8 +3,8 @@
 #include "src/ui/element.h"
 #include <raylib.h>
 
-#define CARD_WIDTH 180
-#define CARD_HEIGHT 260
+#define CARD_WIDTH 210
+#define CARD_HEIGHT 300
 #define CARD_PREVIEW_SCALE 1.5f
 
 CardView card_view_init(Vector2 position) {
@@ -42,12 +42,14 @@ void card_view_draw(CardView *view, const Card *card) {
   DrawRectangleRoundedLinesEx(bounds, 0.08f, 8, 2, RAYWHITE);
 
   float padding = 16 * scale;
-  float font_size = 20 * scale;
+  float font_size = 30 * scale;
   float spacing = 1 * scale;
 
-  DrawTextEx(GetFontDefault(), card->name,
-             (Vector2){bounds.x + padding, bounds.y + padding}, font_size,
-             spacing, RAYWHITE);
+  float title_max_width = bounds.width - padding * 2 - 45 * scale;
+
+  draw_wrapped_text(FONT_TITLE, card->name,
+                    (Vector2){bounds.x + padding, bounds.y + padding},
+                    title_max_width, font_size, spacing, RAYWHITE);
 
   Texture2D *icon = element_get_icon(card->element);
   float icon_scale = 0.1 * scale;
@@ -58,11 +60,11 @@ void card_view_draw(CardView *view, const Card *card) {
   DrawTextureEx(*icon, icon_position, 0.0f, icon_scale, WHITE);
 
   DrawTextEx(
-      GetFontDefault(), TextFormat("%d", card->cost),
+      *font_get(FONT_BODY), TextFormat("%d", card->cost),
       (Vector2){bounds.x + bounds.width - 35 * scale, bounds.y + padding},
-      24 * scale, spacing, GOLD);
+      font_size, spacing, GOLD);
 
-  draw_wrapped_text(card->description,
-                    (Vector2){bounds.x + padding, bounds.y + 75 * scale},
-                    bounds.width - padding * 2, 18 * scale, spacing, LIGHTGRAY);
+  draw_wrapped_text(FONT_BODY, card->description,
+                    (Vector2){bounds.x + padding, bounds.y + 20+  75 * scale},
+                    bounds.width - padding * 2, 28 * scale, spacing, LIGHTGRAY);
 }

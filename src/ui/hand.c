@@ -2,7 +2,7 @@
 #include <raylib.h>
 
 CardView hand_view_create_card(int index, int count) {
-  float spacing = CARD_WIDTH + CARD_WIDTH / 6.0f;
+  float spacing = CARD_WIDTH + CARD_WIDTH / 3.0f;
   float width = spacing * count;
   Vector2 pos = {
       .x = GetScreenWidth() / 2.0f - width / 2.0f + spacing * index,

@@ -1,12 +1,14 @@
 #include "src/ui/combat.h"
 #include "da.h"
 #include "src/combat.h"
+#include "src/ui/fonts.h"
 #include "src/ui/hand.h"
 
 #include <raylib.h>
 
 void combat_view_draw(CombatView *view, Player *player, Combat *combat) {
-  DrawText(player->entity.name, 40, 40, 32, RAYWHITE);
+  DrawTextEx(*font_get(FONT_UI), player->entity.name, (Vector2){40, 40}, 32, 5,
+             RAYWHITE);
   hand_view_draw(&view->hand, player->hand);
 }
 
