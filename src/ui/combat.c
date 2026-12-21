@@ -1,40 +1,69 @@
 #include "src/ui/combat.h"
 #include "da.h"
+#include "src/card.h"
 #include "src/combat.h"
+#include "src/ui/enemy.h"
 #include "src/ui/entity.h"
 #include "src/ui/fonts.h"
 #include "src/ui/hand.h"
 
 #include <raylib.h>
 
-CombatView combat_view_init(void) {
-  return (CombatView){.hand = hand_view_init()};
+CombatView combat_view_init(Combat *combat) {
+  CombatView view = {
+      .mode = COMBAT_VIEW_MODE_CARD_SELECT,
+      .target = -1,
+      .hand = hand_view_init(),
+  };
+
+  for (int i = 0; i < arr_len(combat->enemies); i++) {
+    int enemy_x = 600 + i * 450;
+    int enemy_y = 40;
+    EnemyView enemy_view = enemy_view_init(enemy_x, enemy_y);
+    arr_push(view.enemy_views, enemy_view);
+  }
+  return view;
 }
 
 void combat_view_draw(CombatView *view, Player *player, Combat *combat) {
-  draw_entity_header(40, 40, player->entity);
-  draw_health_bar(40, 90, player->entity);
-  draw_entity_statuses(40, 145, player->entity);
-  draw_energy(40, 200, *player);
+  int x = 40;
+  int y = 40;
+  draw_entity_header(x, y, player->entity);
+  draw_health_bar(x, y + 50, player->entity);
+  draw_entity_statuses(x, y + 105, player->entity);
+  draw_energy(x, y + 160, *player);
 
   for (int i = 0; i < arr_len(combat->enemies); i++) {
     Enemy *enemy = &combat->enemies[i];
-    int x = 600 + i * 450;
-    draw_entity_header(x, 40, enemy->entity);
-    draw_enemy_intent(x, 60, *enemy);
-    draw_health_bar(x, 125, enemy->entity);
-    draw_entity_statuses(x, 180, enemy->entity);
+    enemy_view_draw(&view->enemy_views[i], *enemy);
   }
 
-  hand_view_draw(&view->hand, player->hand);
+  if (view->mode == COMBAT_VIEW_MODE_CARD_SELECT)
+    hand_view_draw(&view->hand, player->hand);
 }
 
 CombatAction get_combat_action(CombatView *view, Player *player,
                                Combat *combat) {
-  if (view->hand.selected != -1) {
-    return (CombatAction){.type = COMBAT_ACTION_PLAY_CARD,
-                          .card_index = view->hand.selected,
-                          .target_index = 0};
+  int target = view->target;
+  int card = view->hand.selected;
+
+  if (card != -1) {
+    if (card_requires_target(&player->hand[card]) && target != -1) {
+      view->mode = COMBAT_VIEW_MODE_CARD_SELECT;
+      view->hand.selected = -1;
+      view->target = -1;
+      return (CombatAction){.type = COMBAT_ACTION_PLAY_CARD,
+                            .card_index = card,
+                            .target_index = target};
+    }
+
+    if (!card_requires_target(&player->hand[card])) {
+      view->mode = COMBAT_VIEW_MODE_CARD_SELECT;
+      view->hand.selected = -1;
+      view->target = -1;
+      return (CombatAction){.type = COMBAT_ACTION_PLAY_CARD,
+                            .card_index = card};
+    }
   }
 
   if (IsKeyPressed(KEY_SPACE))
@@ -46,9 +75,32 @@ CombatAction get_combat_action(CombatView *view, Player *player,
 void combat_view_update(CombatView *view, Player *player, Combat *combat) {
   if (combat_ended(combat))
     return;
-  hand_view_update(&view->hand, player->hand);
+
+  view->target = -1;
+
+  if (view->mode == COMBAT_VIEW_MODE_CARD_SELECT)
+    hand_view_update(&view->hand, player->hand);
 
   if (combat->phase == TURN_PLAYER) {
+    if (view->mode == COMBAT_VIEW_MODE_ENEMY_SELECT) {
+      for (int i = 0; i < arr_len(view->enemy_views); i++) {
+        enemy_view_update(&view->enemy_views[i]);
+        if (view->enemy_views[i].selected)
+          view->target = i;
+      }
+    }
+
+    if (view->hand.selected != -1) {
+      if (card_requires_target(&player->hand[view->hand.selected]))
+        view->mode = COMBAT_VIEW_MODE_ENEMY_SELECT;
+    }
+
+    if (view->mode == COMBAT_VIEW_MODE_ENEMY_SELECT &&
+        IsMouseButtonPressed(MOUSE_RIGHT_BUTTON)) {
+      view->mode = COMBAT_VIEW_MODE_CARD_SELECT;
+      view->hand.selected = -1;
+    }
+
     CombatAction action = get_combat_action(view, player, combat);
     combat_turn(combat, player, action);
   } else {
@@ -56,4 +108,7 @@ void combat_view_update(CombatView *view, Player *player, Combat *combat) {
   }
 }
 
-void combat_view_destroy(CombatView *view) { hand_view_destroy(&view->hand); }
+void combat_view_destroy(CombatView *view) {
+  hand_view_destroy(&view->hand);
+  arr_free(view->enemy_views);
+}

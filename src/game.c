@@ -24,7 +24,7 @@ Game game_init(void) {
   Game game = {.running = true};
   game.player = get_initial_player(),
   game.combat = combat_start(&game.player, get_initial_wave());
-  game.combat_view = combat_view_init();
+  game.combat_view = combat_view_init(&game.combat);
   return game;
 }
 

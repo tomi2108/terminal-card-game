@@ -12,7 +12,12 @@ CardView hand_view_create_card(int index, int count) {
   return card_view_init(pos);
 }
 
-HandView hand_view_init(void) { return (HandView){.preview = -1}; }
+HandView hand_view_init(void) {
+  return (HandView){
+      .preview = -1,
+      .selected = -1,
+  };
+}
 
 void hand_view_sync(HandView *view, const Card *hand) {
   view->selected = -1;

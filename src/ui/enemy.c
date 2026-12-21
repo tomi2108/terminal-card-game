@@ -1,0 +1,36 @@
+#include "src/ui/enemy.h"
+#include "src/ui/entity.h"
+
+EnemyView enemy_view_init(int x, int y) {
+  return (EnemyView){
+      .hovered = false,
+      .selected = false,
+      .position.x = x,
+      .position.y = y,
+  };
+}
+
+void enemy_view_destroy(void) {}
+
+void enemy_view_update(EnemyView *view) {
+  view->selected = false;
+  Rectangle bounds = {.x = view->position.x,
+                      .y = view->position.y,
+                      // TODO: adjust
+                      .width = 400,
+                      .height = 400};
+  view->hovered = CheckCollisionPointRec(GetMousePosition(), bounds);
+  if (view->hovered && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
+    view->selected = true;
+}
+
+void draw_enemy_intent(int x, int y, Enemy enemy) {
+  DrawText(enemy.definition->attacks[enemy.intent].name, x, y, 20, RED);
+}
+
+void enemy_view_draw(EnemyView *view, Enemy enemy) {
+  draw_entity_header(view->position.x, view->position.y, enemy.entity);
+  draw_health_bar(view->position.x, view->position.y + 45, enemy.entity);
+  draw_entity_statuses(view->position.x, view->position.y + 95, enemy.entity);
+  draw_enemy_intent(view->position.x, view->position.y + 100, enemy);
+}

@@ -51,10 +51,6 @@ void draw_energy(int x, int y, Player player) {
            y, 24, GOLD);
 }
 
-void draw_enemy_intent(int x, int y, Enemy enemy) {
-  DrawText(enemy.definition->attacks[enemy.intent].name, x, y + 35, 20, RED);
-}
-
 void draw_entity_header(int x, int y, Entity entity) {
   DrawText(entity.name, x, y, 32, RAYWHITE);
   element_icon_draw(entity.aura,

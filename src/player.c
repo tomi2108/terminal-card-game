@@ -49,6 +49,7 @@ void player_start_combat(Player *player) {
 void player_start_turn(Player *player) {
   player_draw(player, 1);
   player->energy = player->max_energy;
+  player->entity.aura = ELEMENT_NONE;
 }
 
 void player_end_turn(Player *player) {

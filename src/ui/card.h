@@ -7,7 +7,6 @@
 #define CARD_HEIGHT 300
 
 typedef struct {
-  const Card *card;
   Rectangle bounds;
   bool hovered;
   bool selected;
