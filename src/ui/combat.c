@@ -7,6 +7,10 @@
 
 #include <raylib.h>
 
+CombatView combat_view_init(void) {
+  return (CombatView){.hand = hand_view_init()};
+}
+
 void combat_view_draw(CombatView *view, Player *player, Combat *combat) {
   draw_entity_header(40, 40, player->entity);
   draw_health_bar(40, 90, player->entity);
@@ -27,9 +31,9 @@ void combat_view_draw(CombatView *view, Player *player, Combat *combat) {
 
 CombatAction get_combat_action(CombatView *view, Player *player,
                                Combat *combat) {
-  if (view->hand.selected_card != -1) {
+  if (view->hand.selected != -1) {
     return (CombatAction){.type = COMBAT_ACTION_PLAY_CARD,
-                          .card_index = view->hand.selected_card,
+                          .card_index = view->hand.selected,
                           .target_index = 0};
   }
 

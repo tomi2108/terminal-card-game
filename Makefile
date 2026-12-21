@@ -17,11 +17,17 @@ LDFLAGS = $(shell pkg-config --libs raylib)
 
 BUILD = build
 TARGET = $(BUILD)/game
+COMPILE_COMMANDS = $(BUILD)/compile_commands.json
+TEMP_COMPILE_COMMANDS = compile_commands.json
 
 SOURCES = $(shell find src lib -type f -name '*.c')
 OBJECTS = $(patsubst %.c,$(BUILD)/%.o,$(SOURCES))
 
-all: $(TARGET)
+# Default target
+all: compile_commands
+
+# Actual build
+all-build: $(TARGET)
 
 $(TARGET): $(OBJECTS)
 	$(CC) $(OBJECTS) $(LDFLAGS) -o $@
@@ -30,16 +36,17 @@ $(BUILD)/%.o: %.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
+# Generate compilation database
+compile_commands:
+	bear --output $(TEMP_COMPILE_COMMANDS) -- make clean all-build
+	@mkdir -p $(BUILD)
+	mv $(TEMP_COMPILE_COMMANDS) $(COMPILE_COMMANDS)
+
 clean:
-	rm -rf $(BUILD)
+	rm -rf $(BUILD) $(TEMP_COMPILE_COMMANDS)
 
 run: all
 	./$(TARGET)
 
-.PHONY: all clean run
+.PHONY: all all-build compile_commands clean run
 
-compile_commands.json:
-	bear -- make clean all
-
-.PHONY: compile_commands
-compile_commands: compile_commands.json
