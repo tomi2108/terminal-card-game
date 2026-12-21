@@ -50,3 +50,13 @@ run: all
 
 .PHONY: all all-build compile_commands clean run
 
+ASSETS_DIR = assets
+SVG_FILES = $(shell find $(ASSETS_DIR) -type f -name '*.svg')
+PNG_FILES = $(SVG_FILES:.svg=.png)
+
+assets: $(PNG_FILES)
+
+
+%.png: %.svg
+	magick -background none -density 300 $< \
+	        -resize '512x512>' $@
