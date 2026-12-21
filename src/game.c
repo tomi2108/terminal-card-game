@@ -1,45 +1,55 @@
 #include "game.h"
+#include "src/combat.h"
 #include "src/ui/combat.h"
 #include "src/ui/fonts.h"
+#include <stdlib.h>
 
 Player get_initial_player() {
   // TODO: replace for a proper screen
-  Element chosen_element = ELEMENT_EARTH;
-  Element second_chosen_element = ELEMENT_ELECTRIC;
+  Element chosen_element = ELEMENT_FIRE;
+  Element second_chosen_element = ELEMENT_ICE;
   Player player = get_player();
   player.deck = deck_get_starter(chosen_element, second_chosen_element);
   return player;
 }
 
-Enemy *get_initial_wave(void) {
+Enemy *get_random_wave(void) {
   // TODO: replace when we have multiple combats
   EnemyDefinition *definitions = data_manager_get_enemies();
-  Enemy *wave1 = NULL;
-  arr_push(wave1, enemy_init(&definitions[0]));
-  arr_push(wave1, enemy_init(&definitions[0]));
-  return wave1;
+  int definitions_count = data_manager_get_enemies_count();
+
+  Enemy *wave = NULL;
+  int enemy_count = (rand() % 3) + 1;
+  for (int i = 0; i < enemy_count; i++) {
+    int enemy = rand() % definitions_count;
+    arr_push(wave, enemy_init(&definitions[enemy]));
+  }
+  return wave;
 }
 
 Game game_init(void) {
   Game game = {.running = true};
   game.player = get_initial_player(),
-  game.combat = combat_start(&game.player, get_initial_wave());
+  game.combat = combat_start(&game.player, get_random_wave());
   game.combat_view = combat_view_init(&game.combat);
   return game;
 }
 
 void game_update(Game *game, float delta_time) {
-  (void)delta_time;
   if (IsKeyPressed(KEY_ESCAPE)) {
     game->running = false;
     return;
   }
-  combat_view_update(&game->combat_view, &game->player, &game->combat);
+  combat_view_update(&game->combat_view, &game->player, &game->combat,
+                     delta_time);
+
+  if (combat_won(&game->combat)) {
+    game->combat = combat_start(&game->player, get_random_wave());
+  }
 }
 
 void game_draw(Game *game, float delta_time) {
   (void)delta_time;
-
   if (combat_ended(&game->combat))
     DrawTextEx(*font_get(FONT_UI),
                combat_won(&game->combat) ? "VICTORY" : "DEFEAT",

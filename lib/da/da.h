@@ -5,8 +5,8 @@
 #include <stdlib.h>
 
 typedef struct {
-  size_t count;
-  size_t capacity;
+  int count;
+  int capacity;
 } Header;
 
 #define ARR_INIT_CAPACITY 64
@@ -17,7 +17,7 @@ typedef struct {
   do {                                                                         \
     if (!(arr) ||                                                              \
         ((Header *)(arr) - 1)->count >= ((Header *)(arr) - 1)->capacity) {     \
-      size_t capacity =                                                        \
+      int capacity =                                                           \
           (arr) ? ((Header *)(arr) - 1)->capacity * 2 : ARR_INIT_CAPACITY;     \
       Header *header = (arr) ? (Header *)(arr) - 1 : NULL;                     \
       Header *new_header =                                                     \
@@ -36,8 +36,8 @@ typedef struct {
   do {                                                                         \
     assert((arr) != NULL);                                                     \
     Header *header = (Header *)(arr) - 1;                                      \
-    assert((index) >= 0 && (size_t)(index) < header->count);                   \
-    for (size_t i = (size_t)(index); i + 1 < header->count; i++)               \
+    assert((index) >= 0 && (int)(index) < header->count);                      \
+    for (int i = (int)(index); i + 1 < header->count; i++)                     \
       (arr)[i] = (arr)[i + 1];                                                 \
     header->count--;                                                           \
   } while (0)

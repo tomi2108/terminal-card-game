@@ -101,8 +101,8 @@ void enemy_definition_parse(const t_json_value *json, EnemyDefinition *out) {
   }
 }
 
-static int last_id = 0;
 Enemy enemy_init(const EnemyDefinition *definition) {
+  static int last_id = 0;
   last_id++;
   return (Enemy){.definition = definition,
                  .intent = -1,

@@ -30,6 +30,8 @@ void draw_enemy_intent(int x, int y, Enemy enemy) {
 void enemy_view_draw(EnemyView *view, Enemy enemy) {
   draw_entity_header(view->position.x, view->position.y, enemy.entity);
   draw_health_bar(view->position.x, view->position.y + 45, enemy.entity);
-  draw_entity_statuses(view->position.x, view->position.y + 95, enemy.entity);
-  draw_enemy_intent(view->position.x, view->position.y + 100, enemy);
+  if (entity_is_alive(&enemy.entity)) {
+    draw_enemy_intent(view->position.x, view->position.y + 100, enemy);
+  }
+  draw_entity_statuses(view->position.x, view->position.y + 120, enemy.entity);
 }

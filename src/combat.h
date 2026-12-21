@@ -26,9 +26,24 @@ typedef struct {
   int target_index;
 } CombatAction;
 
+typedef enum {
+  COMBAT_EVENT_DAMAGE_TAKEN,
+  COMBAT_EVENT_HEALED,
+  COMBAT_EVENT_BLOCK_GAINED,
+  COMBAT_EVENT_ELEMENT_APPLIED,
+} CombatEventType;
+
+typedef struct {
+  int id;
+  CombatEventType type;
+  int value;
+  int target_id;
+} CombatEvent;
+
 typedef struct {
   Enemy *enemies;
   CombatPhase phase;
+  CombatEvent *events;
 } Combat;
 
 Combat combat_start(Player *player, Enemy *enemies);
