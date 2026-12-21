@@ -12,12 +12,12 @@ void element_icons_init(void) {
   icons[ELEMENT_WIND] = LoadTexture("assets/icons/elements/wind.png");
 }
 
-Texture2D *element_get_icon(Element element) { return &icons[element]; }
-
 void element_icons_destroy(void) {
   for (int i = 1; i <= ELEMENT_WIND; i++)
     UnloadTexture(icons[i]);
 }
+
+Texture2D *element_get_icon(Element element) { return &icons[element]; }
 
 Color element_get_color(Element element) {
   switch (element) {

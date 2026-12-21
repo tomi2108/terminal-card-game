@@ -1,6 +1,7 @@
 #pragma once
 
 #include "da.h"
+#include <stdbool.h>
 
 typedef struct Entity Entity;
 

@@ -1,14 +1,27 @@
 #include "src/ui/combat.h"
 #include "da.h"
 #include "src/combat.h"
+#include "src/ui/entity.h"
 #include "src/ui/fonts.h"
 #include "src/ui/hand.h"
 
 #include <raylib.h>
 
 void combat_view_draw(CombatView *view, Player *player, Combat *combat) {
-  DrawTextEx(*font_get(FONT_UI), player->entity.name, (Vector2){40, 40}, 32, 5,
-             RAYWHITE);
+  draw_entity_header(40, 40, player->entity);
+  draw_health_bar(40, 90, player->entity);
+  draw_entity_statuses(40, 145, player->entity);
+  draw_energy(40, 200, *player);
+
+  for (int i = 0; i < arr_len(combat->enemies); i++) {
+    Enemy *enemy = &combat->enemies[i];
+    int x = 450 + i * 350;
+    draw_entity_header(x, 40, enemy->entity);
+    draw_enemy_intent(x, 60, *enemy);
+    draw_health_bar(x, 125, enemy->entity);
+    draw_entity_statuses(x, 180, enemy->entity);
+  }
+
   hand_view_draw(&view->hand, player->hand);
 }
 
@@ -27,6 +40,8 @@ CombatAction get_combat_action(CombatView *view, Player *player,
 }
 
 void combat_view_update(CombatView *view, Player *player, Combat *combat) {
+  if (combat_ended(combat))
+    return;
   hand_view_update(&view->hand, player->hand);
 
   if (combat->phase == TURN_PLAYER) {
