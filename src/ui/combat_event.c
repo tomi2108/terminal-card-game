@@ -91,6 +91,8 @@ void combat_event_view_draw(const CombatEventView *view, Player *player,
           GetScreenHeight() / 2.f,
       };
 
+    pos.x += 100;
+    pos.y += 200;
     pos.y -= progress * 40;
     unsigned char alpha = (unsigned char)(255 * (1.0f - progress));
     DrawTextEx(*font_get(FONT_UI), TextFormat("-%d", view->event.value), pos,
