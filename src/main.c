@@ -27,6 +27,7 @@ int main(void) {
   game_destroy(&game);
   asset_manager_destroy();
 
+  data_manager_destroy();
   CloseWindow();
   return 0;
 }

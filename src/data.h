@@ -6,9 +6,6 @@
 
 #define DATA_FOLDER "data"
 
-#define MAX_ENEMIES 512
-#define MAX_CARDS 512
-
 void data_manager_init(void);
 void data_manager_destroy(void);
 
