@@ -20,8 +20,7 @@ void enemy_view_update(EnemyView *view) {
                       .width = 400,
                       .height = 400};
   view->hovered = CheckCollisionPointRec(GetMousePosition(), bounds);
-  if (view->hovered && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
-    view->selected = true;
+  view->selected = view->hovered && IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
 }
 
 void draw_enemy_intent(int x, int y, Enemy enemy) {

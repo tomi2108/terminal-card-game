@@ -59,8 +59,7 @@ void draw_card(Rectangle bounds, float scale, const Card card) {
 void card_view_update(CardView *view, const Card *card) {
   view->selected = false;
   view->hovered = CheckCollisionPointRec(GetMousePosition(), view->bounds);
-  if (view->hovered && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
-    view->selected = true;
+  view->selected = view->hovered && IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
 }
 
 void card_view_draw(CardView *view, const Card *card) {
