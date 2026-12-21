@@ -74,7 +74,7 @@ void resolve_reaction(Entity *caster, Entity *target, Entity **nearby,
     break;
   case REACTION_CRYSTALLIZE:
     entity_take_damage(caster, target, 5);
-    status_apply(caster, STATUS_STAGGER, 5);
+    status_apply(target, STATUS_STAGGER, 5);
     entity_add_block(caster, 10);
     target->aura = ELEMENT_NONE;
     break;

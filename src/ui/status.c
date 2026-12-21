@@ -24,19 +24,19 @@ Texture2D *status_get_icon(StatusType status) { return &icons[status]; }
 Color status_get_color(StatusType status) {
   switch (status) {
   case STATUS_BURN:
-    return (Color){255, 115, 75, 255};
+    return (Color){255, 105, 55, 255};
   case STATUS_POISON:
-    return (Color){75, 170, 255, 255};
+    return (Color){166, 210, 65, 255};
   case STATUS_REGENERATION:
-    return (Color){141, 235, 255, 255};
+    return (Color){75, 210, 135, 255};
   case STATUS_FREEZE:
-    return (Color){255, 215, 90, 255};
+    return (Color){90, 195, 255, 255};
   case STATUS_STUNNED:
-    return (Color){125, 210, 115, 255};
+    return (Color){255, 205, 75, 255};
   case STATUS_STAGGER:
-    return (Color){205, 155, 105, 255};
+    return (Color){185, 135, 225, 255};
   case STATUS_EXPOSED:
-    return (Color){145, 225, 190, 255};
+    return (Color){245, 100, 115, 255};
   default:
     return RAYWHITE;
   }
