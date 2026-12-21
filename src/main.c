@@ -15,7 +15,7 @@ int main(void) {
   asset_manager_init();
 
   Game game = game_init();
-  while (!WindowShouldClose()) {
+  while (game.running && !WindowShouldClose()) {
     float delta_time = GetFrameTime();
     game_update(&game, delta_time);
 
