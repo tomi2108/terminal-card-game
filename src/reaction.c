@@ -48,8 +48,8 @@ ReactionType get_reaction_type(Element current, Element applied) {
   return REACTION_NONE;
 }
 
-void resolve_reaction(Entity *caster, Entity *target, Entity **nearby,
-                      ReactionType reaction) {
+int resolve_reaction(Entity *caster, Entity *target, Entity **nearby,
+                     ReactionType reaction) {
   switch (reaction) {
   case REACTION_SWIRL: {
     // TODO: not correct, works if wind is applied to element
@@ -72,14 +72,15 @@ void resolve_reaction(Entity *caster, Entity *target, Entity **nearby,
     break;
   case REACTION_BLOOM:
     break;
-  case REACTION_CRYSTALLIZE:
-    entity_take_damage(caster, target, 5);
+  case REACTION_CRYSTALLIZE: {
+    int dmg = entity_take_damage(caster, target, 5);
     status_apply(target, STATUS_STAGGER, 5);
     entity_add_block(caster, 10);
     target->aura = ELEMENT_NONE;
-    break;
+    return dmg;
+  }
   case REACTION_ELECTRO_CHARGED: {
-    entity_take_damage(caster, target, 10);
+    int dmg = entity_take_damage(caster, target, 10);
     target->aura = ELEMENT_ELECTRIC;
     if (nearby) {
       for (int i = 0; i < arr_len(nearby); i++) {
@@ -87,23 +88,27 @@ void resolve_reaction(Entity *caster, Entity *target, Entity **nearby,
         element_apply(caster, near, NULL, ELEMENT_ELECTRIC);
       }
     }
-    break;
+    return dmg;
   }
-  case REACTION_MELT:
-    entity_take_damage(caster, target, 25);
+  case REACTION_MELT: {
+    int dmg = entity_take_damage(caster, target, 25);
     target->aura = ELEMENT_NONE;
-    break;
+    return dmg;
+  }
   case REACTION_FROZEN:
     status_apply(target, STATUS_STUNNED, 1);
     status_apply(target, STATUS_EXPOSED, 2);
     target->aura = ELEMENT_ICE;
     break;
-  case REACTION_VAPORIZE:
-    entity_take_damage(caster, target, 15);
+  case REACTION_VAPORIZE: {
+    int dmg = entity_take_damage(caster, target, 15);
     entity_heal(caster, 15);
     target->aura = ELEMENT_NONE;
-    break;
+    return dmg;
+  }
   default:
     break;
   }
+
+  return 0;
 }

@@ -10,6 +10,7 @@ int main(void) {
   data_manager_init();
 
   InitWindow(1920, 1080, "Terminal Card Game");
+  ToggleFullscreen();
   SetTargetFPS(60);
   asset_manager_init();
 

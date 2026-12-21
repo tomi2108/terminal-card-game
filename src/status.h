@@ -28,6 +28,6 @@ void status_cleanse_all(Entity *entity);
 bool status_has(Entity *entity, StatusType status);
 
 void resolve_passive_statuses(Entity *entity);
-void resolve_burn(Entity *entity);
+int resolve_burn(Entity *entity);
 int resolve_exposed(Entity *entity, int base_dmg);
 int resolve_stagger(Entity *entity, int base_dmg);

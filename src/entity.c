@@ -27,16 +27,19 @@ int entity_resolve_damage(Entity *attacker, Entity *target, int base_dmg) {
   return damage;
 }
 
-void entity_take_raw_damage(Entity *entity, int dmg) {
+int entity_take_raw_damage(Entity *entity, int dmg) {
   entity->block -= dmg;
   if (entity->block < 0) {
     entity->hp -= -entity->block;
     entity->block = 0;
   }
+
   if (entity->hp <= 0) {
     entity->alive = false;
     entity->hp = 0;
   }
+
+  return dmg;
 }
 
 int entity_take_damage(Entity *attacker, Entity *target, int base_dmg) {
@@ -45,8 +48,7 @@ int entity_take_damage(Entity *attacker, Entity *target, int base_dmg) {
 
   int dmg = entity_resolve_damage(attacker, target, base_dmg);
   assert(dmg >= 0);
-  entity_take_raw_damage(target, dmg);
-  return dmg;
+  return entity_take_raw_damage(target, dmg);
 }
 
 void entity_add_block(Entity *entity, int block) {

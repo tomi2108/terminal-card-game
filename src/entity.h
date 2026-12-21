@@ -29,7 +29,7 @@ typedef struct Entity {
 } Entity;
 
 int entity_take_damage(Entity *attacker, Entity *target, int base_dmg);
-void entity_take_raw_damage(Entity *entity, int dmg);
+int entity_take_raw_damage(Entity *entity, int dmg);
 void entity_add_block(Entity *target, int block);
 void entity_heal(Entity *target, int heal);
 bool entity_is_alive(Entity *target);

@@ -22,9 +22,13 @@ void enemy_resolve_attack_effect(Combat *combat, Entity *attacker,
                                             .target_id = target->id});
     break;
   }
-  case ENEMY_ATTACK_APPLY_ELEMENT:
-    element_apply(attacker, target, nearby, effect.element);
+  case ENEMY_ATTACK_APPLY_ELEMENT: {
+    int damage_taken = element_apply(attacker, target, nearby, effect.element);
+    combat_event_emit(combat, (CombatEvent){.type = COMBAT_EVENT_DAMAGE_TAKEN,
+                                            .value = damage_taken,
+                                            .target_id = target->id});
     break;
+  }
   case ENEMY_ATTACK_APPLY_STATUS:
     status_apply(target, effect.status, effect.value);
     break;
@@ -124,9 +128,14 @@ void resolve_card_effect(Combat *combat, Player *player, Entity *target,
                                             .target_id = target->id});
     break;
   }
-  case EFFECT_APPLY_ELEMENT:
-    element_apply(&player->entity, target, nearby, effect.element);
+  case EFFECT_APPLY_ELEMENT: {
+    int damage_taken =
+        element_apply(&player->entity, target, nearby, effect.element);
+    combat_event_emit(combat, (CombatEvent){.type = COMBAT_EVENT_DAMAGE_TAKEN,
+                                            .value = damage_taken,
+                                            .target_id = target->id});
     break;
+  }
   case EFFECT_APPLY_STATUS:
     status_apply(target, effect.status, effect.value);
     break;

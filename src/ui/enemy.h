@@ -13,5 +13,5 @@ typedef struct {
 
 EnemyView enemy_view_init(int x, int y);
 void enemy_view_destroy(void);
-void enemy_view_update(EnemyView *view);
+void enemy_view_update(EnemyView *view, Enemy enemy);
 void enemy_view_draw(EnemyView *view, Enemy enemy);

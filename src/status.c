@@ -98,10 +98,12 @@ int resolve_stagger(Entity *entity, int base_dmg) {
   return base_dmg * multiplier / 100;
 }
 
-void resolve_burn(Entity *entity) {
+int resolve_burn(Entity *entity) {
   int burn_stacks = status_get_stacks(entity, STATUS_BURN);
   if (burn_stacks > 0) {
-    entity_take_raw_damage(entity, burn_stacks);
+    int dmg = entity_take_raw_damage(entity, burn_stacks);
     status_consume(entity, STATUS_BURN, 1);
+    return dmg;
   }
+  return 0;
 }

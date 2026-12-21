@@ -16,5 +16,5 @@ typedef enum {
 } Element;
 
 Element element_parse(const char *element);
-void element_apply(Entity *caster, Entity *target, Entity **nearby,
-                   Element element);
+int element_apply(Entity *caster, Entity *target, Entity **nearby,
+                  Element element);

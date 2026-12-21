@@ -19,9 +19,8 @@ CombatView combat_view_init(Combat *combat) {
   };
 
   for (int i = 0; i < arr_len(combat->enemies); i++) {
-    int enemy_x = 600 + i * 450;
-    int enemy_y = 40;
-
+    int enemy_x = GetScreenWidth() / 2 + i * GetScreenWidth() * 3 / 24;
+    int enemy_y = GetScreenHeight() / 2;
     EnemyView enemy_view = enemy_view_init(enemy_x, enemy_y);
     arr_push(view.enemy_views, enemy_view);
   }
@@ -29,28 +28,25 @@ CombatView combat_view_init(Combat *combat) {
   return view;
 }
 
-void combat_view_draw(CombatView *view, Player *player, Combat *combat) {
+void draw_background(void) {
   Sprite background = sprite_get("combat_bg");
-
   float screen_width = GetScreenWidth();
   float screen_height = GetScreenHeight();
-
   float scale = fmaxf(screen_width / background.texture.width,
                       screen_height / background.texture.height);
-
   float width = background.texture.width * scale;
   float height = background.texture.height * scale;
-
   Rectangle source = {0, 0, background.texture.width,
                       background.texture.height};
-
   Rectangle dest = {(screen_width - width) / 2, (screen_height - height) / 2,
                     width, height};
-
   DrawTexturePro(background.texture, source, dest, (Vector2){0, 0}, 0, WHITE);
+}
 
-  int x = 40;
-  int y = 40;
+void combat_view_draw(CombatView *view, Player *player, Combat *combat) {
+  draw_background();
+  int x = GetScreenWidth() * 3 / 24;
+  int y = GetScreenHeight() / 2;
 
   draw_entity_header(x, y, player->entity);
   draw_health_bar(x, y + 50, player->entity);
@@ -62,8 +58,7 @@ void combat_view_draw(CombatView *view, Player *player, Combat *combat) {
     enemy_view_draw(&view->enemy_views[i], *enemy);
   }
 
-  if (view->mode == COMBAT_VIEW_MODE_CARD_SELECT)
-    hand_view_draw(&view->hand, player->hand);
+  hand_view_draw(&view->hand, player->hand);
 
   for (int i = 0; i < arr_len(view->event_views); i++)
     combat_event_view_draw(&view->event_views[i], player, combat);
@@ -130,8 +125,7 @@ void combat_view_update(CombatView *view, Player *player, Combat *combat,
   if (combat->phase == TURN_PLAYER) {
     if (view->mode == COMBAT_VIEW_MODE_ENEMY_SELECT) {
       for (int i = 0; i < arr_len(view->enemy_views); i++) {
-
-        enemy_view_update(&view->enemy_views[i]);
+        enemy_view_update(&view->enemy_views[i], combat->enemies[i]);
         if (view->enemy_views[i].selected)
           view->target = i;
       }

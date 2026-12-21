@@ -70,17 +70,26 @@ void combat_event_view_draw(const CombatEventView *view, Player *player,
 
   switch (view->event.type) {
   case COMBAT_EVENT_DAMAGE_TAKEN: {
+    if (view->event.value == 0)
+      break;
     Vector2 pos = {0};
 
     for (int i = 0; i < arr_len(combat->enemies); i++) {
       if (combat->enemies[i].entity.id == view->event.target_id) {
-        pos = (Vector2){600 + i * 450, 200};
+        // TODO: maybe there is another way to get coords here
+        pos = (Vector2){
+            GetScreenWidth() / 2.f + i * GetScreenWidth() * 3 / 24.f,
+            GetScreenHeight() / 2.f,
+        };
         break;
       }
     }
 
     if (player->entity.id == view->event.target_id)
-      pos = (Vector2){40, 200};
+      pos = (Vector2){
+          GetScreenWidth() * 3 / 24.f,
+          GetScreenHeight() / 2.f,
+      };
 
     pos.y -= progress * 40;
     unsigned char alpha = (unsigned char)(255 * (1.0f - progress));
