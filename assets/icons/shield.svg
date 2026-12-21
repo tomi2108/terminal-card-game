@@ -1,0 +1,12 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="128"
+  height="128"
+  viewBox="0 0 128 128"
+  fill="none"
+>
+  <path
+    d="M34.8 107.1L64 128L93.2 107.1C110 95.1 120 75.7 120 55.1V24L64 0L8 24V55.1C8 75.7 18 95.1 34.8 107.1Z"
+    fill="#FFF"
+  />
+</svg>

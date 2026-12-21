@@ -19,7 +19,7 @@ void combat_view_draw(CombatView *view, Player *player, Combat *combat) {
 
   for (int i = 0; i < arr_len(combat->enemies); i++) {
     Enemy *enemy = &combat->enemies[i];
-    int x = 450 + i * 350;
+    int x = 600 + i * 450;
     draw_entity_header(x, 40, enemy->entity);
     draw_enemy_intent(x, 60, *enemy);
     draw_health_bar(x, 125, enemy->entity);

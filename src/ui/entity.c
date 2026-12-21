@@ -1,16 +1,20 @@
 #include "src/ui/entity.h"
 #include "src/ui/element.h"
+#include "src/ui/fonts.h"
+#include "src/ui/icons.h"
 #include "src/ui/status.h"
 #include <raylib.h>
 
 void draw_health_bar(int x, int y, Entity entity) {
   int width = 300;
   int height = 40;
+  int font_spacing = 3;
 
   if (!entity_is_alive(&entity)) {
     DrawRectangle(x, y, width, height, DARKGRAY);
     DrawRectangleLines(x, y, width, height, BLACK);
-    DrawText("DEAD", x + 10, y + 10, 20, GRAY);
+    DrawTextEx(*font_get(FONT_UI), "DEAD", (Vector2){x + 10, y + 10}, 20,
+               font_spacing, GRAY);
     return;
   }
 
@@ -26,13 +30,20 @@ void draw_health_bar(int x, int y, Entity entity) {
   DrawRectangle(x, y, (int)(width * hp_percent), height, RED);
   DrawRectangleLines(x, y, width, height, BLACK);
 
-  DrawText(TextFormat("%d / %d", entity.hp, entity.max_hp), x + 10, y + 10, 20,
-           WHITE);
+  DrawTextEx(*font_get(FONT_UI),
+             TextFormat("%d / %d", entity.hp, entity.max_hp),
+             (Vector2){x + 10, y + 10}, 20, font_spacing, WHITE);
 
-  if (entity.block > 0) {
-    DrawText(TextFormat("🛡 %d", entity.block), x + width - 65, y + 10, 20,
-             SKYBLUE);
-  }
+  int block_x = x + width + 15;
+  int block_y = y;
+  Texture2D *shield_icon = icon_get(ICON_SHIELD);
+  float icon_scale = 0.09f;
+  DrawTextureEx(*shield_icon, (Vector2){block_x, block_y}, 0, icon_scale,
+                SKYBLUE);
+  DrawTextEx(
+      *font_get(FONT_UI), TextFormat("%d", entity.block),
+      (Vector2){block_x + shield_icon->width * icon_scale + 10, block_y + 8},
+      20, font_spacing, SKYBLUE);
 }
 
 void draw_energy(int x, int y, Player player) {
