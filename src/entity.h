@@ -30,8 +30,8 @@ typedef struct Entity {
 
 int entity_take_damage(Entity *attacker, Entity *target, int base_dmg);
 int entity_take_raw_damage(Entity *entity, int dmg);
-void entity_add_block(Entity *target, int block);
-void entity_heal(Entity *target, int heal);
+int entity_add_block(Entity *entity, int block);
+int entity_heal(Entity *target, int heal);
 bool entity_is_alive(Entity *target);
 
 TargetType target_type_parse(const char *name);

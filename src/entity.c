@@ -29,6 +29,8 @@ int entity_resolve_damage(Entity *attacker, Entity *target, int base_dmg) {
 
 int entity_take_raw_damage(Entity *entity, int dmg) {
   entity->block -= dmg;
+  int left = entity->hp;
+
   if (entity->block < 0) {
     entity->hp -= -entity->block;
     entity->block = 0;
@@ -37,6 +39,7 @@ int entity_take_raw_damage(Entity *entity, int dmg) {
   if (entity->hp <= 0) {
     entity->alive = false;
     entity->hp = 0;
+    return left;
   }
 
   return dmg;
@@ -51,20 +54,25 @@ int entity_take_damage(Entity *attacker, Entity *target, int base_dmg) {
   return entity_take_raw_damage(target, dmg);
 }
 
-void entity_add_block(Entity *entity, int block) {
+int entity_add_block(Entity *entity, int block) {
   if (!entity_is_alive(entity))
-    return;
+    return 0;
 
   entity->block += block;
+  return block;
 }
 
-void entity_heal(Entity *entity, int heal) {
+int entity_heal(Entity *entity, int heal) {
   if (!entity_is_alive(entity))
-    return;
+    return 0;
 
+  int left = entity->max_hp - entity->hp;
   entity->hp += heal;
-  if (entity->hp > entity->max_hp)
+  if (entity->hp > entity->max_hp) {
     entity->hp = entity->max_hp;
+    return left;
+  }
+  return heal;
 }
 
 bool entity_is_alive(Entity *entity) { return entity != NULL && entity->alive; }

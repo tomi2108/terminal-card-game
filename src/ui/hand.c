@@ -62,7 +62,7 @@ void draw_preview(const Card card) {
 
   DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(),
                 (Color){0, 0, 0, 128});
-  draw_card(bounds, 1.7f, card);
+  draw_card(bounds, 4.f, card);
 }
 
 void hand_view_destroy(HandView *view) { arr_free(view->cards); }

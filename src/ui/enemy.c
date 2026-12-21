@@ -20,7 +20,7 @@ void enemy_view_update(EnemyView *view, Enemy enemy) {
                       .y = view->position.y,
                       // TODO: adjust
                       .width = 400,
-                      .height = 400};
+                      .height = 600};
 
   view->hovered = CheckCollisionPointRec(GetMousePosition(), bounds);
 
@@ -38,7 +38,7 @@ void enemy_view_draw(EnemyView *view, Enemy enemy) {
                       .y = view->position.y,
                       // TODO: adjust
                       .width = 400,
-                      .height = 400};
+                      .height = 600};
   DrawRectangleLinesEx(bounds, 3, RED);
   draw_entity_header(view->position.x, view->position.y, enemy.entity);
   draw_health_bar(view->position.x, view->position.y + 45, enemy.entity);

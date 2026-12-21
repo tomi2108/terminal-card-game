@@ -27,7 +27,7 @@ void draw_health_bar(int x, int y, Entity entity) {
     hp_percent = 1;
 
   DrawRectangle(x, y, width, height, DARKGRAY);
-  DrawRectangle(x, y, (int)(width * hp_percent), height, RED);
+  DrawRectangle(x, y, (int)(width * hp_percent), height, GREEN);
   DrawRectangleLines(x, y, width, height, BLACK);
 
   DrawTextEx(*font_get(FONT_UI),

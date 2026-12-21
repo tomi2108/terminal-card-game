@@ -32,12 +32,19 @@ void enemy_resolve_attack_effect(Combat *combat, Entity *attacker,
   case ENEMY_ATTACK_APPLY_STATUS:
     status_apply(target, effect.status, effect.value);
     break;
-  case ENEMY_ATTACK_BLOCK:
-    entity_add_block(target, effect.value);
+  case ENEMY_ATTACK_BLOCK: {
+    int block = entity_add_block(target, effect.value);
+    combat_event_emit(combat, (CombatEvent){.type = COMBAT_EVENT_BLOCK_GAINED,
+                                            .value = block,
+                                            .target_id = target->id});
+  } break;
+  case ENEMY_ATTACK_HEAL: {
+    int heal = entity_heal(target, effect.value);
+    combat_event_emit(combat, (CombatEvent){.type = COMBAT_EVENT_HEALED,
+                                            .value = heal,
+                                            .target_id = target->id});
     break;
-  case ENEMY_ATTACK_HEAL:
-    entity_heal(target, effect.value);
-    break;
+  }
   }
 }
 
@@ -139,12 +146,22 @@ void resolve_card_effect(Combat *combat, Player *player, Entity *target,
   case EFFECT_APPLY_STATUS:
     status_apply(target, effect.status, effect.value);
     break;
-  case EFFECT_BLOCK:
-    entity_add_block(target, effect.value);
+  case EFFECT_BLOCK: {
+    int block = entity_add_block(target, effect.value);
+    combat_event_emit(combat, (CombatEvent){.type = COMBAT_EVENT_BLOCK_GAINED,
+                                            .value = block,
+                                            .target_id = target->id});
+
     break;
-  case EFFECT_HEAL:
-    entity_heal(target, effect.value);
+  }
+  case EFFECT_HEAL: {
+    int heal = entity_heal(target, effect.value);
+    combat_event_emit(combat, (CombatEvent){.type = COMBAT_EVENT_HEALED,
+                                            .value = heal,
+                                            .target_id = target->id});
+
     break;
+  }
   case EFFECT_GAIN_ENERGY:
     player_gain_energy(player, effect.value);
     break;
