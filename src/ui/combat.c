@@ -1,4 +1,3 @@
-
 #include "src/ui/combat.h"
 #include "da.h"
 #include "src/card.h"
@@ -7,7 +6,9 @@
 #include "src/ui/enemy.h"
 #include "src/ui/entity.h"
 #include "src/ui/hand.h"
+#include "src/ui/sprites.h"
 
+#include <math.h>
 #include <raylib.h>
 
 CombatView combat_view_init(Combat *combat) {
@@ -29,6 +30,25 @@ CombatView combat_view_init(Combat *combat) {
 }
 
 void combat_view_draw(CombatView *view, Player *player, Combat *combat) {
+  Sprite background = sprite_get("combat_bg");
+
+  float screen_width = GetScreenWidth();
+  float screen_height = GetScreenHeight();
+
+  float scale = fmaxf(screen_width / background.texture.width,
+                      screen_height / background.texture.height);
+
+  float width = background.texture.width * scale;
+  float height = background.texture.height * scale;
+
+  Rectangle source = {0, 0, background.texture.width,
+                      background.texture.height};
+
+  Rectangle dest = {(screen_width - width) / 2, (screen_height - height) / 2,
+                    width, height};
+
+  DrawTexturePro(background.texture, source, dest, (Vector2){0, 0}, 0, WHITE);
+
   int x = 40;
   int y = 40;
 

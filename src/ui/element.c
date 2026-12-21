@@ -1,4 +1,5 @@
 #include "src/ui/element.h"
+#include <math.h>
 
 static Texture2D icons[8];
 
@@ -40,7 +41,24 @@ Color element_get_color(Element element) {
   }
 }
 
+Color lighten_color(Color color, float amount) {
+  return (Color){
+      .r = (unsigned char)(color.r + (255 - color.r) * amount),
+      .g = (unsigned char)(color.g + (255 - color.g) * amount),
+      .b = (unsigned char)(color.b + (255 - color.b) * amount),
+      .a = color.a,
+  };
+}
+
 void element_icon_draw(Element element, Vector2 position, float scale) {
   Texture2D *icon = element_get_icon(element);
-  DrawTextureEx(*icon, position, 0.0f, scale, element_get_color(element));
+  Color fg = element_get_color(element);
+  Color bg = lighten_color(fg, 0.75f);
+
+  float radius = fmaxf(icon->width, icon->height) * scale * 0.5f;
+
+  Vector2 center = {position.x + icon->width * scale / 2.0f,
+                    position.y + icon->height * scale / 2.0f};
+  DrawCircleV(center, radius, bg);
+  DrawTextureEx(*icon, position, 0.0f, scale, fg);
 }

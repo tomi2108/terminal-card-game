@@ -10,7 +10,7 @@ CFLAGS = -Wall -Wextra -Wpedantic -g -O0 \
 
 CFLAGS += -DPROJECT_ROOT=\"$(CURDIR)\"
 
-LDFLAGS = $(shell pkg-config --libs raylib)
+LDFLAGS = $(shell pkg-config --libs raylib) -lm
 
 # CFLAGS += -fsanitize=address -fno-omit-frame-pointer -g
 # LDFLAGS += -fsanitize=address

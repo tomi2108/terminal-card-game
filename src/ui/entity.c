@@ -37,13 +37,13 @@ void draw_health_bar(int x, int y, Entity entity) {
   int block_x = x + width + 15;
   int block_y = y;
   Texture2D *shield_icon = icon_get(ICON_SHIELD);
-  float icon_scale = 0.09f;
+  float icon_scale = 0.11f;
   DrawTextureEx(*shield_icon, (Vector2){block_x, block_y}, 0, icon_scale,
                 SKYBLUE);
-  DrawTextEx(
-      *font_get(FONT_UI), TextFormat("%d", entity.block),
-      (Vector2){block_x + shield_icon->width * icon_scale + 10, block_y + 8},
-      20, font_spacing, SKYBLUE);
+  DrawTextEx(*font_get(FONT_UI), TextFormat("%d", entity.block),
+             (Vector2){(block_x + shield_icon->width * icon_scale / 2.f) - 5,
+                       block_y + 10},
+             20, font_spacing, WHITE);
 }
 
 void draw_energy(int x, int y, Player player) {
