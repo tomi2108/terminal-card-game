@@ -1,13 +1,4 @@
 #include "game.h"
-#include "da.h"
-#include "src/combat.h"
-#include "src/deck.h"
-#include "src/ui/card_selection.h"
-#include "src/ui/combat.h"
-#include "src/ui/fonts.h"
-#include "ui/title.h"
-#include <raylib.h>
-#include <stdlib.h>
 
 Player get_initial_player(void) {
   // TODO: replace for a proper screen

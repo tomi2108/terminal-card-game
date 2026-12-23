@@ -1,7 +1,7 @@
 #include "src/ui/combat_event.h"
 #include "da.h"
 #include "src/combat.h"
-#include "src/ui/fonts.h"
+#include "src/ui/assets/fonts.h"
 
 #include <raylib.h>
 

@@ -1,4 +1,4 @@
-#include "src/ui/sprites.h"
+#include "src/ui/assets/sprites.h"
 #include "buffer.h"
 #include "da.h"
 #include <dirent.h>

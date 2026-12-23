@@ -1,11 +1,11 @@
-#include "src/ui/card_selection.h"
+#include "src/ui/screens/card_selection.h"
 #include "da.h"
 #include "src/card.h"
 #include "src/game.h"
 #include "src/player.h"
-#include "src/ui/card.h"
-#include "src/ui/combat.h"
+#include "src/ui/components/card.h"
 #include "src/ui/screen.h"
+#include "src/ui/screens/combat.h"
 #include <raylib.h>
 
 #define OFFERED_CARDS_PER_ELEMENT 2

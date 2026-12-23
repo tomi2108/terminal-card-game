@@ -1,4 +1,4 @@
-#include "src/ui/fonts.h"
+#include "src/ui/assets/fonts.h"
 #include <stdlib.h>
 
 static Font fonts[FONT_COUNT];

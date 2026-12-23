@@ -3,8 +3,8 @@
 #include "src/combat.h"
 #include "src/player.h"
 #include "src/ui/combat_event.h"
+#include "src/ui/components/hand.h"
 #include "src/ui/enemy.h"
-#include "src/ui/hand.h"
 
 typedef enum {
   COMBAT_VIEW_MODE_CARD_SELECT,

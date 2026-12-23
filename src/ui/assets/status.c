@@ -1,4 +1,4 @@
-#include "src/ui/status.h"
+#include "src/ui/assets/status.h"
 #include "src/status.h"
 
 static Texture2D icons[8];

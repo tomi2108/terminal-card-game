@@ -1,6 +1,6 @@
-#include "src/ui/card.h"
+#include "src/ui/components/card.h"
+#include "src/ui/assets/element.h"
 #include "src/ui/common.h"
-#include "src/ui/element.h"
 #include <raylib.h>
 
 CardView card_view_init(Vector2 position) {

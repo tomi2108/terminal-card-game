@@ -1,6 +1,6 @@
 #include "data.h"
 #include "game.h"
-#include "src/ui/assets.h"
+#include "src/ui/assets/assets.h"
 #include <raylib.h>
 #include <stdlib.h>
 #include <time.h>

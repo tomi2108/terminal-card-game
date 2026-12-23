@@ -1,12 +1,12 @@
 #pragma once
 
+#include "src/ui/components/button.h"
+
 #include <raylib.h>
 #include <stdbool.h>
 
 typedef struct {
-  Rectangle play_button;
-  bool play_button_hovered;
-  bool play_button_clicked;
+  Button play_button;
 } TitleScreenView;
 
 typedef struct Game Game;

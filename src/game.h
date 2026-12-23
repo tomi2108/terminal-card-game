@@ -2,10 +2,8 @@
 
 #include "src/combat.h"
 #include "src/player.h"
-#include "src/ui/card_selection.h"
-#include "src/ui/combat.h"
 #include "src/ui/screen.h"
-#include "src/ui/title.h"
+#include "src/ui/screens/title.h"
 #include <stdbool.h>
 
 #include <raylib.h>

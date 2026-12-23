@@ -2,7 +2,7 @@
 
 #include "src/card.h"
 #include "src/player.h"
-#include "src/ui/card.h"
+#include "src/ui/components/card.h"
 
 typedef struct {
   Card *cards;

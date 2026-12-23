@@ -2,13 +2,14 @@
 #include "da.h"
 #include "src/card.h"
 #include "src/game.h"
-#include "src/ui/combat.h"
+#include "src/ui/assets/sprites.h"
 #include "src/ui/combat_event.h"
+#include "src/ui/components/hand.h"
 #include "src/ui/enemy.h"
 #include "src/ui/entity.h"
-#include "src/ui/hand.h"
 #include "src/ui/screen.h"
-#include "src/ui/sprites.h"
+#include "src/ui/screens/card_selection.h"
+#include "src/ui/screens/combat.h"
 
 #include <math.h>
 #include <raylib.h>

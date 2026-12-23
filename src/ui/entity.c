@@ -1,8 +1,8 @@
 #include "src/ui/entity.h"
-#include "src/ui/element.h"
-#include "src/ui/fonts.h"
-#include "src/ui/icons.h"
-#include "src/ui/status.h"
+#include "src/ui/assets/element.h"
+#include "src/ui/assets/fonts.h"
+#include "src/ui/assets/icons.h"
+#include "src/ui/assets/status.h"
 #include <raylib.h>
 
 void draw_health_bar(int x, int y, Entity entity) {

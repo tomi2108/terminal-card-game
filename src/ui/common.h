@@ -1,6 +1,6 @@
 #pragma once
 
-#include "src/ui/fonts.h"
+#include "src/ui/assets/fonts.h"
 #include <raylib.h>
 
 void draw_wrapped_text(GameFont font_type, const char *text, Vector2 position,

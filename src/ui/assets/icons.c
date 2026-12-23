@@ -1,4 +1,4 @@
-#include "src/ui/icons.h"
+#include "src/ui/assets/icons.h"
 
 #define ICONS 1
 

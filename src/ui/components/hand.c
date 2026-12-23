@@ -1,5 +1,5 @@
-#include "src/ui/hand.h"
-#include "src/ui/card.h"
+#include "src/ui/components/hand.h"
+#include "src/ui/components/card.h"
 #include <raylib.h>
 
 CardView hand_view_create_card(int index, int count) {
