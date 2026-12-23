@@ -1,5 +1,7 @@
 #include "card.h"
+#include "data.h"
 #include "entity.h"
+#include <stdlib.h>
 
 typedef struct {
   const char *name;
@@ -89,4 +91,22 @@ bool card_requires_target(Card *card) {
       return true;
   }
   return false;
+}
+
+Card get_random_card(Element element) {
+  Card *cards = data_manager_get_cards();
+  int count = data_manager_get_cards_count();
+
+  Card *element_cards = NULL;
+  for (int i = 0; i < count; i++) {
+    if (cards[i].element != element)
+      continue;
+    arr_push(element_cards, cards[i]);
+  }
+
+  // TODO: maybe implement rarities here
+  int random = rand() % arr_len(element_cards);
+  Card card = element_cards[random];
+  arr_free(element_cards);
+  return card;
 }

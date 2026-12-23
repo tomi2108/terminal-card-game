@@ -63,3 +63,9 @@ Deck deck_get_starter(Element element1, Element element2) {
   deck.top = arr_len(deck.cards) - 1;
   return deck;
 }
+
+void deck_add(Deck *deck, Card card) {
+  // TODO: maybe we should handle copies here
+  arr_push(deck->cards, card);
+  deck->top++;
+}

@@ -3,6 +3,7 @@
 #include "card.h"
 #include "deck.h"
 #include "entity.h"
+#include "src/element.h"
 
 #define STARTING_CARDS 4
 
@@ -14,9 +15,11 @@ typedef struct Player {
   Deck deck;
   Card *hand;
   Card *discard;
+  Element element1;
+  Element element2;
 } Player;
 
-Player get_player(void);
+Player get_player(Element e1, Element e2);
 
 void player_draw(Player *player, int amount);
 void player_discard_card(Player *player, int card_index);

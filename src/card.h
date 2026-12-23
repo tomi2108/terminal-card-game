@@ -40,3 +40,5 @@ typedef struct {
 
 void card_parse(const t_json_value *json, Card *out);
 bool card_requires_target(Card *card);
+
+Card get_random_card(Element element);

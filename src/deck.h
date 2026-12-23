@@ -22,3 +22,5 @@ void deck_recycle(Deck *deck, Card *discard);
 
 Deck deck_get_starter(Element element1, Element element2);
 void deck_destroy(Deck *deck);
+
+void deck_add(Deck *deck, Card card);

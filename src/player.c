@@ -1,9 +1,11 @@
 #include "player.h"
+#include "da.h"
 #include "deck.h"
 #include "entity.h"
+#include "src/element.h"
 #include "status.h"
 
-Player get_player(void) {
+Player get_player(Element e1, Element e2) {
   Entity entity = {
       .id = 0,
       .alive = true,
@@ -12,6 +14,8 @@ Player get_player(void) {
       .name = "Tomi",
   };
   return (Player){
+      .element1 = e1,
+      .element2 = e2,
       .entity = entity,
       .energy = 500,
       .max_energy = 500,
