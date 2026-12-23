@@ -9,6 +9,5 @@ typedef struct {
   bool play_button_clicked;
 } TitleScreenView;
 
-void update_title_screen(TitleScreenView *view);
-void draw_title_screen(TitleScreenView *view);
-TitleScreenView init_title_screen(void);
+typedef struct Game Game;
+void title_screen_start(Game *game);

@@ -1,14 +1,36 @@
 #include "src/ui/title.h"
+#include "src/ui/combat.h"
+#include "src/ui/screen.h"
 #include <raylib.h>
+#include <stdlib.h>
 
-void update_title_screen(TitleScreenView *view) {
+static void on_enter(Screen *self, Game *game) {
+  float bw = 200.f;
+  float bh = 60.f;
+
+  self->ctx = malloc(sizeof(TitleScreenView));
+  TitleScreenView *view = self->ctx;
+
+  view->play_button = (Rectangle){GetScreenWidth() / 2.f - bw / 2.f,
+                                  GetScreenHeight() / 2.f, bw, bh};
+}
+static void on_leave(Screen *self, Game *game) { free(self->ctx); }
+
+static void update(Screen *self, Game *game) {
+  TitleScreenView *view = self->ctx;
   view->play_button_hovered =
       CheckCollisionPointRec(GetMousePosition(), view->play_button);
   view->play_button_clicked =
       view->play_button_hovered && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+
+  if (view->play_button_clicked) {
+    view->play_button_clicked = false;
+    combat_screen_start(game);
+  }
 }
 
-void draw_title_screen(TitleScreenView *view) {
+static void render(Screen *self, Game *game) {
+  TitleScreenView *view = self->ctx;
   const char *title = "TERMINAL CARD GAME";
   int fontSize = 80;
 
@@ -31,11 +53,11 @@ void draw_title_screen(TitleScreenView *view) {
            view->play_button.y + bh / 2.f - textSize / 2.f, textSize, WHITE);
 }
 
-TitleScreenView init_title_screen(void) {
-  float bw = 200.f;
-  float bh = 60.f;
-  TitleScreenView view;
-  view.play_button = (Rectangle){GetScreenWidth() / 2.f - bw / 2.f,
-                                 GetScreenHeight() / 2.f, bw, bh};
-  return view;
-}
+Screen title_screen = {
+    .on_enter = on_enter,
+    .on_leave = on_leave,
+    .render = render,
+    .update = update,
+};
+
+void title_screen_start(Game *game) { screen_push(game, title_screen); }

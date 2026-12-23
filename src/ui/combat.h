@@ -19,8 +19,5 @@ typedef struct {
   EnemyView *enemy_views;
 } CombatView;
 
-CombatView combat_view_init(Combat *combat);
-void combat_view_draw(CombatView *view, Player *player, Combat *combat);
-void combat_view_update(CombatView *view, Player *player, Combat *combat,
-                        float delta_time);
-void combat_view_destroy(CombatView *view);
+typedef struct Game Game;
+void combat_screen_start(Game *game);

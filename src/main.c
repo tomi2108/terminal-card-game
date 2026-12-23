@@ -16,12 +16,12 @@ int main(void) {
 
   Game game = game_init();
   while (game.running && !WindowShouldClose()) {
-    float delta_time = GetFrameTime();
-    game_update(&game, delta_time);
+    game.delta_time = GetFrameTime();
+    game_update(&game);
 
     BeginDrawing();
     ClearBackground((Color){20, 22, 28, 255});
-    game_draw(&game, delta_time);
+    game_draw(&game);
     EndDrawing();
   }
 
